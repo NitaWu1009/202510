@@ -1,0 +1,21 @@
+mutation editFillStatusAndSubmit(
+  $id: uuid!
+  $fill_status: Boolean
+  $fill_date: date
+  $last_submit_at: timestamptz
+) {
+  update_cyber_attack_defense_exercise_management_by_pk(
+    pk_columns: { id: $id }
+    _set: {
+      fill_status: $fill_status
+      fill_date: $fill_date
+      last_submit_at: $last_submit_at
+    }
+  ) {
+    id
+    fill_status
+    fill_date
+    last_submit_at
+    updated_at
+  }
+}

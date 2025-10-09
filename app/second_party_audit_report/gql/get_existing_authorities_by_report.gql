@@ -1,0 +1,31 @@
+query getExistingAuthoritiesByReport($report_id: uuid!) {
+  # 從受稽核非公務機關表查詢
+  second_party_audit_nonpublic_orgs(
+    where: {
+      second_party_audit_report_id: {_eq: $report_id}
+      is_deleted: {_eq: false}
+    }
+  ) {
+    authority_id
+  }
+  
+  # 從改善事項彙整表查詢
+  second_party_audit_improvement_summary(
+    where: {
+      second_party_audit_report_id: {_eq: $report_id}
+      is_deleted: {_eq: false}
+    }
+  ) {
+    authority_id
+  }
+  
+  # 從改善期程規劃表查詢
+  second_party_audit_improvement_schedule(
+    where: {
+      second_party_audit_report_id: {_eq: $report_id}
+      is_deleted: {_eq: false}
+    }
+  ) {
+    authority_id
+  }
+}

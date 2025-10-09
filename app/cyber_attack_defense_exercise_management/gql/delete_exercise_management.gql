@@ -1,0 +1,8 @@
+mutation softDeleteExerciseManagement($ids: [uuid!]!) {
+  update_cyber_attack_defense_exercise_management(
+    where: {id: {_in: $ids}},
+    _set: {is_deleted: true}
+  ) {
+    affected_rows
+  }
+}

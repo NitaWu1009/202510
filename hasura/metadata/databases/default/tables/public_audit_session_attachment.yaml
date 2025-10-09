@@ -1,0 +1,119 @@
+table:
+  name: audit_session_attachment
+  schema: public
+object_relationships:
+  - name: attachment_type
+    using:
+      foreign_key_constraint_on: session_attachment_type_id
+  - name: audit_session
+    using:
+      foreign_key_constraint_on: audit_sessions_id
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_sessions_id
+        - session_attachment_type_id
+        - fname
+        - fpath
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _exists:
+          _table:
+            name: user_perm
+            schema: public
+          _where:
+            _and:
+              - user_id:
+                  _eq: X-Hasura-User-Id
+              - perm_code:
+                  _eq: audit-session-management-all-all
+      columns:
+        - audit_sessions_id
+        - session_attachment_type_id
+        - fname
+        - fpath
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - fname
+        - fpath
+        - created_at
+        - updated_at
+        - audit_sessions_id
+        - id
+        - session_attachment_type_id
+      filter:
+        audit_sessions_id:
+          _eq: x-hasura-audit-session-id
+    comment: ""
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - audit_sessions_id
+        - fname
+        - fpath
+        - id
+        - session_attachment_type_id
+      filter: {}
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - audit_sessions_id
+        - session_attachment_type_id
+        - fname
+        - fpath
+        - created_at
+        - updated_at
+      filter: {}
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - audit_sessions_id
+        - session_attachment_type_id
+        - fname
+        - fpath
+        - created_at
+        - updated_at
+      filter:
+        _exists:
+          _table:
+            name: user_perm
+            schema: public
+          _where:
+            _and:
+              - user_id:
+                  _eq: X-Hasura-User-Id
+              - perm_code:
+                  _eq: audit-session-management-all-all
+      allow_aggregations: true
+    comment: ""
+delete_permissions:
+  - role: super_user
+    permission:
+      filter: {}
+    comment: ""
+  - role: user
+    permission:
+      filter:
+        _exists:
+          _table:
+            name: user_perm
+            schema: public
+          _where:
+            _and:
+              - user_id:
+                  _eq: X-Hasura-User-Id
+              - perm_code:
+                  _eq: audit-session-management-all-all
+    comment: ""

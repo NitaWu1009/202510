@@ -1,0 +1,11 @@
+query checkAuditFocusGeneratorExists($audit_session_document_id: uuid!) {
+    audit_focus_generator(
+        where: {
+            audit_session_document_id: {_eq: $audit_session_document_id}
+            is_deleted: {_neq: true}
+        }
+        limit: 1
+    ) {
+        id
+    }
+}

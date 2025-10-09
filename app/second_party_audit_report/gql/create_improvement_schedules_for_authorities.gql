@@ -1,0 +1,13 @@
+mutation createImprovementSchedulesForAuthorities($objects: [second_party_audit_improvement_schedule_insert_input!]!) {
+  insert_second_party_audit_improvement_schedule(
+    objects: $objects
+  ) {
+    affected_rows
+    returning {
+      id
+      second_party_audit_report_id
+      authority_id
+      authority_name
+    }
+  }
+}

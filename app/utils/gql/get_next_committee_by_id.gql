@@ -1,0 +1,18 @@
+# 取得該稽核場次的稽核委員
+query getNextCommitteeById($id: uuid!) {
+  next_committees(
+    where: {
+      id: { _eq: $id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id # next_committee_id
+    name # 稽核委員姓名
+    email # 稽核委員寄信 mail
+    dimension {
+      id
+      name
+    }
+    authority_id
+  }
+}

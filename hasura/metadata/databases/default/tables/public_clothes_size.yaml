@@ -1,0 +1,66 @@
+table:
+  name: clothes_size
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - size
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - size
+    comment: ""
+select_permissions:
+  - role: committee_recommended
+    permission:
+      columns:
+        - created_at
+        - updated_at
+        - id
+        - size
+      filter: {}
+    comment: ""
+  - role: observer_recommended
+    permission:
+      columns:
+        - created_at
+        - updated_at
+        - id
+        - size
+      filter: {}
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - size
+        - created_at
+        - updated_at
+      filter: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - size
+        - created_at
+        - updated_at
+      filter: {}
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - size
+      filter: {}
+      check: null
+    comment: ""
+delete_permissions:
+  - role: super_user
+    permission:
+      filter: {}
+    comment: ""

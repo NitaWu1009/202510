@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>稽核場次委員意願調查</title>
+    <style>
+        body {
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .content {
+            margin-bottom: 30px;
+        }
+        .footer {
+            font-size: 12px;
+            color: #777;
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+            margin-top: 30px;
+        }
+        .button {
+            display: inline-block;
+            background-color: #0066cc;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>    
+    <div class="container">
+        <div class="header">
+             <h2>$year年稽核場次委員意願調查</h2>
+        </div>
+        <div class="content">
+            <p>親愛的 $committee_name 您好：</p>
+            
+            <p>感謝您參與我們的委員計劃。我們需要請您確認參與場次，請點擊下方連結進行確認。</p>
+            
+            <p>您的存取碼為：<strong>$access_code</strong></p>
+            
+            <p>此存取碼將在 $expired_date 過期，請儘速完成確認。</p>
+            
+            <a href="$verification_url" class="button" style="color: #fff">點擊這裡進行填寫</a>
+            
+            <p>如果您無法點擊上面的按鈕，請複製以下連結到瀏覽器中：</p>
+            
+            <p>$verification_url</p>
+            
+            <p>如有任何問題，請隨時與我們聯繫。</p>
+            
+            <p>謝謝！</p>
+        </div>
+        <div class="footer">
+            <p>此郵件為系統自動發送，請勿直接回覆。</p>
+            <p>&copy; 2025 資安署系統</p>
+        </div>
+    </div>
+</body>
+</html>

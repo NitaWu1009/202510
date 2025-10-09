@@ -1,0 +1,17 @@
+table:
+  name: audit_categories
+  schema: public
+select_permissions:
+  - role: user
+    permission:
+      columns:
+        - created_at
+        - description
+        - id
+        - is_active
+        - name
+        - parent_id
+        - updated_at
+        - updated_by
+      filter: {}
+    comment: ""

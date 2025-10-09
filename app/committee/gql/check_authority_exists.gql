@@ -1,0 +1,9 @@
+query CheckAuthorityExists($authority_name: String!) {
+  authorities(where: {authority_name: {_eq: $authority_name}}) {
+    id
+    authority_name
+    highter_name
+    central_name
+    type_name
+  }
+}

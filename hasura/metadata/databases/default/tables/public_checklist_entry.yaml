@@ -1,0 +1,159 @@
+table:
+  name: checklist_entry
+  schema: public
+object_relationships:
+  - name: audit_session_document
+    using:
+      foreign_key_constraint_on: audit_session_document_id
+  - name: checklist_item
+    using:
+      foreign_key_constraint_on: checklist_item_id
+array_relationships:
+  - name: checklist_review_opinions
+    using:
+      manual_configuration:
+        column_mapping:
+          id: checklist_entry_id
+        insertion_order: null
+        remote_table:
+          name: checklist_review_opinion
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_session_document_id
+        - checklist_item_id
+        - checklist_reason
+        - checklist_record
+        - checklist_result
+        - editor_id
+        - editor_type
+        - id
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - audit_session_document_id
+        - checklist_item_id
+        - checklist_reason
+        - checklist_record
+        - checklist_result
+        - editor_id
+        - editor_type
+        - id
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - is_deleted
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - audit_session_document_id
+        - checklist_item_id
+        - checklist_reason
+        - checklist_result
+        - checklist_record
+        - editor_id
+        - editor_type
+      filter:
+        _and:
+          - audit_session_document:
+              audit_session_id:
+                _eq: X-Hasura-Audit-Session-Id
+          - is_deleted:
+              _eq: false
+    comment: ""
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - is_deleted
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - audit_session_document_id
+        - checklist_item_id
+        - checklist_reason
+        - checklist_result
+        - checklist_record
+        - editor_id
+        - editor_type
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - audit_session_document_id
+        - checklist_item_id
+        - checklist_reason
+        - checklist_record
+        - checklist_result
+        - created_at
+        - deleted_at
+        - editor_id
+        - editor_type
+        - id
+        - is_deleted
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audit_session_document_id
+        - checklist_item_id
+        - checklist_reason
+        - checklist_record
+        - checklist_result
+        - created_at
+        - deleted_at
+        - editor_id
+        - editor_type
+        - id
+        - is_deleted
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - checklist_reason
+        - checklist_record
+        - checklist_result
+        - deleted_at
+        - editor_id
+        - editor_type
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - checklist_reason
+        - checklist_record
+        - checklist_result
+        - deleted_at
+        - editor_id
+        - editor_type
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

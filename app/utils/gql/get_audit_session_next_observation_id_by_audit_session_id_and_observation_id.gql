@@ -1,0 +1,10 @@
+query getAuditSessionNextObservationIdByAuditSessionIdAndObservationId($audit_session_id: uuid!, $observation_id: uuid!) {
+  audit_session_next_observations(
+    where: {
+      next_observation: {observation: {id: {_eq: $observation_id}}}
+      audit_session_id: { _eq: $audit_session_id } 
+    }
+  ){
+    id
+  }
+}

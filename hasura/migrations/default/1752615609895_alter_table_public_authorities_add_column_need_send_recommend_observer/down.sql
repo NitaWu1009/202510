@@ -1,0 +1,4 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- alter table "public"."authorities" add column "need_send_recommend_observer" boolean
+--  not null default 'false';

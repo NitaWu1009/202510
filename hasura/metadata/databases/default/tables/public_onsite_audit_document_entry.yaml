@@ -1,0 +1,170 @@
+table:
+  name: onsite_audit_document_entry
+  schema: public
+object_relationships:
+  - name: audit_session
+    using:
+      manual_configuration:
+        column_mapping:
+          audit_session_id: id
+        insertion_order: null
+        remote_table:
+          name: audit_sessions
+          schema: public
+insert_permissions:
+  - role: committee_onsite_audit
+    permission:
+      check:
+        is_deleted:
+          _eq: false
+      columns:
+        - audit_session_id
+        - content
+        - content_category
+        - document_item_id
+        - document_type
+        - editor_id
+        - editor_type
+        - id
+        - note
+    comment: ""
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - content
+        - content_category
+        - document_item_id
+        - document_type
+        - editor_id
+        - editor_type
+        - id
+        - note
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - content
+        - content_category
+        - document_item_id
+        - document_type
+        - editor_id
+        - editor_type
+        - id
+        - note
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - content_category
+        - is_deleted
+        - content
+        - editor_type
+        - note
+        - created_at
+        - deleted_at
+        - updated_at
+        - document_item_id
+        - editor_id
+        - id
+        - audit_session_id
+        - document_type
+      filter:
+        _and:
+          - is_deleted:
+              _eq: false
+          - audit_session_id:
+              _eq: x-hasura-audit-session-id
+          - editor_id:
+              _eq: x-hasura-user-id
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - audit_session_id
+        - content
+        - content_category
+        - created_at
+        - deleted_at
+        - document_item_id
+        - document_type
+        - editor_id
+        - editor_type
+        - id
+        - is_deleted
+        - note
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audit_session_id
+        - content
+        - content_category
+        - created_at
+        - deleted_at
+        - document_item_id
+        - document_type
+        - editor_id
+        - editor_type
+        - id
+        - is_deleted
+        - note
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - content
+        - content_category
+        - deleted_at
+        - document_item_id
+        - document_type
+        - editor_id
+        - editor_type
+        - is_deleted
+        - note
+      filter:
+        _and:
+          - is_deleted:
+              _eq: false
+          - audit_session_id:
+              _eq: x-hasura-audit-session-id
+          - editor_id:
+              _eq: x-hasura-user-id
+      check: null
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - content
+        - content_category
+        - note
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - content
+        - content_category
+        - is_deleted
+        - note
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

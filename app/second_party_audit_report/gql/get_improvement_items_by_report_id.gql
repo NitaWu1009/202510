@@ -1,0 +1,21 @@
+query getImprovementItemsByReportId($report_id: uuid!) {
+  second_party_audit_improvement_summary(
+    where: {
+      second_party_audit_report_id: {_eq: $report_id}
+      is_deleted: {_eq: false}
+    }
+    order_by: [
+      {authority_id: asc},
+      {order_num: asc}
+    ]
+  ) {
+    id
+    authority_id
+    audit_dimension
+    improvement_items
+    audit_code
+    corrective_action
+    estimated_completion_date
+    order_num
+  }
+}

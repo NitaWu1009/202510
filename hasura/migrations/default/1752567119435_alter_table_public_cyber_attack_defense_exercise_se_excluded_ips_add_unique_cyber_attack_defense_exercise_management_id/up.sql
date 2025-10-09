@@ -1,0 +1,1 @@
+alter table "public"."cyber_attack_defense_exercise_se_excluded_ips" add constraint "cyber_attack_defense_exercise_se_excluded_ips_cyber_attack_defense_exercise_management_id_key" unique ("cyber_attack_defense_exercise_management_id");

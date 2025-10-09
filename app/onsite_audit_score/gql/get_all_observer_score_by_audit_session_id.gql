@@ -1,0 +1,14 @@
+# Try out GraphQL queries here
+query getAllObserverScoreByAuditSessionId($audit_session_id: uuid!) {
+  observer_score(
+    where: {
+      audit_session_id: { _eq: $audit_session_id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    next_committee_id
+    next_observer_id
+    score
+  }
+}

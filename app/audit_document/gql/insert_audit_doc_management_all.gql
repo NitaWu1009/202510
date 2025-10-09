@@ -1,0 +1,35 @@
+mutation insertAuditDocManagementAll($audit_document_mgmts: [audit_document_mgmt_insert_input!] = {}, $audit_emails: [audit_email_insert_input!] = {}, $checklists: [checklist_insert_input!] = {}, $checklist_items: [checklist_item_insert_input!] = {}, $checklist_topics: [checklist_topic_insert_input!] = {}, $observer_session_score_weights: [observer_session_score_weight_insert_input!] = {}, $onsite_audit_score_items: [onsite_audit_score_item_insert_input!] = {}, $onsite_audit_score_sheets: [onsite_audit_score_sheet_insert_input!] = {}, $audit_documents: [audit_document_insert_input!] = {}, $technical_inspection_items: [technical_inspection_item_insert_input!] = {}, $technical_inspection_categories: [technical_inspection_category_insert_input!] = {}) {
+  insert_audit_document_mgmt(objects: $audit_document_mgmts) {
+    affected_rows
+  }
+  insert_audit_document(objects: $audit_documents) {
+    affected_rows
+  }
+  insert_audit_email(objects: $audit_emails) {
+    affected_rows
+  }
+  insert_checklist(objects: $checklists) {
+    affected_rows
+  }
+  insert_checklist_topic(objects: $checklist_topics) {
+    affected_rows
+  }
+  insert_checklist_item(objects: $checklist_items) {
+    affected_rows
+  }
+  insert_observer_session_score_weight(objects: $observer_session_score_weights) {
+    affected_rows
+  }
+  insert_onsite_audit_score_sheet(objects: $onsite_audit_score_sheets) {
+    affected_rows
+  }
+  insert_onsite_audit_score_item(objects: $onsite_audit_score_items) {
+    affected_rows
+  }
+  insert_technical_inspection_category(objects: $technical_inspection_categories) {
+    affected_rows
+  }
+  insert_technical_inspection_item(objects: $technical_inspection_items) {
+    affected_rows
+  }
+}

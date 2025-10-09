@@ -1,0 +1,7 @@
+query getUsernameExist($username: String!) {
+    user_aggregate(where: {username: {_eq: $username}}) {
+        aggregate {
+            count
+        }
+    }
+}

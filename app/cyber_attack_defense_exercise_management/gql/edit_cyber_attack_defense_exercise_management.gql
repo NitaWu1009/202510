@@ -1,0 +1,18 @@
+mutation editCyberAttackDefenseExerciseManagement(
+  $id: uuid!
+  $fill_start_date: date
+  $fill_end_date: date
+) {
+  update_cyber_attack_defense_exercise_management_by_pk(
+    pk_columns: { id: $id }
+    _set: {
+      fill_start_date: $fill_start_date
+      fill_end_date: $fill_end_date
+      updated_at: "now()"
+    }
+  ) {
+    id
+    fill_start_date
+    fill_end_date
+  }
+}

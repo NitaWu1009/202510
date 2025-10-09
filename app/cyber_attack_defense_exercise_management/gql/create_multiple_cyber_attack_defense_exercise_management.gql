@@ -1,0 +1,9 @@
+mutation createMultipleCyberAttackDefenseExerciseManagement($objects: [cyber_attack_defense_exercise_management_insert_input!]!) {
+  insert_cyber_attack_defense_exercise_management(objects: $objects) {
+    returning {
+      id
+      authority_id
+      fill_end_date
+    }
+  }
+}

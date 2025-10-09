@@ -1,0 +1,14 @@
+query getAuditSessionMailIncludeNotDeletedAuditSessionEmailAttachmentsById($id: uuid!, $is_deleted: Boolean!) {
+  audit_session_mails_by_pk(id: $id) {
+    id
+    audit_session_id
+    topic
+    content
+    over_date
+    audit_session_mail_attachments(where: { is_deleted: { _eq: $is_deleted } }) {
+      id
+      fpath
+      fname
+    }
+  }
+}

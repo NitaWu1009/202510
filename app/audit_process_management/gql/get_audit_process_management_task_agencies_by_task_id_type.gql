@@ -1,0 +1,16 @@
+query getAuditProcessManagementTaskAgenciesByTaskIdType($task_id: uuid!, $type: String!) {
+  audit_process_management_task_agencies(where: {audit_process_management_task_id: {_eq: $task_id}, type: {_eq: $type}}) {
+    id # 管考作業聯絡人id
+    audit_process_management_task_id # 管考作業 id
+    authority_id # 稽核機關id
+    name # 機關聯絡人名稱
+    email # 機關聯絡人信箱
+    type # 機關類型 ex: authiorty-填寫機關、higher_authiorty-上級機關、central_authiorty-主管機關
+    user_id # 聯絡人的 id，null: 下方可自填姓名的聯絡人、 not null: 上方從 table user帶上來的主要聯絡人
+    phone # 聯絡電話
+    authority {
+      id
+      authority_name
+    }
+  }
+}

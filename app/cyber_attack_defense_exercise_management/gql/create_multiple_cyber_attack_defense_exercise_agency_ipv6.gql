@@ -1,0 +1,12 @@
+mutation createMultipleAgencyIPv6($objects: [cyber_attack_defense_exercise_agency_ipv6_insert_input!]!) {
+  insert_cyber_attack_defense_exercise_agency_ipv6(objects: $objects) {
+    affected_rows
+    returning {
+      id
+      cyber_attack_defense_exercise_management_id
+      ip_start
+      ip_end
+      order_num
+    }
+  }
+}

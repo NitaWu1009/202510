@@ -1,0 +1,16 @@
+mutation InsertObserver($object: observer_insert_input!) {
+  insert_observer_one(object: $object) {
+    id
+    name
+    email
+    authority_id
+    division
+    begin_year
+    created_at
+    committee_type_id
+    mobile_number
+    phone_number
+    observer_train_status_id
+    job_title
+  }
+}

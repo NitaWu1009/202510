@@ -1,0 +1,46 @@
+mutation softDeleteExerciseSubtables($management_ids: [uuid!]!) {
+  update_cyber_attack_defense_exercise_agency_contact(
+    where: {cyber_attack_defense_exercise_management_id: {_in: $management_ids}}, 
+    _set: {is_deleted: true}
+  ) { affected_rows }
+
+  update_cyber_attack_defense_exercise_chief_contact_survey(
+    where: {cyber_attack_defense_exercise_management_id: {_in: $management_ids}}, 
+    _set: {is_deleted: true}
+  ) { affected_rows }
+
+  update_cyber_attack_defense_exercise_chief_contact_persons(
+    where: {cyber_attack_defense_exercise_management_id: {_in: $management_ids}}, 
+    _set: {is_deleted: true}
+  ) { affected_rows }
+
+  update_cyber_attack_defense_exercise_se_excluded_ips(
+    where: {cyber_attack_defense_exercise_management_id: {_in: $management_ids}}, 
+    _set: {is_deleted: true}
+  ) { affected_rows }
+
+  update_cyber_attack_defense_exercise_excluded_public_ip_list(
+    where: {cyber_attack_defense_exercise_management_id: {_in: $management_ids}}, 
+    _set: {is_deleted: true}
+  ) { affected_rows }
+
+  update_cyber_attack_defense_exercise_agency_ipv4(
+    where: {cyber_attack_defense_exercise_management_id: {_in: $management_ids}}, 
+    _set: {is_deleted: true}
+  ) { affected_rows }
+
+  update_cyber_attack_defense_exercise_agency_ipv6(
+    where: {cyber_attack_defense_exercise_management_id: {_in: $management_ids}}, 
+    _set: {is_deleted: true}
+  ) { affected_rows }
+
+  update_cyber_attack_defense_exercise_system_inventory(
+    where: {cyber_attack_defense_exercise_management_id: {_in: $management_ids}}, 
+    _set: {is_deleted: true}
+  ) { affected_rows }
+
+  update_cyber_attack_defense_exercise_excluded_system_inventory(
+    where: {cyber_attack_defense_exercise_management_id: {_in: $management_ids}}, 
+    _set: {is_deleted: true}
+  ) { affected_rows }
+}

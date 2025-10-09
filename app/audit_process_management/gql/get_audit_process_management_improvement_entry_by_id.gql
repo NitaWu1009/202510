@@ -1,0 +1,16 @@
+# 管考作業 > 新增 > 選擇機關
+query getAuditProcessManagementImprovementEntryById(
+  $id: uuid!,
+) {
+  audit_process_management_improvement_entry(
+    where: {
+      id: { _eq: $id },
+      is_deleted: {_eq: false},
+    }
+  ) {
+    id
+    document_entry_type # 文件類型 technical_inspection_report, onsite_audit_score_sheet, checklist_management
+    document_entry_id # 稽核發現文件id, technical_inspection_report 對應到 technical_inspection_entry.id, onsite_audit_score_sheet 對應到 onsite_audit_document_entry.id
+    audit_process_management_task_id # 管考作業 id
+  }
+}

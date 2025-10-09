@@ -1,0 +1,1 @@
+comment on column "public"."recommender_next_observers"."certificates" is NULL;

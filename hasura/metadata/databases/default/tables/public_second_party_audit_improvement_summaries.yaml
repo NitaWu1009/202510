@@ -1,0 +1,110 @@
+table:
+  name: second_party_audit_improvement_summaries
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - created_at
+        - id
+        - item_target_year
+        - item_count
+        - improvement_completed
+        - is_deleted
+        - updated_at
+        - item_target_month
+        - authority_id
+        - authority_name
+        - second_party_audit_report_id
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - created_at
+        - id
+        - item_target_year
+        - item_count
+        - improvement_completed
+        - is_deleted
+        - updated_at
+        - item_target_month
+        - authority_id
+        - authority_name
+        - second_party_audit_report_id
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - created_at
+        - id
+        - item_target_year
+        - item_count
+        - improvement_completed
+        - is_deleted
+        - updated_at
+        - item_target_month
+        - authority_id
+        - authority_name
+        - second_party_audit_report_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - created_at
+        - id
+        - item_target_year
+        - item_count
+        - improvement_completed
+        - is_deleted
+        - updated_at
+        - item_target_month
+        - authority_id
+        - authority_name
+        - second_party_audit_report_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - authority_id
+        - authority_name
+        - id
+        - improvement_completed
+        - is_deleted
+        - item_count
+        - item_target_month
+        - item_target_year
+        - second_party_audit_report_id
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_id
+        - authority_name
+        - id
+        - improvement_completed
+        - is_deleted
+        - item_count
+        - item_target_month
+        - item_target_year
+        - second_party_audit_report_id
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""

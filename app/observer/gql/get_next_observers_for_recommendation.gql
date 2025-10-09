@@ -1,0 +1,17 @@
+query getNextObserversForRecommendation ($where: next_observers_bool_exp){
+  next_observers(where: $where) {
+    dimension {
+      name
+      id
+    }
+    is_ai_recommend
+    job_title
+    id
+    recommender_next_observers {
+      is_security_person
+      years_of_security_audit
+      years_of_security_experience
+      security_category
+    }
+  }
+}

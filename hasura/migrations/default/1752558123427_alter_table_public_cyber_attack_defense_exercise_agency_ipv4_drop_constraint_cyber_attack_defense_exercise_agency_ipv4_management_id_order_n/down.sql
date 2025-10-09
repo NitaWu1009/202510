@@ -1,0 +1,1 @@
+alter table "public"."cyber_attack_defense_exercise_agency_ipv4" add constraint "cyber_attack_defense_exercise_agency_ipv4_order_num_cyber_attack_defense_exercise_management_id_key" unique ("order_num", "cyber_attack_defense_exercise_management_id");

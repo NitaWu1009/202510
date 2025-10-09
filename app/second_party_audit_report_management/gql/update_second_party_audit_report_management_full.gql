@@ -1,0 +1,36 @@
+mutation UpdateSecondPartyAuditReportManagementFull(
+  $id: uuid!,
+  $authority_id: uuid!,
+  $authority_name: String!,
+  $type_name: String!,
+  $fill_start_date: date!,
+  $fill_end_date: date!,
+  $fill_status: Boolean!,
+  $mail_sent_at: timestamptz,
+  $last_submit_at: timestamptz,
+  $year: Int!,
+  $is_deleted: Boolean!
+) {
+  update_second_party_audit_report_management_by_pk(
+    pk_columns: { id: $id },
+    _set: {
+      authority_id: $authority_id,
+      authority_name: $authority_name,
+      type_name: $type_name,
+      fill_start_date: $fill_start_date,
+      fill_end_date: $fill_end_date,
+      fill_status: $fill_status,
+      mail_sent_at: $mail_sent_at,
+      last_submit_at: $last_submit_at,
+      year: $year,
+      is_deleted: $is_deleted
+    }
+  ) {
+    id
+    authority_name
+    fill_start_date
+    fill_end_date
+    fill_status
+    is_deleted
+  }
+}

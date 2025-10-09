@@ -1,0 +1,7 @@
+mutation createIctLiveExerciseAppealAttachment($object: ict_live_exercise_appeal_attachments_insert_input!) {
+  insert_ict_live_exercise_appeal_attachments_one(object: $object) {
+    ict_live_exercise_appeal_id
+    fname
+    fpath
+  }
+}

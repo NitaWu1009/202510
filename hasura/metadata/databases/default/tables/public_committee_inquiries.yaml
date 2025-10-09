@@ -1,0 +1,113 @@
+table:
+  name: committee_inquiries
+  schema: public
+object_relationships:
+  - name: authority
+    using:
+      foreign_key_constraint_on: authority_id
+  - name: next_committee
+    using:
+      foreign_key_constraint_on: pre_committee_id
+array_relationships:
+  - name: recommender_next_committees
+    using:
+      foreign_key_constraint_on:
+        column: committee_inquiry_id
+        table:
+          name: recommender_next_committees
+          schema: public
+select_permissions:
+  - role: committee_recommender
+    permission:
+      columns:
+        - year
+        - created_at
+        - pre_committee_id
+        - authority_id
+        - is_replied
+        - updated_at
+        - updated_by
+        - id
+      filter:
+        id:
+          _eq: X-Hasura-Inquiry-Id
+      allow_aggregations: true
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - year
+        - created_at
+        - pre_committee_id
+        - authority_id
+        - is_replied
+        - updated_at
+        - updated_by
+        - id
+      filter: {}
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_id
+        - created_at
+        - id
+        - is_replied
+        - pre_committee_id
+        - updated_at
+        - updated_by
+        - year
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: committee-management-all-all
+      allow_aggregations: true
+update_permissions:
+  - role: committee_recommender
+    permission:
+      columns:
+        - is_replied
+      filter:
+        id:
+          _eq: X-Hasura-Inquiry-Id
+      check: null
+      set:
+        updated_by: x-hasura-Username
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - is_replied
+      filter: {}
+      check: {}
+      set:
+        updated_by: x-hasura-Username
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - is_replied
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: committee-management-all-all
+      check: {}
+      set:
+        updated_by: x-hasura-Username

@@ -1,0 +1,6 @@
+query getAttachment($id: uuid!) {
+    audits_attachment(where: {is_deleted: {_eq: false}, id: {_eq: $id}}) {
+        fpath
+        fname
+    }
+}

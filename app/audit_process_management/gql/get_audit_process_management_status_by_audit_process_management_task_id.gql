@@ -1,0 +1,22 @@
+# 稽核管考 > 機關填寫 > 列出管考歷程
+query getAuditProcessManagementStatusByAuditProcessManagementTaskId(
+  $order_by: [audit_process_management_status_order_by!],
+  $audit_process_management_task_id: uuid!
+) {
+  audit_process_management_status(
+    order_by: $order_by,
+    where: {
+      audit_process_management_task_id: { _eq: $audit_process_management_task_id }
+    }
+  ) {
+    id
+    admin_submit_date
+    audited_agency_submit_date
+    audited_superior_agency_submit_date
+    audited_competent_authority_submit_date
+    audited_superior_agency_review_status
+    audited_competent_authority_review_status
+    audited_process_status
+  }
+}
+

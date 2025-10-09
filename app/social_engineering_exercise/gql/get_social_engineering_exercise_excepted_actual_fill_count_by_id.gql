@@ -1,0 +1,18 @@
+query getSocialEngineeringExerciseExceptedActualFillCountById($id: uuid!) {
+  social_engineering_exercise_management(
+    where: {
+      id: { _eq: $id }
+      is_deleted: { _eq: false}
+    }
+  ) {
+    expected_fill_count
+  }
+
+  social_engineering_exercise(
+    where: {
+      social_engineering_exercise_management_id: { _eq: $id } is_deleted: { _eq: false } fill_status: { _eq: true }
+    }
+  ) {
+    id
+  }
+}

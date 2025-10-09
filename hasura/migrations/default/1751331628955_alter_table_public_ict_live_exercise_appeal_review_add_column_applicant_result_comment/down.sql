@@ -1,0 +1,4 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- alter table "public"."ict_live_exercise_appeal_review" add column "applicant_result_comment" text
+--  null;

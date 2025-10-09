@@ -1,0 +1,14 @@
+query getNextCommitteesDimensionById($id: uuid!) {
+  next_committees(
+    where: {
+      id: { _eq: $id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    dimension{
+      id
+      name
+    }
+  }
+}

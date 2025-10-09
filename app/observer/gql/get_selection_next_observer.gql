@@ -1,0 +1,89 @@
+query getSelectionNextObservers($limit: Int, $offset: Int, $where: next_observers_bool_exp, $audit_session_next_observers: audit_session_next_observers_bool_exp, $order_by: [next_observers_order_by!]) {
+  next_observers(limit: $limit, offset: $offset, where: $where, order_by: $order_by) {
+    id
+    email
+    comments
+    committee_type_id
+    division
+    authority_id
+    authority {
+      authority_name
+    }
+    name
+    year
+    mobile_number
+    is_selected
+    is_educated
+    is_agree
+    is_ai_recommend
+    dimension {
+      name
+    }
+    dimension_id
+    special_feedback
+    job_title
+    clothes_size_id
+    observer_id
+    begin_year
+    observer_train_status_id
+    plate
+    phone_number
+    diet_type_id
+    recommender_next_observers {
+      authority_id
+      certificates
+      dimension_id
+      email
+      id
+      is_security_person
+      job_title
+      name
+      next_observer_id
+      phone_number
+      years_of_security_experience
+      years_of_security_audit
+      security_category
+      recommended_inquiry_id
+      observer_inquiry {
+        pre_observer_id
+        authority_id
+        is_replied
+        year
+        authority {
+          authority_name
+        }
+        pre_observer {
+          name
+        }
+      }
+    }
+    audit_session_next_observers(where: $audit_session_next_observers) {
+      ...AuditSessionNextObserversFrag
+    }
+    next_observer_attachments {
+      ...next_observer_attachment_frag
+    }
+  }
+  total: next_observers_aggregate(where: $where) {
+    aggregate {
+      count
+    }
+  }
+}
+
+fragment AuditSessionNextObserversFrag on audit_session_next_observers {
+  id
+  audit_session_id
+  next_observers_id
+  is_ai_recommend
+  is_attend
+  is_replied
+  is_selected
+}
+
+fragment next_observer_attachment_frag on next_observer_attachment {
+  type
+  next_observers_id
+  id
+  fname
+}

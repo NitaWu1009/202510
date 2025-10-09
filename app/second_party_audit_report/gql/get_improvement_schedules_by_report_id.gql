@@ -1,0 +1,17 @@
+query getImprovementSchedulesByReportId($report_id: uuid!) {
+  second_party_audit_improvement_schedule(
+    where: {
+      second_party_audit_report_id: {_eq: $report_id}
+      is_deleted: {_eq: false}
+    }
+    order_by: {authority_name: asc}
+  ) {
+    id
+    authority_id
+    authority_name
+    improvement_completed
+    item_count
+    item_target_year
+    item_target_month
+  }
+}

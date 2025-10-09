@@ -1,0 +1,40 @@
+query getAuditChecklistDocumentDetailById($audit_session_document_id: uuid!) {
+  audit_session_documents(
+    where: {
+      id: { _eq: $audit_session_document_id }
+      fill_status: { _eq: true }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    dimension_name # 行前通知附件分類用欄位
+    file_type
+    checklist_documents{
+      id
+      checklist_topics{
+        checklist_items{
+          id
+          content # 稽核查檢表項目內容，即 書審項目大項類別的 子項目
+          checklist_entries(where: { audit_session_document_id: { _eq: $audit_session_document_id } }){
+            checklist_result # 查檢表小項是否符合，0: 符合、1: 部分符合、2: 不符合、3: 不適用
+            checklist_reason # 符不符合的理由
+            checklist_record # 紀錄文件
+          }
+        }
+        id
+        title # 書審項目大項類別
+        order
+      }
+    }
+    audit_authority_survey_statuses {
+      authority_name # 受稽機關名稱
+      location # 辦公地點
+      department # 辦公單位
+      computer_numbers # 使用者電腦數量
+      core_system_name # 核心資通系統名稱
+      admin_access_core_system_location # 系統管理員存取核心資通系統地點
+      domain_server_location # 網域主機放地點寫
+      admin_domain_server_access_location # 網域主機管理者存取網域主機地點
+    }
+  }
+}

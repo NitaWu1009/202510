@@ -1,0 +1,16 @@
+query getUserByConditions($where: user_bool_exp = {}) {
+  user(where: $where) {
+    id
+    is_active
+    username
+    authority {
+      authority_name
+    }
+    user_roles {
+      role {
+        label
+      }
+    }
+    nickname
+  }
+}

@@ -1,0 +1,84 @@
+table:
+  name: ict_live_exercise_appeal_review
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - applicant_result
+        - applicant_result_comment
+        - applicant_result_other
+        - audit_date
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - applicant_result
+        - applicant_result_comment
+        - applicant_result_other
+        - audit_date
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - is_deleted
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - audit_date
+        - applicant_result
+        - applicant_result_comment
+        - applicant_result_other
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - is_deleted
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - audit_date
+        - applicant_result
+        - applicant_result_comment
+        - applicant_result_other
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - applicant_result
+        - applicant_result_comment
+        - applicant_result_other
+        - audit_date
+        - deleted_at
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - applicant_result
+        - applicant_result_comment
+        - applicant_result_other
+        - audit_date
+        - deleted_at
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""

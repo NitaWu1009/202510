@@ -1,0 +1,26 @@
+mutation upsertSocialEngineeringExerciseAttachment(
+  $objects: [social_engineering_exercise_attachments_insert_input!]!
+) {
+  insert_social_engineering_exercise_attachments(
+    objects: $objects
+    on_conflict: {
+      constraint: social_engineering_exercise_attachments_pkey
+      update_columns: [
+        fname
+        fpath
+        is_deleted
+        deleted_at
+      ]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      social_engineering_exercise_id
+      fname
+      fpath
+      is_deleted
+      deleted_at
+    }
+  }
+}

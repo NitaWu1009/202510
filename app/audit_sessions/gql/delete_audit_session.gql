@@ -1,0 +1,5 @@
+mutation deleteAuditSession($id: uuid!) {
+  delete_audit_sessions_by_pk(id: $id) {
+    id
+  }
+}

@@ -1,0 +1,14 @@
+query getAuditContentForCount($id: uuid!) {
+  audit_logs(where: {audit_id: {_eq: $id}, is_deleted: {_eq: false}}, order_by: {created_at: desc}, limit: 1) {
+    audits_content_units {
+      code
+      name
+      order
+      is_deleted
+    }
+    audit {
+      init_content
+      name
+    }
+  }
+}

@@ -1,0 +1,196 @@
+table:
+  name: role_perm
+  schema: public
+object_relationships:
+  - name: role
+    using:
+      foreign_key_constraint_on: role_id
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - perm_code
+        - role_id
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _exists:
+          _table:
+            name: user_perm
+            schema: public
+          _where:
+            _and:
+              - user_id:
+                  _eq: X-Hasura-User-Id
+              - perm_code:
+                  _eq: role-management-all-all
+      columns:
+        - perm_code
+        - role_id
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - id
+        - perm_code
+        - role_id
+      filter:
+        role:
+          code:
+            _eq: committee_onsite_audit
+    comment: ""
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - id
+        - perm_code
+        - role_id
+      filter:
+        role_id:
+          _eq: 235d049b-3198-402b-b7ea-e10fcc15d907
+    comment: ""
+  - role: committee_recommended
+    permission:
+      columns:
+        - perm_code
+        - role_id
+      filter:
+        role_id:
+          _eq: fe90d89d-5a50-4222-87b0-fadcf0a5db4d
+    comment: ""
+  - role: committee_recommender
+    permission:
+      columns:
+        - id
+        - perm_code
+        - role_id
+      filter:
+        role_id:
+          _eq: bb07d967-4f53-4609-b1bc-1b2449241b95
+    comment: ""
+  - role: committee_session_invited
+    permission:
+      columns:
+        - id
+        - perm_code
+        - role_id
+      filter:
+        role_id:
+          _eq: c02fdd5a-5adc-4c5f-8c13-4214dd241c64
+    comment: ""
+  - role: guest_onsite_audit
+    permission:
+      columns:
+        - id
+        - perm_code
+        - role_id
+      filter:
+        role:
+          code:
+            _eq: guest_onsite_audit
+    comment: ""
+  - role: observer_onsite_audit
+    permission:
+      columns:
+        - id
+        - perm_code
+        - role_id
+      filter:
+        role:
+          code:
+            _eq: observer_onsite_audit
+    comment: ""
+  - role: observer_recommended
+    permission:
+      columns:
+        - id
+        - perm_code
+        - role_id
+      filter:
+        role_id:
+          _eq: fe90d89d-5a50-4222-87b0-fadcf0a5db4d
+    comment: ""
+  - role: observer_recommender
+    permission:
+      columns:
+        - id
+        - perm_code
+        - role_id
+      filter:
+        role_id:
+          _eq: bb07d967-4f53-4609-b1bc-1b2449241b95
+    comment: ""
+  - role: observer_session_invited
+    permission:
+      columns:
+        - id
+        - perm_code
+        - role_id
+      filter:
+        role_id:
+          _eq: ed661d27-a49d-4879-85a9-7bb5b3915b88
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - perm_code
+        - role_id
+      filter: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - perm_code
+        - role_id
+      filter:
+        _exists:
+          _table:
+            name: user_perm
+            schema: public
+          _where:
+            _and:
+              - user_id:
+                  _eq: X-Hasura-User-Id
+              - perm_code:
+                  _eq: role-management-all-all
+    comment: ""
+delete_permissions:
+  - role: super_user
+    permission:
+      filter: {}
+    comment: ""
+  - role: user
+    permission:
+      filter:
+        _exists:
+          _table:
+            name: user_perm
+            schema: public
+          _where:
+            _and:
+              - user_id:
+                  _eq: X-Hasura-User-Id
+              - perm_code:
+                  _eq: role-management-all-all
+    comment: ""
+event_triggers:
+  - name: trigger_role_perm
+    definition:
+      delete:
+        columns: '*'
+      enable_manual: false
+      insert:
+        columns: '*'
+    retry_conf:
+      interval_sec: 10
+      num_retries: 0
+      timeout_sec: 60
+    webhook: '{{HASURA_WEBHOOK_BASE_URL}}/api/role_perm/trigger/update'
+    headers:
+      - name: token
+        value: "\thasura_Event_trigger"

@@ -1,0 +1,17 @@
+mutation updateChecklistEntryByPk(
+  $id: uuid!
+  $checklist_result: Int
+  $checklist_reason: String
+  $checklist_record: String
+) {
+  update_checklist_entry_by_pk(
+    pk_columns: { id: $id }
+    _set: {
+      checklist_result: $checklist_result
+      checklist_reason: $checklist_reason
+      checklist_record: $checklist_record
+    }
+  ) {
+    id
+  }
+}

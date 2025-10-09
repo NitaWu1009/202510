@@ -1,0 +1,19 @@
+query getChecklistById($id: uuid!) {
+  checklist(
+    where: {
+      id: {_eq: $id}
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    name
+    doc_mgmt {
+      id
+      code
+    }
+    phrase {
+      id
+      name
+    }
+  }
+}

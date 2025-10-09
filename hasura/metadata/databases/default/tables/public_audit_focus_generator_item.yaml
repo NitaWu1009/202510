@@ -1,0 +1,92 @@
+table:
+  name: audit_focus_generator_item
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - ai_check_item
+        - ai_suggestion
+        - checklist_content
+        - checklist_item_id
+        - generator_id
+        - order
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - ai_check_item
+        - ai_suggestion
+        - checklist_content
+        - checklist_item_id
+        - generator_id
+        - order
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - ai_suggestion
+        - ai_check_item
+        - deleted_at
+        - created_at
+        - order
+        - is_deleted
+        - updated_at
+        - checklist_content
+        - checklist_item_id
+        - generator_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - ai_suggestion
+        - ai_check_item
+        - deleted_at
+        - created_at
+        - order
+        - is_deleted
+        - updated_at
+        - checklist_content
+        - checklist_item_id
+        - generator_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - ai_check_item
+        - ai_suggestion
+        - checklist_content
+        - deleted_at
+        - is_deleted
+        - order
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - ai_check_item
+        - ai_suggestion
+        - checklist_content
+        - deleted_at
+        - is_deleted
+        - order
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

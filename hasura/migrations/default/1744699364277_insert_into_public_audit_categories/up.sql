@@ -1,0 +1,1 @@
+INSERT INTO "public"."audit_categories"("id", "updated_at", "name", "parent_id", "updated_by", "created_at", "is_active", "description") VALUES (E'159cc587-67da-46e5-801c-431feceb5a6b', E'2025-04-15T06:42:44.225702+00:00', E'參考指引', null, E'system', E'2025-04-15T06:42:44.225702+00:00', true, null);

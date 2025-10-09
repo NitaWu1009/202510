@@ -1,0 +1,6 @@
+query getDataById($id: uuid!) {
+    data_search_by_pk(id: $id) {
+        fpath
+        fname
+    }
+}

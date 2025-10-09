@@ -1,0 +1,17 @@
+query getAuditSessionsByYear($where: audit_sessions_bool_exp!) {
+  audit_sessions(where: $where) {
+    id
+    authority_id
+    authority {
+      authority_name
+    }
+    on_site_audit_date
+    ci_audit_date
+    tech_audit_start_date
+    tech_audit_end_date
+    audit_group_id
+    audit_group {
+      name
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# 取得該稽核場次的user
+query getUserById($id: uuid!) {
+  user_by_pk(id: $id) {
+    id # user id
+    username # 姓名
+    nickname # 暱稱
+    email # user mail
+    phone_number
+    authority_id
+  }
+}

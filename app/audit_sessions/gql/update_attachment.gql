@@ -1,0 +1,17 @@
+mutation UpdateAuditSessionAttachment($id: uuid!, $fname: String!, $fpath: String!) {
+  update_audit_session_attachment_by_pk(
+    pk_columns: {id: $id}, 
+    _set: {
+      fname: $fname, 
+      fpath: $fpath
+    }
+  ) {
+    id
+    audit_sessions_id
+    session_attachment_type_id
+    fname
+    fpath
+    created_at
+    updated_at
+  }
+}

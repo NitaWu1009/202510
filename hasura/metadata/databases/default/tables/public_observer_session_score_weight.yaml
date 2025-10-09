@@ -1,0 +1,88 @@
+table:
+  name: observer_session_score_weight
+  schema: public
+object_relationships:
+  - name: doc_mgmt
+    using:
+      foreign_key_constraint_on: type_id
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - created_at
+        - deleted_at
+        - id
+        - is_deleted
+        - objective_weight
+        - subjective_weight
+        - type_id
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - created_at
+        - deleted_at
+        - id
+        - is_deleted
+        - objective_weight
+        - subjective_weight
+        - type_id
+        - updated_at
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - audit-session-management-all-all
+                        - audit-doc-management-all-all
+          - is_deleted:
+              _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - deleted_at
+        - is_deleted
+        - objective_weight
+        - subjective_weight
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - deleted_at
+        - is_deleted
+        - objective_weight
+        - subjective_weight
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+      check: null
+    comment: ""

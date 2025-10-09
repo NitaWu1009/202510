@@ -1,0 +1,5 @@
+query getUserIdsByRoleId($role_id: uuid!) {
+  user_role(where: {role_id: {_eq: $role_id}}) {
+    user_id
+  }
+}

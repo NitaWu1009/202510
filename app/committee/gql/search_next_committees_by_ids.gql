@@ -1,0 +1,16 @@
+query SearchNextCommitteesByIds($ids: [uuid!]!) {
+  next_committees(where: {id: {_in: $ids}}) {
+    id
+    name
+    email
+    authority_id
+    job_title
+    dimension_id
+    committee_type_id
+    committee {
+      id
+      name
+      email
+    }
+  }
+}

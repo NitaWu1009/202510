@@ -1,0 +1,1 @@
+alter table "public"."cyber_attack_defense_exercise_chief_contact_persons" drop constraint "cyber_attack_defense_exercise_chief_contact_persons_cyber_at";

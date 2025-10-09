@@ -1,0 +1,10 @@
+mutation InsertAccessCode($object: inquiry_access_code_insert_input!) {
+  insert_inquiry_access_code_one(object: $object) {
+    id
+    committee_id
+    code
+    expired_at
+    next_committee_id
+    created_at
+  }
+}

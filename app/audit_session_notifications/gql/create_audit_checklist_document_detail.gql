@@ -1,0 +1,9 @@
+mutation createAuditChecklistDocumentDetailById($object: checklist_entry_insert_input!) {
+  insert_checklist_entry_one(object: $object) {
+    audit_session_document_id
+    checklist_item_id
+    checklist_result
+    checklist_reason
+    checklist_record
+  }
+}

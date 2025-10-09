@@ -1,0 +1,12 @@
+mutation updateAuditProcessManagementStatusById($id: uuid!, $set: audit_process_management_status_set_input!) {
+  update_audit_process_management_status_by_pk(pk_columns: {id: $id}, _set: $set) {
+    id
+    admin_submit_date # 管理員送出日期
+    audited_agency_submit_date# 受稽機關送出日期
+    audited_superior_agency_submit_date # 受稽上級機關送出日期
+    audited_competent_authority_submit_date # 受稽主管機關送出日期
+    audited_superior_agency_review_status # 受稽上級機關審核狀態: 0-未收到審核 1-填寫中2-已審核 3-審核退回
+    audited_competent_authority_review_status # 受稽主管機關審核狀態: 0-未收到審核 1-填寫中 2-已審核 3-審核退回
+    audited_process_status # 稽核管考狀態: 0-填寫中 1-上級機關審核中 2-主管機關審核中 3-審核完成 4-上級幾管審核退回 5-主管機關審核退回
+  }
+}

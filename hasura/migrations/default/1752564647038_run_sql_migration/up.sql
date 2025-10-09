@@ -1,0 +1,3 @@
+ALTER TABLE cyber_attack_defense_exercise_excluded_public_ip_list
+ADD CONSTRAINT cade_excluded_public_ip_list_management_id_order_num_key
+UNIQUE (cyber_attack_defense_exercise_management_id, order_num);

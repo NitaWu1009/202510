@@ -1,0 +1,21 @@
+query GetAccessCode($code: String!) {
+  inquiry_access_code(where: {code: {_eq: $code}}) {
+    next_observer {
+      id
+      email
+    }
+    next_committee {
+      id
+      email
+    }
+    code
+    expired_at
+    id
+    observer_inquiry {
+      id
+    }
+    committee_inquiry {
+      id
+    }
+  }
+}

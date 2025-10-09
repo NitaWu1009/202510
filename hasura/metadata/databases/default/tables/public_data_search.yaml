@@ -1,0 +1,137 @@
+table:
+  name: data_search
+  schema: public
+object_relationships:
+  - name: authority
+    using:
+      foreign_key_constraint_on: authority_id
+  - name: source
+    using:
+      foreign_key_constraint_on: source_id
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - authority_id
+        - created_at
+        - data_date
+        - doc_updated_at
+        - fname
+        - fpath
+        - id
+        - is_active
+        - search_count
+        - source_id
+        - updated_at
+        - updated_by
+      filter: {}
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_id
+        - created_at
+        - data_date
+        - doc_updated_at
+        - fname
+        - fpath
+        - id
+        - is_active
+        - search_count
+        - source_id
+        - updated_at
+        - updated_by
+      filter:
+        _exists:
+          _table:
+            name: user_perm
+            schema: public
+          _where:
+            _and:
+              - user_id:
+                  _eq: X-Hasura-User-Id
+              - perm_code:
+                  _eq: data-search-all-all
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - authority_id
+        - data_date
+        - is_active
+        - source_id
+      filter: {}
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_id
+        - data_date
+        - is_active
+        - source_id
+      filter:
+        _exists:
+          _table:
+            name: user_perm
+            schema: public
+          _where:
+            _and:
+              - user_id:
+                  _eq: X-Hasura-User-Id
+              - perm_code:
+                  _eq: data-search-all-all
+      check: null
+    comment: ""
+delete_permissions:
+  - role: super_user
+    permission:
+      filter: {}
+    comment: ""
+  - role: user
+    permission:
+      filter:
+        _exists:
+          _table:
+            name: user_perm
+            schema: public
+          _where:
+            _and:
+              - user_id:
+                  _eq: X-Hasura-User-Id
+              - perm_code:
+                  _eq: data-search-all-all
+    comment: ""
+event_triggers:
+  - name: trigger_data_search_deleted
+    definition:
+      delete:
+        columns: '*'
+      enable_manual: false
+    retry_conf:
+      interval_sec: 10
+      num_retries: 0
+      timeout_sec: 60
+    webhook: '{{HASURA_WEBHOOK_BASE_URL}}/api/data_search/trigger/delete'
+    headers:
+      - name: token
+        value: hasura_Event_trigger
+  - name: trigger_data_search_update
+    definition:
+      enable_manual: false
+      update:
+        columns:
+          - source_id
+          - is_active
+          - data_date
+          - authority_id
+    retry_conf:
+      interval_sec: 10
+      num_retries: 0
+      timeout_sec: 60
+    webhook: '{{HASURA_WEBHOOK_BASE_URL}}/api/data_search/trigger/update'
+    headers:
+      - name: token
+        value: hasura_Event_trigger

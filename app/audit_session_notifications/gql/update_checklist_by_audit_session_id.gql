@@ -1,0 +1,11 @@
+mutation updateAuditSessionDocumentById($id: uuid!, $set: audit_session_documents_set_input!) {
+  update_audit_session_documents_by_pk(pk_columns: {id: $id}, _set: $set) {
+    id
+    audit_session_id
+    fill_status
+    updated_at
+    checklist_documents{
+	    id
+      name
+    }
+  }

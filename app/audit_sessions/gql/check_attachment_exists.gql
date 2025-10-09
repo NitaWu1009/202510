@@ -1,0 +1,17 @@
+query CheckAuditSessionAttachmentExists($audit_sessions_id: uuid!, $session_attachment_type_id: uuid!) {
+  audit_session_attachment(
+    where: {
+      audit_sessions_id: {_eq: $audit_sessions_id}, 
+      session_attachment_type_id: {_eq: $session_attachment_type_id}
+    },
+    limit: 1
+  ) {
+    id
+    audit_sessions_id
+    session_attachment_type_id
+    fname
+    fpath
+    created_at
+    updated_at
+  }
+}

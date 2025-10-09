@@ -1,0 +1,16 @@
+query getOnsiteAuditScoreByYear($year: Int!, $phrases_name: String!, $code: String!) {
+  onsite_audit_score_sheet(
+    where: {
+      is_deleted: { _eq: false }
+      doc_mgmt: { year: { _eq: $year } }
+      phrase: {name: {_eq: $phrases_name} code: {_eq: $code}}
+    }
+  ) {
+    id
+    name
+    doc_mgmt {
+      id
+      code
+    }
+  }
+}

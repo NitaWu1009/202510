@@ -1,0 +1,26 @@
+query getAuthorities($where: authorities_bool_exp = {}) {
+    authorities(where: $where) {
+        id
+        authority_name
+        authority_oid
+        central_name
+        central_authority_id
+        central_oid
+        higher_oid
+        highter_name
+        highter_authority_id
+        parent_name
+        parent_authority_id
+        parent_oid
+        is_infrastructure
+        infrastructure
+        updated_notes
+        property_name
+        sub_property_name
+        security_level
+        type_name
+        report_name
+        report_authority_id
+        report_oid
+    }
+}

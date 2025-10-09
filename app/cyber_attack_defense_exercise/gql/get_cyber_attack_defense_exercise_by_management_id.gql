@@ -1,0 +1,86 @@
+query getCyberAttackDefenseExerciseByManagementId($id: uuid!) {
+  cyber_attack_defense_exercise_management_by_pk(id: $id) {
+    id
+    year
+    authority_name
+    type_name
+    authority_id
+    fill_start_date
+    fill_end_date
+    fill_status
+    fill_date
+    mail_sent_at
+    last_submit_at
+    cyber_attack_defense_exercise_agency_contacts(where: {is_deleted: {_eq: false}}) {
+      authority_name
+      information_security_maintenance_vendors
+      primary_contact_name
+      primary_contact_phone
+      primary_contact_email
+      secondary_contact_name
+      secondary_contact_phone
+      secondary_contact_email
+      order_num
+    }
+    cyber_attack_defense_exercise_agency_ipv4s(where: {is_deleted: {_eq: false}}) {
+      ip_start
+      ip_end
+      order_num
+    }
+    cyber_attack_defense_exercise_agency_ipv6s(where: {is_deleted: {_eq: false}}) {
+      ip_start
+      ip_end
+      order_num
+    }
+    cyber_attack_defense_exercise_chief_contact_surveys(where: {is_deleted: {_eq: false}}) {
+      authority_name
+      editor
+      editor_contact_phone
+      secondary_contact_name
+      secondary_contact_phone
+      mail_server
+    }
+    cyber_attack_defense_exercise_chief_contact_persons(where: {is_deleted: {_eq: false}}) {
+      order_num
+      contact_type
+      unit
+      email
+      phone
+      telecom_carrier
+      mobile_os
+    }
+    cyber_attack_defense_exercise_excluded_system_inventories(where: {is_deleted: {_eq: false}}) {
+      affiliated_agency
+      affiliated_unit
+      external_ip_address_system_device
+      ict_system_classification
+      system_vendor
+      system_or_device_name
+      system_url
+      excluded_reason
+      order_num
+    }
+    cyber_attack_defense_exercise_se_excluded_ips(where: {is_deleted: {_eq: false}}) {
+      secondary_contact_name
+      secondary_contact_phone
+      editor_contact_phone
+      editor
+      authority_name
+    }
+    cyber_attack_defense_exercise_excluded_public_ip_lists(where: {is_deleted: {_eq: false}}) {
+      ip
+      note
+      order_num
+    }
+    cyber_attack_defense_exercise_system_inventories(where: {is_deleted: {_eq: false}}) {
+      affiliated_agency
+      affiliated_unit
+      external_ip_address_system_device
+      ict_system_classification
+      system_vendor
+      system_or_device_name
+      system_url
+      order_num
+    }
+  }
+}

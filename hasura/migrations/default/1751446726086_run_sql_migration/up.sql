@@ -1,0 +1,1 @@
+DROP FUNCTION IF EXISTS is_overdue_exercise(cyber cyber_attack_defense_exercise_management);

@@ -1,0 +1,13 @@
+comment on column "public"."social_engineering_exercise_management"."authority_id" is E'機關id';
+comment on column "public"."social_engineering_exercise_management"."authority_type" is E'機關類別 ex公務機關 或 特定非公務機關';
+comment on column "public"."social_engineering_exercise_management"."send_mail_at" is E'寄信時間';
+comment on column "public"."social_engineering_exercise_management"."last_filled_date" is E'最後填寫日期';
+comment on column "public"."social_engineering_exercise_management"."expected_fill_count" is E'應填次數';
+comment on column "public"."social_engineering_exercise_management"."actual_fill_count" is E'已填次數';
+comment on column "public"."social_engineering_exercise_management"."is_fully_completed" is E'本年度已達填報標準';
+comment on column "public"."social_engineering_exercise_management"."fill_start_date" is E'開始可填寫的日期';
+comment on column "public"."social_engineering_exercise_management"."fill_end_date" is E'結束可填寫的日期';
+comment on column "public"."social_engineering_exercise_management"."created_at" is E'建立時間';
+comment on column "public"."social_engineering_exercise_management"."updated_at" is E'更新時間';
+comment on column "public"."social_engineering_exercise_management"."deleted_at" is E'軟刪除時間';
+comment on column "public"."social_engineering_exercise_management"."is_deleted" is E'是否軟刪除';

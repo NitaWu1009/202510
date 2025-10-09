@@ -1,0 +1,19 @@
+# 取得該觀摩人員對該場次的心得回饋表
+# audit_session_id 場次 id
+# editor_id 填 audit_session_next_observations.next_observations_id
+# editor_type 填 observation
+getFeedbackFormsByAuditSessionIdEditorIdAndEditorType($audit_session_id: uuid!, $editor_id: uuid!, $editor_type: String!) {
+  feedback_forms(where: {
+    audit_session_id: {_eq: $audit_session_id}
+    editor_id: {_eq: $editor_id }
+    editor_type: {_eq: $editor_type}
+    is_deleted: {_eq: false}
+  }) {
+    id
+    audit_session_id
+    audit_flow_advice
+    experience_help
+    other_advice
+    editor_id
+  }
+}

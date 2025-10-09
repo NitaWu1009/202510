@@ -1,0 +1,16 @@
+# 取得該觀察員 or 觀摩人員心得回饋表
+query getFeedbackFormsByAuditSessionIdEditorIdAndEditorType($audit_session_id: uuid!, $editor_id: uuid!, $editor_type: String!) {
+  feedback_forms(where: {
+    audit_session_id: {_eq: $audit_session_id}
+    editor_id: {_eq: $editor_id }
+    editor_type: {_eq: $editor_type}
+    is_deleted: {_eq: false}
+  }) {
+    id
+    audit_session_id
+    audit_flow_advice
+    experience_help
+    other_advice
+    editor_id
+  }
+}

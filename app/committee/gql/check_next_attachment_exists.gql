@@ -1,0 +1,15 @@
+query CheckCommitteeAttachmentExists($next_committee_id: uuid!, $type: String!, $audit_year: Int!) {
+  next_committee_attachment(
+    where: {next_committee_id: {_eq: $next_committee_id}, type: {_eq: $type}, audit_year: {_eq: $audit_year}},
+    limit: 1
+  ) {
+    id
+    fname
+    fpath
+    audit_year
+    type
+    next_committee_id
+    created_at
+    updated_at
+  }
+}

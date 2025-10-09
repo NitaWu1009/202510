@@ -1,0 +1,10 @@
+mutation softDeleteAuditSessionMailAttachment($id: uuid!, $set: audit_session_mail_attachments_set_input!) {
+  update_audit_session_mail_attachments_by_pk(pk_columns: {id: $id}, _set: $set) {
+    id
+    audit_session_mail_id
+    fname
+    fpath
+    is_deleted
+    deleted_at
+  }
+}

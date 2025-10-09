@@ -1,0 +1,1 @@
+CREATE TABLE "public"."dongle_credential_audit_session" ("id" bigserial NOT NULL, "credential_id" uuid NOT NULL, "audit_session_id" uuid NOT NULL, "created_at" timestamptz NOT NULL DEFAULT now(), PRIMARY KEY ("id") , UNIQUE ("credential_id", "audit_session_id"));

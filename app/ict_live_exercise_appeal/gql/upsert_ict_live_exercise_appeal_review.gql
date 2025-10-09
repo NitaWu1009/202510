@@ -1,0 +1,25 @@
+mutation upsertIctLiveExerciseAppealReview(
+  $objects: [ict_live_exercise_appeal_review_insert_input!]!
+) {
+  insert_ict_live_exercise_appeal_review (
+    objects: $objects
+    on_conflict: {
+      constraint: ict_live_exercise_appeal_review_status_pkey
+      update_columns: [
+        applicant_result  # 申訴結果: 0: 申訴通過,撤銷此筆攻擊紀錄、1: 申訴不通過,維持此筆攻擊紀錄、2: 其他
+        applicant_result_other  # 申訴結果選擇其他時，須在此欄位補充描述
+        audit_date # 審核日期
+        applicant_result_comment # 申訴結果說明
+      ]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      applicant_result  # 申訴結果: 0: 申訴通過,撤銷此筆攻擊紀錄、1: 申訴不通過,維持此筆攻擊紀錄、2: 其他
+      applicant_result_other  # 申訴結果選擇其他時，須在此欄位補充描述
+      audit_date # 審核日期
+      applicant_result_comment # 申訴結果說明
+    }
+  }
+}

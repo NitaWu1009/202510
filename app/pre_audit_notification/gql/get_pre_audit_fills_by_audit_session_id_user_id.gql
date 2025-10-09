@@ -1,0 +1,33 @@
+# 取得委員填寫畫面
+query getPreAuditFillsByAuditSessionIdAndUserId($audit_session_id: uuid!, $audit_session_document_id: uuid!, $user_id: uuid!, $checklist_item_dimension_id: uuid!) {
+  audit_session_documents(where: {id: {_eq: $audit_session_document_id}}) {
+    id
+    checklist_documents{
+      id
+      checklist_topics(where: {is_deleted: {_eq: false}, dimension_id: {_eq: $checklist_item_dimension_id}}) {
+        id
+        checklist_items(where: {is_deleted: {_eq: false}}) {
+          id
+          content
+          checklist_entries(where: {is_deleted: {_eq: false}, audit_session_document_id: {_eq: $audit_session_document_id}}) {
+            id
+            checklist_item_id
+            checklist_result
+            checklist_reason
+            checklist_record
+            editor_type
+            editor_id
+            checklist_review_opinions(where: {user_id: {_eq: $user_id}, audit_session_id: {_eq: $audit_session_id}, is_deleted: {_eq: false}}) {
+              id
+              checklist_entry_id
+              review_opinion
+            }
+          }
+        }
+        title
+        order
+      }
+    }
+  }
+}
+

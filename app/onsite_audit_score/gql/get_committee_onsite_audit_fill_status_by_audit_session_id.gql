@@ -1,0 +1,9 @@
+query getCommitteeOnsiteAuditFillStatusByAuditSessionId($audit_session_id: uuid!) {
+  onsite_audit_score_fill_status_aggregate(
+    where: { audit_session_id: { _eq: $audit_session_id } fill_status: {_eq: true} user_type: {_eq: "committee"}}
+  ) {
+    aggregate {
+      count
+    }
+  }
+}

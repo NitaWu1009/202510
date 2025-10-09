@@ -1,0 +1,14 @@
+query getAuditSessionMailAndAttachmentsByAuditSessionId($audit_session_id: uuid!) {
+  audit_session_mails(where: { audit_session_id: {_eq: $audit_session_id}}) {
+    id
+    audit_session_id
+    topic
+    content
+    over_date
+    audit_session_mail_attachments(where: { is_deleted: { _eq: false } }) {
+      id
+      fpath
+      fname
+    }
+  }
+}

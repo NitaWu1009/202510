@@ -1,0 +1,13 @@
+table:
+  name: audit_statistic_data
+  schema: public
+select_permissions:
+  - role: user
+    permission:
+      columns:
+        - id
+        - type
+        - date
+        - data
+      filter: {}
+    comment: ""

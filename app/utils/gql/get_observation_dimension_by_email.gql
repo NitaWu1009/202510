@@ -1,0 +1,15 @@
+query getObservationDimensionByEmail($email: String!) {
+  next_committees(
+    where: {
+      email: { _eq: $email }
+      is_deleted: { _eq: false } 
+    }
+  ) {
+    id
+    dimension{
+      id
+      name
+    }
+  }
+}
+

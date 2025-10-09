@@ -1,0 +1,104 @@
+table:
+  name: second_party_audit_on_site_audit_file
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - content
+        - created_at
+        - is_deleted
+        - updated_at
+        - title
+        - fname
+        - fpath
+        - id
+        - second_party_audit_report_id
+        - order_num
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - content
+        - created_at
+        - is_deleted
+        - updated_at
+        - title
+        - fname
+        - fpath
+        - id
+        - second_party_audit_report_id
+        - order_num
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - content
+        - created_at
+        - is_deleted
+        - updated_at
+        - title
+        - fname
+        - fpath
+        - id
+        - second_party_audit_report_id
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - content
+        - created_at
+        - is_deleted
+        - updated_at
+        - title
+        - fname
+        - fpath
+        - id
+        - second_party_audit_report_id
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - content
+        - created_at
+        - fname
+        - fpath
+        - is_deleted
+        - order_num
+        - second_party_audit_report_id
+        - title
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - content
+        - created_at
+        - fname
+        - fpath
+        - is_deleted
+        - order_num
+        - second_party_audit_report_id
+        - title
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""

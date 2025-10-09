@@ -1,0 +1,118 @@
+table:
+  name: cyber_attack_defense_exercise_agency_contact
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - authority_name
+        - primary_contact_email
+        - primary_contact_name
+        - primary_contact_phone
+        - secondary_contact_email
+        - secondary_contact_name
+        - secondary_contact_phone
+        - cyber_attack_defense_exercise_management_id
+        - information_security_maintenance_vendors
+        - is_deleted
+        - order_num
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - authority_name
+        - primary_contact_email
+        - primary_contact_name
+        - primary_contact_phone
+        - secondary_contact_email
+        - secondary_contact_name
+        - secondary_contact_phone
+        - cyber_attack_defense_exercise_management_id
+        - information_security_maintenance_vendors
+        - is_deleted
+        - order_num
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - primary_contact_name
+        - primary_contact_email
+        - primary_contact_phone
+        - created_at
+        - is_deleted
+        - updated_at
+        - authority_name
+        - secondary_contact_name
+        - secondary_contact_email
+        - secondary_contact_phone
+        - id
+        - cyber_attack_defense_exercise_management_id
+        - information_security_maintenance_vendors
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - primary_contact_name
+        - primary_contact_email
+        - primary_contact_phone
+        - created_at
+        - is_deleted
+        - updated_at
+        - authority_name
+        - secondary_contact_name
+        - secondary_contact_email
+        - secondary_contact_phone
+        - id
+        - cyber_attack_defense_exercise_management_id
+        - information_security_maintenance_vendors
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - authority_name
+        - primary_contact_email
+        - primary_contact_name
+        - primary_contact_phone
+        - secondary_contact_email
+        - secondary_contact_name
+        - secondary_contact_phone
+        - cyber_attack_defense_exercise_management_id
+        - information_security_maintenance_vendors
+        - is_deleted
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_name
+        - primary_contact_email
+        - primary_contact_name
+        - primary_contact_phone
+        - secondary_contact_email
+        - secondary_contact_name
+        - secondary_contact_phone
+        - cyber_attack_defense_exercise_management_id
+        - information_security_maintenance_vendors
+        - is_deleted
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""

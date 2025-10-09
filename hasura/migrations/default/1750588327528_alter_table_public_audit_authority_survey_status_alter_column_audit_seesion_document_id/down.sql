@@ -1,0 +1,13 @@
+comment on column "public"."audit_authority_survey_status"."audit_seesion_document_id" is NULL;
+comment on column "public"."audit_authority_survey_status"."authority_name" is NULL;
+comment on column "public"."audit_authority_survey_status"."location" is NULL;
+comment on column "public"."audit_authority_survey_status"."department" is NULL;
+comment on column "public"."audit_authority_survey_status"."computer_numbers" is NULL;
+comment on column "public"."audit_authority_survey_status"."core_system_name" is NULL;
+comment on column "public"."audit_authority_survey_status"."admin_access_core_system_location" is NULL;
+comment on column "public"."audit_authority_survey_status"."domain_server_location" is NULL;
+comment on column "public"."audit_authority_survey_status"."admin_domain_server_access_location" is NULL;
+comment on column "public"."audit_authority_survey_status"."created_at" is NULL;
+comment on column "public"."audit_authority_survey_status"."updated_at" is NULL;
+comment on column "public"."audit_authority_survey_status"."deleted_at" is NULL;
+comment on column "public"."audit_authority_survey_status"."is_deleted" is NULL;

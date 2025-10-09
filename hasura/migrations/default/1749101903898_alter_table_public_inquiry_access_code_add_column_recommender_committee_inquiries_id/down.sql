@@ -1,0 +1,4 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- alter table "public"."inquiry_access_code" add column "recommender_committee_inquiries_id" uuid
+--  null;

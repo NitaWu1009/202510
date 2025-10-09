@@ -1,0 +1,7 @@
+mutation deleteIncompleteGeneratorItems($generator_id: uuid!) {
+    delete_audit_focus_generator_item(
+        where: {generator_id: {_eq: $generator_id}}
+    ) {
+        affected_rows
+    }
+}

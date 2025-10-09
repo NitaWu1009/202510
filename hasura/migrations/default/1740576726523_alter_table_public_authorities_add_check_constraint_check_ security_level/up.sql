@@ -1,0 +1,1 @@
+alter table "public"."authorities" add constraint "check_ security_level" check (security_level::text = ANY (ARRAY['A'::character varying::text, 'B'::character varying::text, 'C'::character varying::text]));

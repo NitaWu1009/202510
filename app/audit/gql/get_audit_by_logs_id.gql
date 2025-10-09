@@ -1,0 +1,17 @@
+query getAuditLogs($id: uuid!) {
+    audit_logs_by_pk(id: $id) {
+        audit_id
+        audits_content_units {
+            id
+        }
+        audit {
+            audit_category {
+                name
+            }
+        }
+    }
+    audit_categories(where: {is_active: {_eq: true}}) {
+        name
+        id
+    }
+}

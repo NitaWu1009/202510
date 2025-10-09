@@ -1,0 +1,9 @@
+query getUser($username: String!) {
+    user(where: {username: {_eq: $username}}) {
+        id
+        hashed_password
+        failed_count
+        first_failed_at
+        last_failed_at
+    }
+}

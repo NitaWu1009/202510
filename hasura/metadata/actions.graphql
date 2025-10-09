@@ -1,0 +1,1577 @@
+type Mutation {
+  change_password(
+    old_pwd: String!
+    new_pwd: String!
+  ): Detail
+}
+
+type Mutation {
+  create_audit_process_management_task(
+    audit_date: date!
+    fill_date_from: date!
+    fill_date_to: date!
+    authorities: [authorityPayload!]
+  ): CreateAuditProcessManagementTasksResponse
+}
+
+type Mutation {
+  create_audit_report_generator(
+    items: json!
+  ): CreateAuditReportGeneratorResponse
+}
+
+type Mutation {
+  create_cyber_attack_defense_exercise_management(
+    authorities: [uuid!]!
+    fill_start_date: date!
+    fill_end_date: date!
+    exercise_type: Int!
+  ): CreateCyberAttackDefenseExerciseManagementResponse!
+}
+
+type Mutation {
+  create_second_party_audit_reports_management(
+    authority_ids: [uuid!]!
+    fill_start_date: date!
+    fill_end_date: date!
+  ): CreateSecondPartyAuditReportsResponse
+}
+
+type Mutation {
+  create_social_engineering_exercise_management(
+    authorities_id: [uuid!]!
+    fill_start_date: date!
+    fill_end_date: date!
+    fill_count: Int!
+  ): CreateSocialEngineeringExerciseManagementResponse
+}
+
+type Mutation {
+  delete_cyber_attack_defense_exercises_management(
+    id: uuid
+    ids: [uuid!]
+  ): CreateCyberAttackDefenseExerciseManagementResponse!
+}
+
+type Mutation {
+  delete_second_party_audit_reports_management(
+    id: uuid!
+  ): DeleteSecondPartyAuditReportsResponse
+}
+
+type Mutation {
+  delete_social_engineering_exercises_detail(
+    id: uuid!
+  ): DeleteSocialEngineeringExercisesDetailResponse
+}
+
+type Mutation {
+  edit_cyber_attack_defense_exercise(
+    id: uuid!
+    authority_profile: AuthorityProfileInput
+    authority_system_inventory: [AuthoritySystemInventoryInput!]
+    authority_excluded_system_inventory: [AuthorityExcludedSystemInventoryFormInput!]
+    chief_contact_survey: ChiefContactSurveyFormInput
+    social_engineering_excluded_public_ip: SocialEngineeringExcludedPublicIPFormInput
+    is_saved: Boolean
+  ): EditCyberAttackDefenseExerciseResponse!
+}
+
+type Mutation {
+  edit_cyber_attack_defense_exercise_management(
+    id: uuid!
+    fill_start_date: date!
+    fill_end_date: date!
+  ): EditCyberAttackDefenseExerciseManagementResponse!
+}
+
+type Query {
+  get_audit(
+    category_id: uuid
+    is_active: Boolean
+    keyword: String
+    page: Int!
+    page_num: Int!
+    order_by: String
+    descending: Boolean
+  ): SearchAuditResp
+}
+
+type Query {
+  get_audit_focus_generators_by_session_id(
+    session_id: uuid!
+  ): GenericResponse
+}
+
+type Query {
+  get_audit_process_improvement_entry_history(
+    id: uuid!
+  ): GetAuditProcessManagementImprovementEntryHistoryResponse
+}
+
+type Query {
+  get_audit_process_management_task_data(
+    audit_process_management_task_id: uuid!
+    user_role: String!
+  ): GetAuditProcessManagementTaskDataResponse
+}
+
+type Query {
+  get_audit_process_management_tasks(
+    page_type: String!
+    year: String
+    authority_name: String
+    property_name: String
+    highter_name: String
+    central_name: String
+    audited_superior_agency_review_status: Int
+    audited_competent_authority_review_status: Int
+    audited_process_status: Int
+    is_num_of_keep_trace_bigger_zero: Boolean
+    page: Int
+    page_num: Int
+    sort_order: String
+    sort_by: String
+  ): GetAuditProcessManagementTasksResponse
+}
+
+type Query {
+  get_audit_report_generator(
+    page: Int!
+    page_size: Int!
+    sort_by: String
+    sort_order: String
+  ): AuditReportGeneratorItemsResponse
+}
+
+type Query {
+  get_audit_report_generator_item_audit_code_from_ai(
+    items: json!
+  ): GetAuditCodeFromAiResponse
+}
+
+type Query {
+  get_audit_report_generator_items(
+    session_id: uuid!
+  ): AuditReportGroupByDimensionResponse
+}
+
+type Query {
+  get_audit_session_notification_audit_sessions_page_service(
+    year: Int
+    notify_status: Boolean
+    authority_name: String
+    higher_name: String
+    central_name: String
+    limit: Int!
+    offset: Int!
+    sort_by: String
+    sort_order: String
+    keyword: String
+  ): GetAuditSessionNotificationAuditSessionsResponse
+}
+
+type Query {
+  get_audit_session_notification_data(
+    audit_session_id: uuid!
+  ): GenericResponse
+}
+
+type Query {
+  get_audit_session_notification_document_detail_data(
+    audit_session_document_id: uuid!
+  ): GenericResponse
+}
+
+type Query {
+  get_audit_sessions_technical_inspection_page_data(
+    authority_name: String
+    higher_name: String
+    central_name: String
+    limit: Int!
+    offset: Int!
+    sort_by: String
+    sort_order: String
+    keyword: String
+  ): GetAuditSessionTechnicalInspectionListResponse
+}
+
+type Query {
+  get_cyber_attack_defense_exercise(
+    id: uuid!
+  ): GetCyberAttackDefenseExerciseResponse
+}
+
+type Query {
+  get_data_search(
+    source_id: uuid
+    authority_name: String
+    highter_name: String
+    central_name: String
+    security_level: String
+    year: Int
+    month: Int
+    agency_id: uuid
+    keyword: String
+    page: Int!
+    page_num: Int!
+    upload_start_at: date
+    upload_end_at: date
+    order_by: String
+    descending: Boolean
+  ): SearchDocResp
+}
+
+type Query {
+  get_ict_live_exercise_appeal_browse(
+    ict_live_exercise_appeal_id: uuid!
+  ): BrowseIctLiveExerciseAppealResponse
+}
+
+type Query {
+  get_ict_live_exercise_appeal_review_browse(
+    ict_live_exercise_appeal_id: uuid!
+  ): BrowseIctLiveExerciseAppealResponse
+}
+
+type Query {
+  get_ict_live_exercise_appeal_review_review(
+    ict_live_exercise_appeal_id: uuid!
+  ): BrowseIctLiveExerciseAppealResponse
+}
+
+type Query {
+  get_ict_live_exercise_appeal_reviews(
+    application_date_from: date
+    application_date_to: date
+    applicant_agency: String
+    higher_agency: String
+    central_agency: String
+    authority_type: String
+    property_name: String
+    security_level: String
+    sort_order: String
+    sort_by: String
+    status: Int
+    page: Int!
+    page_num: Int!
+  ): GetIctLiveExerciseAppealsResponse
+}
+
+type Query {
+  get_ict_live_exercise_appeals(
+    application_date_from: date
+    application_date_to: date
+    applicant_agency: String
+    higher_agency: String
+    central_agency: String
+    authority_type: String
+    property_name: String
+    security_level: String
+    sort_order: String
+    sort_by: String
+    status: Int
+    page: Int!
+    page_num: Int!
+  ): GetIctLiveExerciseAppealsResponse
+}
+
+type Query {
+  get_observer_score(
+    audit_session_id: uuid!
+  ): AuditSessionObserverScoreResp
+}
+
+type Query {
+  get_onsite_audit_score_audit_sessions_page_data(
+    authority_name: String
+    higher_name: String
+    central_name: String
+    page_type: String!
+    limit: Int!
+    offset: Int!
+    sort_by: String
+    sort_order: String
+    keyword: String
+  ): GetOnsiteAuditScoreAuditSessionsResponse
+}
+
+type Query {
+  get_onsite_audit_score_data(
+    audit_session_id: uuid!
+    page_type: String!
+    queried_user_id: uuid
+  ): GenericResponse
+}
+
+type Query {
+  get_onsite_audit_score_feedback_data(
+    audit_session_id: uuid!
+    page_type: String!
+    queried_user_id: uuid
+  ): GetOnsiteAuditScoreFeedbackDataResponse
+}
+
+type Query {
+  get_pre_audit_notification_audit_sessions_page_data(
+    authority_name: String
+    higher_name: String
+    central_name: String
+    limit: Int!
+    offset: Int!
+    sort_by: String
+    sort_order: String
+    keyword: String
+  ): GetPreAuditNotificationAuditSessionsResponse
+}
+
+type Query {
+  get_pre_audit_notification_filling(
+    audit_session_id: uuid!
+    page_type: String!
+    queried_user_id: uuid
+  ): PreAuditNotificationFillingResponse
+}
+
+type Query {
+  get_pre_notification_recipients(
+    audit_session_id: uuid!
+    type: String!
+  ): GetPreNotificationRecipientsResponse
+}
+
+type Query {
+  get_recommendations_audit_sessions(
+    security_level: String
+    property_name: String
+    keyword: String
+    num: Int
+    security_level_order: Int
+    ci_audit_order: Int
+    executive_yuan_order: Int
+    easm_order: Int
+    bad_audit_result_order: Int
+    audit_interval_days_order: Int
+  ): [RecommendationsAuditSession]
+}
+
+type Query {
+  get_second_party_audit_details(
+    management_id: String!
+  ): GetAllAuditDetailsResponse
+}
+
+type Query {
+  get_second_party_audit_report(
+    id: uuid!
+  ): GetSecondPartyAuditReportResponse
+}
+
+type Query {
+  get_social_engineering_exercise_managements(
+    limit: Int!
+    offset: Int!
+    sort_by: String
+    sort_order: String
+    authority_name: String
+    authority_type: String
+    higher_name: String
+    central_name: String
+    property_name: String
+    security_level: String
+    roc_year: Int
+    keyword: String
+    is_fully_completed: Boolean
+  ): GetSocialEngineeringExerciseManagementsResponse
+}
+
+type Query {
+  get_social_engineering_exercises(
+    limit: Int!
+    offset: Int!
+    sort_by: String
+    sort_order: String
+    authority_name: String
+    authority_type: String
+    higher_name: String
+    central_name: String
+    property_name: String
+    security_level: String
+    is_fully_completed: Boolean
+  ): GetSocialEngineeringExerciseManagementsResponse
+}
+
+type Query {
+  get_social_engineering_exercises_detail(
+    social_engineering_exercise_management_id: uuid!
+  ): GetSocialEngineeringExercisesResponse
+}
+
+type Query {
+  get_technical_inspection_page_data(
+    audit_session_id: uuid
+  ): GetTechnicalInspectionResponse
+}
+
+type Mutation {
+  mark_recommendation_committees(
+    keyword: String
+    ci_domain: [uuid]
+    dimension_ids: [uuid]
+    num: Int
+  ): Detail
+}
+
+type Mutation {
+  mark_recommendation_observers(
+    keyword: String
+    ci_domain: [uuid]
+    dimension_ids: [uuid]
+    num: Int
+  ): Detail
+}
+
+type Mutation {
+  mark_session_next_committees: Detail
+}
+
+type Mutation {
+  mark_session_next_observers: Detail
+}
+
+type Mutation {
+  re_control_audit_process_management_task(
+    audit_process_management_tasks: [ReControlAuditProcessManagementTaskPayload!]
+  ): ReControlAuditProcessManagementTasksResponse
+}
+
+type Mutation {
+  reset_user_password(
+    user_id: uuid!
+    password: String!
+  ): Detail
+}
+
+type Mutation {
+  revise_onsite_audit_score_entry(
+    content: String!
+  ): ReviseOnsiteAuditScoreEntryResponse
+}
+
+type Mutation {
+  send_audit_control_notification_to_authorities(
+    audit_process_management_tasks: [AuditProcessManagementTaskMail!]
+  ): SendAuditControlNotificationToAuthoritiesResponse
+}
+
+type Mutation {
+  send_audit_session_notifications_mail(
+    audit_session_id: uuid!
+    topic: String!
+    content: String!
+    attachment_paths: [String!]
+  ): AuditSessionMailUpdateResponse
+}
+
+type Mutation {
+  send_pre_audit_notification_mail_to_committees(
+    audit_session_id: uuid!
+    recipients: [RecipientPayload!]
+  ): SendToPreAuditNotificationRecipientsResponse
+}
+
+type Mutation {
+  send_pre_audit_notification_mail_to_observations(
+    audit_session_id: uuid!
+    recipients: [RecipientPayload!]
+    other_workers: [RecipientPayload!]
+  ): SendToPreAuditNotificationRecipientsResponse
+}
+
+type Mutation {
+  send_pre_audit_notification_mail_to_observers(
+    audit_session_id: uuid!
+    recipients: [RecipientPayload!]
+  ): SendToPreAuditNotificationRecipientsResponse
+}
+
+type Mutation {
+  set_ict_live_exercise_appeal_review_review(
+    ict_live_exercise_appeal_id: uuid!
+    ict_live_exercise_appeal_review_id: uuid
+    applicant_result: Int!
+    applicant_result_other: String
+    audit_date: date!
+    applicant_result_comment: String!
+  ): BrowseIctLiveExerciseAppealResponse
+}
+
+type Mutation {
+  soft_delete_onsite_audit_file(
+    file_id: uuid!
+  ): DeleteOnsiteAuditFileResponse
+}
+
+type Mutation {
+  sort_audit_report_generator_items(
+    session_id: uuid!
+  ): SortAuditReportGeneratorResponse
+}
+
+type Mutation {
+  update_audit_report_generator_is_editable(
+    id: uuid!
+    order_num: Int
+    is_editable: Boolean
+    kick_out: Boolean
+    audit_code: String
+    corrections_content: String
+    is_hiding: Boolean
+  ): AuditReportGeneratorIsEditableResponse
+}
+
+type Mutation {
+  update_onsite_audit_file_content(
+    file_id: uuid!
+    content: String!
+  ): UpdateOnsiteAuditFileContentResponse
+}
+
+type Mutation {
+  update_onsite_audit_score_data(
+    audit_session_id: uuid!
+    is_completed: Boolean
+    page_type: String!
+    onsite_audit_score_entries: json!
+    onsite_audit_document_entries: json!
+    observer_score: json
+  ): UpdateOnsiteAuditScoreResponse
+}
+
+type Mutation {
+  update_user_is_active(
+    user_id: uuid!
+  ): UserIsActiveResp
+}
+
+type Mutation {
+  upsert_audit_process_management_task_data(
+    audit_process_management_task_id: uuid!
+    is_completed: Boolean!
+    authority_note: String
+    audit_process_management_improvement_entries: json
+    audit_process_management_improvement_entry_review: json
+    audit_process_management_task_agencies: json
+    user_role: String
+  ): UpsertAuditProcessManagementTaskDataResponse
+}
+
+type Mutation {
+  upsert_audit_session_notification_document_data(
+    is_completed: Boolean!
+    upsert_entries: json!
+    audit_session_document_id: uuid!
+    user_id: uuid!
+  ): GenericResponse
+}
+
+type Mutation {
+  upsert_technical_inspection_page_data(
+    audit_session_id: uuid!
+    is_completed: Boolean!
+    technical_inspection_entries: json!
+    technical_inspection_item_scores: json!
+  ): UpsertTechnicalInspectionResponse
+}
+
+input AuditNotificationSaveAndSendMailPayloadInput {
+  audit_session_mail_id: uuid
+  audit_session_id: uuid
+  topic: String!
+  content: String!
+  over_date: date
+  attachment_paths: [String!]
+}
+
+input RecipientPayload {
+  id: uuid!
+  email: String!
+}
+
+input authorityPayload {
+  id: uuid!
+  audit_session_id: uuid!
+}
+
+input ReControlAuditProcessManagementTaskPayload {
+  id: uuid!
+  audit_process_management_status_id: uuid!
+  audit_date: date!
+  fill_date_from: date!
+  fill_date_to: date!
+}
+
+input AuditProcessManagementTaskMail {
+  id: uuid!
+}
+
+input PostSecondPartyAuditReportsInput {
+  authority_id: [uuid!]!
+  fill_start_date: date!
+  fill_end_date: date!
+}
+
+input PostDeleteSecondPartyAuditReportsInput {
+  id: uuid!
+}
+
+input AuthorityProfileAgencyFillInFormInput {
+  authority_name: String
+  information_security_maintenance_vendors: String
+  primary_contact_name: String
+  primary_contact_phone: String
+  primary_contact_email: String
+  secondary_contact_name: String
+  secondary_contact_phone: String
+  secondary_contact_email: String
+  order_num: Int!
+}
+
+input AuthorityProfileAgencyIpv4FormInput {
+  ip_start: String
+  ip_end: String
+  order_num: Int!
+}
+
+input AuthorityProfileAgencyIpv6FormInput {
+  ip_start: String
+  ip_end: String
+  order_num: Int!
+}
+
+input AuthorityProfileInput {
+  id: uuid!
+  title: String
+  authority_profile_agency_fill_in: [AuthorityProfileAgencyFillInFormInput!]
+  authority_profile_agency_ipv4: [AuthorityProfileAgencyIpv4FormInput!]
+  authority_profile_agency_ipv6: [AuthorityProfileAgencyIpv6FormInput!]
+}
+
+input AuthoritySystemInventoryInput {
+  affiliated_agency: String
+  affiliated_unit: String
+  external_ip_address_system_device: String
+  ict_system_classification: Int
+  system_vendor: String
+  system_or_device_name: String
+  system_url: String
+  order_num: Int
+}
+
+input AuthorityExcludedSystemInventoryFormInput {
+  affiliated_agency: String
+  affiliated_unit: String
+  external_ip_address_system_device: String
+  ict_system_classification: Int
+  system_vendor: String
+  system_or_device_name: String
+  system_url: String
+  excluded_reason: String
+  order_num: Int!
+}
+
+input ChiefContactPersonFormInput {
+  contact_type: String
+  unit: String
+  email: String
+  phone: String
+  telecom_carrier: String
+  mobile_os: String
+  order_num: Int!
+}
+
+input ChiefContactSurveyFormInput {
+  authority_name: String
+  editor: String
+  editor_contact_phone: String
+  secondary_contact_name: String
+  secondary_contact_phone: String
+  mail_server: String
+  chief_contact_person: [ChiefContactPersonFormInput!]
+}
+
+input SocialEngineeringExcludedIPListInput {
+  ip: String
+  note: String
+  order_num: Int!
+}
+
+input SocialEngineeringExcludedPublicIPFormInput {
+  authority_name: String
+  editor: String
+  editor_contact_phone: String
+  secondary_contact_name: String
+  secondary_contact_phone: String
+  social_engineering_excluded_ip_list: [SocialEngineeringExcludedIPListInput!]
+}
+
+input UpdateOnsiteAuditFileContentInput {
+  file_id: uuid!
+  content: String!
+}
+
+input SoftDeleteOnsiteAuditFileInput {
+  file_id: uuid!
+}
+
+input GetAllAuditDetailsInput {
+  management_id: String!
+}
+
+type DocResp {
+  id: uuid!
+  data_date: date!
+  fname: String!
+  download_url: String!
+  search_count: Int!
+  authority_name: String!
+  highter_name: String
+  central_name: String
+  level: String
+  source: String
+  agency: String
+  created_at: date!
+  doc_updated_at: date!
+}
+
+type SearchDocResp {
+  page_total: Int
+  page: Int
+  data: [DocResp]
+}
+
+type Detail {
+  detail: String!
+}
+
+type UserIsActiveResp {
+  id: uuid!
+  is_active: Boolean!
+}
+
+type AuditSchema {
+  audit_category_id: uuid!
+  audit_category_name: String!
+  search_count: Int!
+  is_active: Boolean!
+  name: String!
+  id: uuid!
+  init_content: String!
+  template: String!
+  audit_logs: AuditLogs
+  audit_log_lastest_id: uuid!
+}
+
+type SearchAuditResp {
+  page_total: Int!
+  page: Int!
+  data: [AuditSchema]
+}
+
+type AuditLogs {
+  count: Int!
+  ids: [uuid]
+}
+
+type AuditSessionMailUpdateResponse {
+  id: uuid!
+  audit_session_id: uuid!
+  topic: String!
+  content: String!
+  authority_email: String!
+  notify_status: Boolean!
+}
+
+type SendMailToRecipientsResponse {
+  recipients: [Recipients!]
+}
+
+type Recipients {
+  id: uuid!
+  email: String!
+}
+
+type GetFindingAndScoringDataResponse {
+  audit_session_id: uuid!
+  onsite_audit_score: json!
+  onsite_audit_document: json!
+  observer_score: json!
+}
+
+type GetOnsiteAuditScoreDataResponse {
+  audit_session_id: uuid!
+  onsite_audit_score: json!
+  onsite_audit_document: json!
+  observer_score: json!
+}
+
+type UpdateOnsiteAuditScoreDataResponse {
+  onsite_audit_score: Boolean!
+  onsite_audit_document: Boolean!
+  observer_score: Boolean!
+}
+
+type GetAuditProcessManagmentDataResponse {
+  audit_process_management_task_id: uuid!
+  onsite_audit_document_entry: json!
+  onsite_audit_score_entry: json!
+  technical_inspection_entry: json!
+}
+
+type CreateAuditProcessManagementTasksResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type GetAuditProcessManagementTaskDataResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type GenericResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type UpsertAuditProcessManagementTaskDataResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type GetAuditSessionsDataResponse {
+  SystemMsgCode: String!
+  SystemMsg: String!
+  timestamp: timestamptz!
+  data: json!
+}
+
+type GetTechnicalInspectionDataResponse {
+  SystemMsgCode: String!
+  SystemMsg: String!
+  timestamp: timestamptz!
+  data: json!
+}
+
+type PreAuditNotificationPhrase {
+  code: String
+  name: String
+}
+
+type PreAuditNotificationAuditor {
+  id: uuid
+  name: String
+}
+
+type PreAuditNotificationAuthority {
+  id: uuid
+  highter_name: String
+  central_name: String
+  authority_name: String
+  security_level: String
+  property_name: String
+  sub_property_name: String
+}
+
+type PreAuditNotificationAuditSession {
+  id: uuid
+  on_site_audit_date: date
+  is_industry_control: Boolean
+  is_tech_inspection: Boolean
+  created_at: timestamptz
+  updated_at: timestamptz
+  audit_status: PreAuditNotificationPhrase
+  authority: PreAuditNotificationAuthority
+  auditor: PreAuditNotificationAuditor
+  role: [String]
+}
+
+type GetPreAuditNotificationAuditSessionsResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: PreAuditNotificationPage
+}
+
+type PreAuditNotificationPage {
+  page: Int
+  page_total: Int
+  audit_sessions: [PreAuditNotificationAuditSession!]
+}
+
+type SendToPreAuditNotificationRecipientsResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: [PreAuditNotificationRecipientResponse!]
+}
+
+type PreAuditNotificationRecipientResponse {
+  id: uuid
+  email: String
+}
+
+type GetPreNotificationRecipientsResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: GetPreNotificationRecipient
+}
+
+type RecipientResponse {
+  audit_session_next_id: uuid!
+  next_id: uuid!
+  email: String!
+  name: String!
+}
+
+type GetPreNotificationRecipient {
+  authority_name: String!
+  recipients: [RecipientResponse!]
+}
+
+type PreAuditNotificationFillingResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type AuditReportGeneratorItemsResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type AuditReportGroupByDimensionResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type CreateAuditReportGeneratorResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type RecommendationsAuditSession {
+  year: Int
+  authority_name: String!
+  security_level: String
+  property_name: String!
+  is_exists: Boolean!
+  authority_id: uuid!
+}
+
+type AuditProcessManagementTask {
+  id: uuid!
+  year: Int
+  audit_date: date!
+  fill_date_from: date!
+  fill_date_to: date!
+  on_site_audit_date: date!
+  authority_id: uuid!
+  authority_name: String!
+  highter_name: String!
+  higher_oid: String!
+  central_name: String!
+  central_oid: String!
+  audit_method: String!
+  audit_session_id: uuid!
+  authority_oid: String!
+  security_level: String!
+  audit_category: String!
+  property_name: String!
+  audit_process_management_status_id: uuid!
+  authority_type_name: String!
+  authority_note: String!
+  num_of_not_filled: Int!
+  num_of_keep_trace: Int!
+  num_of_filled: Int!
+}
+
+type ReControlAuditProcessManagementTasksResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: [AuditProcessManagementTask!]
+}
+
+type AuditProcessManagementTaskMailData {
+  id: uuid!
+}
+
+type SendAuditControlNotificationToAuthoritiesResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: [AuditProcessManagementTaskMailData!]
+}
+
+type CreateSecondPartyAuditReportsResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz!
+}
+
+type GetSecondPartyAuditReportResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz!
+  data: [SecondPartyAuditReportData!]
+}
+
+type SecondPartyAuditReportData {
+  id: uuid!
+  authority_name: String!
+  central_name: String
+  highter_name: String
+  type_name: String!
+  year: Int!
+  is_second_party_audit: Boolean!
+  ci_domain_type: [CiDomain!]
+  audit_report_management_date: date
+  audit_authority: [AuditAuthority!]
+  audit_not_conducted_reason: String
+  file_path: String
+  file_name: String
+  fill_status: Boolean
+}
+
+type CiDomain {
+  id: uuid!
+  name: String!
+}
+
+type AuditAuthority {
+  id: uuid!
+  name: String!
+}
+
+type DeleteSecondPartyAuditReportsResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz!
+}
+
+type CreateSocialEngineeringExerciseManagementResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz!
+}
+
+type GetSocialEngineeringExercisesResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz!
+  data: [SocialEngineeringExercise]
+}
+
+type SocialEngineeringExercise {
+  id: uuid!
+  social_engineering_exercise_management_id: uuid!
+  exercise_overview: String
+  social_engineering_exercise_start_date: date
+  social_engineering_exercise_end_date: date
+  exercise_criteria: Boolean
+  group_a_count: Int
+  group_b_count: Int
+  group_c_count: Int
+  group_d_count: Int
+  exercise_review: String
+  exercise_additional_suggestion: String
+  fill_status: Boolean
+  exercise_attachment_description: String
+  social_engineering_exercise_attachments: json
+  editor_id: uuid
+  editor_type: String
+  user: User
+  updated_at: timestamptz
+}
+
+type DeleteSocialEngineeringExercisesDetailResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz!
+}
+
+type IctLiveExerciseAppealRecord {
+  id: uuid
+  application_date: date
+  applicant_agency: String
+  applicant_name: String
+  applicant_phone: String
+  application_number: String
+  status: Int
+}
+
+type GetIctLiveExerciseAppealData {
+  page: Int
+  page_total: Int
+  ict_live_exercise_appeals: [IctLiveExerciseAppealRecord]
+}
+
+type GetIctLiveExerciseAppealsResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz!
+  data: GetIctLiveExerciseAppealData!
+}
+
+type IctLiveExerciseAppealAttachments {
+  id: uuid
+  ict_live_exercise_appeal_id: uuid
+  fpath: String
+  fname: String
+}
+
+type IctLiveExerciseAppealReview {
+  id: uuid
+  applicant_result: String
+  applicant_result_other: String
+  audit_date: date
+  applicant_result_comment: String
+}
+
+type IctLiveExerciseAppealBrowsingData {
+  id: uuid
+  application_date: date
+  applicant_agency: String
+  applicant_name: String
+  applicant_phone: String
+  application_number: String
+  attack_reference_code: String
+  attack_summary: String
+  appeal_reason: String
+  proof_description: String
+  ict_live_exercise_appeal_review: IctLiveExerciseAppealReview
+  ict_live_exercise_appeal_attachments: [IctLiveExerciseAppealAttachments]
+}
+
+type BrowseIctLiveExerciseAppealResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: IctLiveExerciseAppealBrowsingData
+}
+
+type CreateCyberAttackDefenseExerciseManagementResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz!
+}
+
+type EditCyberAttackDefenseExerciseManagementResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz!
+}
+
+type DeleteCyberAttackDefenseExerciseManagementResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz!
+}
+
+type GetCyberAttackDefenseExerciseResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz!
+  data: GetCyberAttackDefenseExerciseDataResponse
+}
+
+type GetCyberAttackDefenseExerciseDataResponse {
+  id: uuid!
+  authority_profile: AuthorityProfile
+  authority_system_inventory: [AuthoritySystemInventory!]
+  authority_excluded_system_inventory: [AuthorityExcludedSystemInventoryForm!]
+  chief_contact_survey: ChiefContactSurveyForm
+  social_engineering_excluded_public_ip: SocialEngineeringExcludedPublicIPForm
+}
+
+type AuthorityProfile {
+  id: uuid!
+  title: String!
+  authority_profile_agency_fill_in: [AuthorityProfileAgencyFillInForm!]
+  authority_profile_agency_ipv4: [AuthorityProfileAgencyIpv4Form!]
+  authority_profile_agency_ipv6: [AuthorityProfileAgencyIpv6Form!]
+}
+
+type AuthorityProfileAgencyFillInForm {
+  authority_name: String!
+  information_security_maintenance_vendors: String!
+  primary_contact_name: String!
+  primary_contact_phone: String!
+  primary_contact_email: String!
+  secondary_contact_name: String!
+  secondary_contact_phone: String!
+  secondary_contact_email: String!
+  order_num: Int!
+}
+
+type AuthorityProfileAgencyIpv4Form {
+  ip_start: String!
+  ip_end: String!
+  order_num: Int!
+}
+
+type AuthorityProfileAgencyIpv6Form {
+  ip_start: String!
+  ip_end: String!
+  order_num: Int!
+}
+
+type AuthoritySystemInventory {
+  affiliated_agency: String!
+  affiliated_unit: String!
+  external_ip_address_system_device: String!
+  ict_system_classification: Int!
+  system_vendor: String!
+  system_or_device_name: String!
+  system_url: String!
+  order_num: Int!
+}
+
+type AuthorityExcludedSystemInventoryForm {
+  affiliated_agency: String!
+  affiliated_unit: String!
+  external_ip_address_system_device: String!
+  ict_system_classification: Int!
+  system_vendor: String!
+  system_or_device_name: String!
+  system_url: String!
+  excluded_reason: String!
+  order_num: Int!
+}
+
+type ChiefContactSurveyForm {
+  authority_name: String!
+  editor: String!
+  editor_contact_phone: String!
+  secondary_contact_name: String!
+  secondary_contact_phone: String!
+  mail_server: String!
+  chief_contact_person: [ChiefContactPersonForm!]
+}
+
+type ChiefContactPersonForm {
+  contact_type: String!
+  unit: String!
+  email: String!
+  phone: String!
+  telecom_carrier: String!
+  mobile_os: String!
+  order_num: Int!
+}
+
+type SocialEngineeringExcludedPublicIPForm {
+  authority_name: String!
+  editor: String!
+  editor_contact_phone: String!
+  secondary_contact_name: String!
+  secondary_contact_phone: String!
+  social_engineering_excluded_ip_list: [SocialEngineeringExcludedIPList!]
+}
+
+type SocialEngineeringExcludedIPList {
+  ip: String!
+  note: String
+  order_num: Int!
+}
+
+type EditCyberAttackDefenseExerciseResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz!
+}
+
+type AuditReportGeneratorIsEditableResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: AuditReportGeneratorIsEditable
+}
+
+type AuditReportGeneratorIsEditable {
+  id: uuid
+  is_editable: Boolean
+  is_hiding: Boolean
+  kick_out: Boolean
+  editor_id: uuid
+  editor_name: String
+  editor_type: String
+  order_num: Int
+}
+
+type ReviseOnsiteAuditScoreEntryResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type SortAuditReportGeneratorResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type GetAuditCodeFromAiResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type GetAuditProcessManagementTasksResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type GetAuditProcessManagementImprovementEntryHistoryResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type UpdateOnsiteAuditFileContentResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz!
+  data: OnsiteAuditFileOutput
+}
+
+type DeleteOnsiteAuditFileResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz!
+  data: OnsiteAuditFileOutput
+}
+
+type OnsiteAuditFileOutput {
+  id: uuid!
+  title: String!
+  fname: String!
+  fpath: String!
+  order_num: Int!
+  content: String
+}
+
+type GetOnsiteAuditScoreAuditSessionsResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: OnsiteAuditScorePage
+}
+
+type OnsiteAuditScorePage {
+  page: Int
+  page_total: Int
+  audit_sessions: [OnsiteAuditScoreAuditSession]
+}
+
+type OnsiteAuditScoreAuditSession {
+  id: uuid
+  on_site_audit_date: date
+  is_industry_control: Boolean
+  is_tech_inspection: Boolean
+  created_at: timestamptz
+  updated_at: timestamptz
+  phrase: OnsiteAuditScorePhrase
+  authority: OnsiteAuditScoreAuthority
+  auditor: OnsiteAuditScoreAuditor
+}
+
+type OnsiteAuditScorePhrase {
+  code: String
+  name: String
+}
+
+type OnsiteAuditScoreAuthority {
+  id: uuid
+  highter_name: String
+  central_name: String
+  authority_name: String
+  security_level: String
+  property_name: String
+  sub_property_name: String
+}
+
+type OnsiteAuditScoreAuditor {
+  id: uuid
+  name: String
+}
+
+type GetAuditSessionNotificationAuditSessionsResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: AuditSessionNotificationPage
+}
+
+type AuditSessionNotificationPage {
+  page: Int
+  page_total: Int
+  audit_sessions: [AuditSessionNotificationAuditSession]
+}
+
+type AuditSessionNotificationAuditSession {
+  id: uuid
+  on_site_audit_date: date
+  is_industry_control: Boolean
+  is_tech_inspection: Boolean
+  created_at: timestamptz
+  updated_at: timestamptz
+  audit_status: AuditSessionNotificationPhrase
+  authority: AuditSessionNotificationAuthority
+  auditor: AuditSessionNotificationAuditor
+  role: String
+  notify_status: Boolean
+}
+
+type AuditSessionNotificationPhrase {
+  code: String
+  name: String
+}
+
+type AuditSessionNotificationAuthority {
+  id: uuid
+  highter_name: String
+  central_name: String
+  authority_name: String
+  security_level: String
+  property_name: String
+  sub_property_name: String
+}
+
+type AuditSessionNotificationAuditor {
+  id: uuid
+  name: String
+}
+
+type GetAllAuditDetailsData {
+  report_main_data: json
+  audited_organizations: [json]!
+  improvement_items: [json]!
+  audit_dimensions: [json]!
+  improvement_schedules: [json]!
+  onsite_audit_files: [json]!
+}
+
+type GetAllAuditDetailsResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz!
+  data: GetAllAuditDetailsData!
+}
+
+type GetOnsiteAuditScoreFeedbackDataResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: GetOnsiteAuditScoreFeedbackData
+}
+
+type GetOnsiteAuditScoreFeedbackData {
+  audit_session_id: uuid!
+  feedback_forms: [FeedbackForm]
+  queried_user_id: uuid
+  queried_users: [json]
+}
+
+type FeedbackForm {
+  id: uuid!
+  audit_session_id: uuid!
+  audit_flow_advice: String
+  experience_help: String
+  other_advice: String
+  editor_id: uuid
+}
+
+type User {
+  id: uuid!
+  username: String!
+  nickname: String!
+  email: String!
+  phone_number: String
+}
+
+type UpdateOnsiteAuditScoreResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type UpsertTechnicalInspectionResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type GetTechnicalInspectionResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type GetAuditSessionTechnicalInspectionListResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type GetSocialEngineeringExerciseManagementsResponse {
+  system_msg_code: Int!
+  system_msg: String!
+  timestamp: timestamptz
+  data: json
+}
+
+type AuditSessionObserverScoreResp {
+  observer_scores: [AuditSessionObserverScoreBase]
+}
+
+type AuditSessionObserverScoreBase {
+  id: uuid!
+  name: String!
+  authority_name: String
+  score: Int!
+  objective_score: Int
+  items: [FeedbackItem]
+}
+
+type FeedbackItem {
+  title: String!
+  due_date: date!
+  submission_date: date!
+}
+

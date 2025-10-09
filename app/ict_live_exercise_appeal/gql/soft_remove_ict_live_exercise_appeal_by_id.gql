@@ -1,0 +1,16 @@
+# 軟刪除附件
+mutation softRemoveIctLiveExerciseAppealAttachmentById($id: uuid!) {
+  update_ict_live_exercise_appeal_attachments_by_pk(pk_columns: {id: $id}, _set: {
+    is_deleted: true,
+    deleted_at: "now()"
+  }) {
+    id
+    ict_live_exercise_appeal_id
+    fname
+    fpath
+    created_at
+    updated_at
+    is_deleted
+    deleted_at
+  }
+}

@@ -1,0 +1,16 @@
+query SearchNextCommitteesByYear($year: Int!) {
+  next_committees(where: {year: {_eq: $year}, is_selected: {_eq: false}, is_agree: {_eq: false}}) {
+    id
+    name
+    email
+    authority_id
+    job_title
+    dimension_id
+    committee_type_id
+    committee {
+      id
+      name
+      email
+    }
+  }
+}

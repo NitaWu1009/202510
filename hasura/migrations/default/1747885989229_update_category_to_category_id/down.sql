@@ -1,0 +1,8 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- ALTER TABLE checklist
+-- RENAME COLUMN category TO category_id;
+--
+-- ALTER TABLE checklist
+-- ALTER COLUMN category_id TYPE UUID
+-- USING category_id::uuid;

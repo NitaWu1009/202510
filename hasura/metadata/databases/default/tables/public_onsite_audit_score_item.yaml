@@ -1,0 +1,160 @@
+table:
+  name: onsite_audit_score_item
+  schema: public
+object_relationships:
+  - name: onsite_audit_score_sheet
+    using:
+      foreign_key_constraint_on: sheet_id
+  - name: phrase
+    using:
+      foreign_key_constraint_on: dimension_id
+array_relationships:
+  - name: onsite_audit_score_entries
+    using:
+      foreign_key_constraint_on:
+        column: item_id
+        table:
+          name: onsite_audit_score_entry
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - content
+        - created_at
+        - dimension_id
+        - max_score
+        - sheet_id
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-doc-management-all-all
+          - is_deleted:
+              _eq: false
+      columns:
+        - content
+        - created_at
+        - dimension_id
+        - max_score
+        - sheet_id
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - id
+        - sheet_id
+        - deleted_at
+        - created_at
+        - is_deleted
+        - updated_at
+        - max_score
+        - dimension_id
+        - content
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - content
+        - created_at
+        - deleted_at
+        - dimension_id
+        - id
+        - is_deleted
+        - max_score
+        - sheet_id
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - content
+        - created_at
+        - deleted_at
+        - dimension_id
+        - id
+        - is_deleted
+        - max_score
+        - sheet_id
+        - updated_at
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - audit-doc-management-all-all
+                        - audit-session-notification-all-all
+                        - audit-focus-generator-all-all
+                        - pre-audit-notification-all-all
+                        - onsite-audit-score-all-all
+                        - observer-audit-document-fill-all-all
+                        - observation-audit-document-fill-all-all
+                        - audit-report-generator-all-all
+          - is_deleted:
+              _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - content
+        - deleted_at
+        - dimension_id
+        - is_deleted
+        - max_score
+        - sheet_id
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - content
+        - deleted_at
+        - dimension_id
+        - is_deleted
+        - max_score
+        - sheet_id
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-doc-management-all-all
+          - is_deleted:
+              _eq: false
+      check: null
+    comment: ""

@@ -1,0 +1,11 @@
+query getIctLiveExerciseAppealById($id: uuid!) {
+  ict_live_exercise_appeal(
+    where: {
+      id: {_eq: $id},
+      is_deleted: {_eq: false},
+    }
+  ){
+    id
+    fill_status
+  }
+}

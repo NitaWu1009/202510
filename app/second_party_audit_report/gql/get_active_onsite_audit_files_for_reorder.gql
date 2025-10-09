@@ -1,0 +1,12 @@
+query getActiveOnsiteAuditFilesForReorder($report_id: uuid!) {
+  second_party_audit_on_site_audit_file(
+    where: {
+      second_party_audit_report_id: { _eq: $report_id }
+      is_deleted: { _eq: false }
+    }
+    order_by: { order_num: asc }
+  ) {
+    id
+    order_num
+  }
+}

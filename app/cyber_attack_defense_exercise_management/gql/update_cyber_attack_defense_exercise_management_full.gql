@@ -1,0 +1,42 @@
+mutation updateCyberAttackDefenseExerciseManagementFull(
+  $id: uuid!
+  $authority_id: uuid
+  $authority_name: String
+  $type_name: String
+  $fill_start_date: date
+  $fill_end_date: date
+  $fill_status: Boolean
+  $mail_sent_at: timestamptz
+  $last_submit_at: timestamptz
+  $year: Int
+  $exercise_type: Int
+  $is_deleted: Boolean
+) {
+  update_cyber_attack_defense_exercise_management_by_pk(
+    pk_columns: { id: $id }
+    _set: {
+      authority_id: $authority_id
+      authority_name: $authority_name
+      type_name: $type_name
+      fill_start_date: $fill_start_date
+      fill_end_date: $fill_end_date
+      fill_status: $fill_status
+      mail_sent_at: $mail_sent_at
+      last_submit_at: $last_submit_at
+      year: $year
+      exercise_type: $exercise_type
+      is_deleted: $is_deleted
+    }
+  ) {
+    id
+    authority_name
+    type_name
+    fill_start_date
+    fill_end_date
+    fill_status
+    year
+    exercise_type
+    is_deleted
+    updated_at
+  }
+}

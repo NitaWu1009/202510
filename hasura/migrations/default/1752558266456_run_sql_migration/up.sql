@@ -1,0 +1,3 @@
+ALTER TABLE public.cyber_attack_defense_exercise_agency_ipv6
+ADD CONSTRAINT cade_agency_ipv6_management_id_order_num_key
+UNIQUE (cyber_attack_defense_exercise_management_id, order_num);

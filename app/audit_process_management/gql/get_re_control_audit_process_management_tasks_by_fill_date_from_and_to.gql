@@ -1,0 +1,39 @@
+query getReControlAuditProcessManagementTasks($search_fill_date_from: date!, $search_fill_date_to: date!) {
+  audit_process_management_task(where: {
+      _and: [
+        { fill_date_to: { _gte: $search_fill_date_from } },
+        { fill_date_from: { _lte: $search_fill_date_to } },
+        { num_of_keep_trace: { _gte: 1 }},
+        { audit_process_management_status: { audited_process_status: { _eq: 3 } } },
+        { is_deleted: {_eq: false} },
+      ],
+  }, order_by: {updated_at: desc}) {
+    id  # 管考作業id
+    year # 年度
+    audit_date # 管考日期
+    on_site_audit_date # 稽核日期(場次時間)
+    authority_id # 機關 id
+    authority_name # 機關名稱
+    highter_name # 上一級機關名稱
+    central_name # 中央機關名稱
+    audit_session_id # 稽核場次 id
+    audit_process_management_status {
+      id # 最新的管考審核狀態 id
+      audited_process_status # 稽核管考狀態: 0-填寫中 1-上級機關審核中 2-主管機關審核中 3-審核完成 4-上級幾管審核退回 5-主管機關審核退回
+    } # 管考作業狀態
+    updated_at # 最後異動時間
+  }
+  audit_process_management_task_aggregate(where: {
+      _and: [
+        { fill_date_to: { _gte: $search_fill_date_from } },
+        { fill_date_from: { _lte: $search_fill_date_to } },
+        { num_of_keep_trace: { _gte: 1 }},
+        { audit_process_management_status: { audited_process_status: { _eq: 3 } } },
+        { is_deleted: {_eq: false} },
+      ],
+  }) {
+    aggregate {
+      count
+    }
+  }
+}

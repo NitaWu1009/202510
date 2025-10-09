@@ -1,0 +1,19 @@
+query getAuditDocumentMgmtByYearType($code: String!, $year: Int!) {
+  audit_document_mgmt(
+    where: {
+      year: {_eq: $year},
+      code: {_eq: $code},
+      is_deleted: {_eq: false},
+    }
+  ) {
+    id
+    year
+    name
+    code
+    audit_emails {
+      id
+      topic
+      content
+    }
+  }
+}

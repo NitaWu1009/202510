@@ -1,0 +1,14 @@
+query CheckCommitteeExists($id: uuid!) {
+  committee_by_pk(id: $id) {
+    id
+    name
+    email
+    job_title
+    phone_number
+    mobile_number
+    authority_id
+    dimension_id
+    committee_type_id
+    created_at
+  }
+}

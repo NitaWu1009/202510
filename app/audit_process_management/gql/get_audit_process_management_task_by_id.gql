@@ -1,0 +1,15 @@
+query getAuditProcessManagementTaskById($id: uuid!) {
+  audit_process_management_task(
+    where: {
+      id: { _eq: $id },
+      is_deleted: {_eq: false},
+    }
+  ) {
+    id
+    audit_process_management_status_id
+    audit_date
+    audit_session_id
+    fill_date_from
+    fill_date_to
+  }
+}

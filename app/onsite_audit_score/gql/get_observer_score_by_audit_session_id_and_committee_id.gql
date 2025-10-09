@@ -1,0 +1,14 @@
+query getObserveScoreByAuditSessionIdAndCommitteeId($audit_session_id: uuid!, $next_committee_id: uuid!) {
+  observer_score(
+    where:{
+      is_deleted: {_eq: false}
+      audit_session_id: {_eq: $audit_session_id}
+      next_committee_id: {_eq: $next_committee_id}
+    }
+  ){
+    id
+    next_committee_id
+    next_observer_id
+    score
+  }
+}

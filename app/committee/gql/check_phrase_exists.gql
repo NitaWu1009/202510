@@ -1,0 +1,7 @@
+query CheckPhraseExists($name: String!, $code: String!) {
+  phrases(where: {name: {_eq: $name}, code: {_eq: $code}}) {
+    id
+    name
+    code
+  }
+}

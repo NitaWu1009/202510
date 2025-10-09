@@ -1,0 +1,31 @@
+query getAuditChecklistDocumentDetailById($audit_session_document_id: uuid!) {
+  audit_session_documents(
+    where: {
+      id: { _eq: $audit_session_document_id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    checklist_documents{
+      checklist_topics{
+        checklist_items{
+          id
+          content
+          audit_focus
+          audit_basis
+          audit_reference
+          audit_evidence
+          order
+          checklist_entries(where: { audit_session_document_id: { _eq: $audit_session_document_id } }){
+            checklist_result
+            checklist_reason
+            checklist_record
+          }
+        }
+        title
+        order
+        dimension_id
+      }
+    }
+  }
+}

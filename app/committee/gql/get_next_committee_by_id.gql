@@ -1,0 +1,27 @@
+query GetNextCommitteeById($id: uuid!) {
+  next_committees_by_pk(id: $id) {
+    id
+    name
+    email
+    job_title
+    phone_number
+    special_feedback
+    is_selected
+    dimension_id
+    committee_type_id
+    is_ai_recommend
+    is_agree
+    committee_id
+    authority_id
+    year
+    created_at
+    updated_at
+    diet_type_id
+    plate
+    bank_account
+    diet_type {
+      id
+      name
+    }
+  }
+}

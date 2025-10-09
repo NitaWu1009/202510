@@ -1,0 +1,1 @@
+ALTER TABLE "public"."observer_attachment" DROP COLUMN IF EXISTS "audit_year";

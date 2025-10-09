@@ -1,0 +1,1 @@
+alter table "public"."onsite_audit_score_sheet" add constraint "onsite_audit_score_sheet_category_check" check (CHECK (category_id::text = ANY (ARRAY['strat_mgmt_tech'::character varying::text, 'ind_control'::character varying::text])));

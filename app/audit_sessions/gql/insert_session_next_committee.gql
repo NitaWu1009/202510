@@ -1,0 +1,7 @@
+mutation InsertSessionNextCommittee($next_committees_id: uuid!, $audit_session_id: uuid!, $year: Int!) {
+  insert_audit_session_next_committees(objects: {next_committees_id: $next_committees_id, audit_session_id: $audit_session_id, year: $year}) {
+    returning {
+      id
+    }
+  }
+}

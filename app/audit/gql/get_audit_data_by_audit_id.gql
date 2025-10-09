@@ -1,0 +1,28 @@
+query getAuditDataByAuditId($id: uuid!) {
+    audit_logs(where: {audit_id: {_eq: $id}, is_deleted: {_eq: false}}, order_by: {created_at: desc}, limit: 1) {
+        created_at
+        audits_attachments {
+            fpath
+            fname
+            is_deleted
+        }
+        audits_content_units {
+            code
+            id
+            level
+            name
+            order
+            parent_id
+            is_deleted
+        }
+        audit {
+            init_content
+            is_active
+            audit_category {
+                name
+            }
+            template
+            name
+        }
+    }
+}

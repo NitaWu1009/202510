@@ -1,0 +1,7 @@
+query getDimensions {
+  phrases(where: { code: { _eq: "dimension" } }) {
+    id
+    code
+    name
+  }
+}

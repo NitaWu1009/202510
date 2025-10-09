@@ -1,0 +1,14 @@
+mutation softDeleteSingleOnsiteAuditFile($file_id: uuid!) {
+  update_second_party_audit_on_site_audit_file_by_pk(
+    pk_columns: { id: $file_id }
+    _set: { is_deleted: true }
+  ) {
+    id
+    title
+    fname
+    fpath
+    order_num
+    is_deleted
+    second_party_audit_report_id
+  }
+}

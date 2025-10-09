@@ -1,0 +1,10 @@
+query getAuditProcessManagementStatusById($id: uuid!) {
+  audit_process_management_status_by_pk(id: $id) {
+    id
+    audit_session_id
+    admin_submit_date
+    audited_agency_submit_date
+    audited_superior_agency_submit_date
+    audited_competent_authority_submit_date
+  }
+}

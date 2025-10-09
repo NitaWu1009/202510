@@ -1,0 +1,79 @@
+{% extends "oidc/base.html" %} {% block title %}授權{% endblock %} {% block main
+%}
+<div class="box-sizing:border-box_*">
+    <div
+        class="bg:white r:10 shadow:0|14|28|rgba(0,0,0,.25),0|10|10|rgba(0,0,0,.22) rel overflow:hidden w:320 max-w:full min-h:480">
+        <div class="abs top:0 h:full ~all|500ms|ease-in-out left:0 w:full z:2">
+            <form class="bg:white flex ai:center jc:center flex:col p:0|50 h:full t:center"
+                action="{{api_host}}/consent" method="post" id="form">
+                <h1 class="f:bold m:8|0">授權</h1>
+                <span class="f:14">{{nickname}} 您將進行以下功能的授權</span>
+
+                <div class="grid-cols:1 pt:16 gap:8|16">
+                    {% for scope in scopes %}
+                    {% if scope.is_show %}
+                    <div :id="{{scope.name}}" class="t:left f:16">
+                        {% else %}
+                        <div :id="{{scope.name}}" class="t:left f:16 hide">
+                            {% endif %}
+                            <input type="checkbox" name="grant_scope" value="{{scope.name}}" :id="{{scope.name}}"
+                                checked onclick="return false;" />
+                            <label class="user-select:none" :for="{{scope.name}}">{{scope.description}}</label>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <input type="hidden" name="challenge" value="{{challenge}}" />
+                    <input type="hidden" name="csrf_token" value="{{csrf_token}}" />
+                    <input type="hidden" id="accept" name="accept" value="false" />
+                    <input type="hidden" name="login_type" value="{{ login_type }}" />
+                    <input type="hidden" name="login_hint" value="{{ login_hint }}" />
+                    <input type="hidden" name="page" value="{{ page }}" />
+                    <input type="hidden" name="code" value="{{ code }}" />
+                    <div class="w:full flex jc:center pt:72">
+                        <input type="checkbox" name="remember" id="remember" /><label class="f:12 user-select:none"
+                            for="remember">記住設定</label>
+                    </div>
+                    <div class="flex w:full gap:16 pt:16 jc:center">
+                        <button id="rejectBtn" type="button"
+                            class="r:16 b:1|solid|#4e9875 bg:white f:#4e9875 f:12 f:bold p:12|20 ls:1 ~transform|80ms|ease-in transform:scale(0.95):active">
+                            拒絕</button><button id="acceptBtn" type="button"
+                            class="r:16 b:1|solid|#4e9875 bg:#4e9875 f:white f:12 f:bold p:12|20 ls:1 ~transform|80ms|ease-in transform:scale(0.95):active">
+                            接受
+                        </button>
+                    </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %} {% block script %}
+<script>
+    // toast
+    let error = "{{error|default('', true)}}";
+    if (error) {
+        Toastify({
+            text: error,
+            close: true,
+            position: "center",
+            stopOnFocus: true,
+            style: {
+                background: "#ffc107",
+            },
+        }).showToast();
+    }
+
+    let form = document.getElementById("form");
+    let rejectBtn = document.getElementById("rejectBtn");
+    let acceptBtn = document.getElementById("acceptBtn");
+    let accept = document.getElementById("accept");
+
+    rejectBtn.addEventListener("click", () => {
+        accept.value = 'false';
+        form.submit();
+    })
+    acceptBtn.addEventListener("click", () => {
+        accept.value = 'true';
+        form.submit();
+    })
+</script>
+{% endblock %}

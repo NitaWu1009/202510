@@ -1,0 +1,140 @@
+table:
+  name: onsite_audit_score_entry
+  schema: public
+object_relationships:
+  - name: audit_session
+    using:
+      foreign_key_constraint_on: audit_session_id
+  - name: onsite_audit_score_item
+    using:
+      foreign_key_constraint_on: item_id
+insert_permissions:
+  - role: committee_onsite_audit
+    permission:
+      check:
+        is_deleted:
+          _eq: false
+      columns:
+        - audit_session_id
+        - id
+        - item_id
+        - member_id
+        - member_type
+        - score
+    comment: ""
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - id
+        - item_id
+        - member_id
+        - score
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - id
+        - item_id
+        - member_id
+        - score
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - is_deleted
+        - score
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - item_id
+        - member_id
+        - member_type
+        - audit_session_id
+      filter:
+        _and:
+          - is_deleted:
+              _eq: false
+          - audit_session_id:
+              _eq: x-hasura-audit-session-id
+          - member_id:
+              _eq: x-hasura-user-id
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - is_deleted
+        - score
+        - created_at
+        - deleted_at
+        - updated_at
+        - audit_session_id
+        - id
+        - item_id
+        - member_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - is_deleted
+        - score
+        - created_at
+        - deleted_at
+        - updated_at
+        - audit_session_id
+        - id
+        - item_id
+        - member_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - deleted_at
+        - is_deleted
+        - member_id
+        - member_type
+        - score
+      filter:
+        _and:
+          - is_deleted:
+              _eq: false
+          - audit_session_id:
+              _eq: x-hasura-audit-session-id
+          - member_id:
+              _eq: x-hasura-user-id
+      check: null
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - deleted_at
+        - is_deleted
+        - score
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - deleted_at
+        - is_deleted
+        - score
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

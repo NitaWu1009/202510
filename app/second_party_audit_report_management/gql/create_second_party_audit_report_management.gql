@@ -1,0 +1,17 @@
+mutation createSecondPartyAuditReports($objects: [second_party_audit_report_management_insert_input!]!) {
+  insert_second_party_audit_report_management(objects: $objects) {
+    affected_rows
+    returning {
+      id
+      authority_id
+      authority_name
+      type_name
+      year
+      fill_start_date
+      fill_end_date
+      second_party_audit_report_id
+      created_at
+      updated_at
+    }
+  }
+}

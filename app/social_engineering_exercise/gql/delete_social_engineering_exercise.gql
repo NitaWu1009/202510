@@ -1,0 +1,19 @@
+mutation deleteSocialEngineeringExercise($id: uuid!) {
+  update_social_engineering_exercise_by_pk(pk_columns: {id: $id},  _set: { is_deleted: true }) 
+  {
+    id
+    is_deleted
+    deleted_at
+  }
+  update_social_engineering_exercise_attachments(
+    where: {social_engineering_exercise_id: {_eq: $id}}
+    _set: { is_deleted: true }
+  ){
+    affected_rows
+    returning {
+      id
+      is_deleted
+    }
+  }
+}
+

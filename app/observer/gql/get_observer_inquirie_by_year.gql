@@ -1,0 +1,10 @@
+query getRecommenderInquires($year: Int!) {
+  recommender_inquiries(where: {year: {_eq: $year}}) {
+    pre_observer_id
+    is_replied
+    authority_id
+    inquiry_access_codes {
+      id
+    }
+  }
+}

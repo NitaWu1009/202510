@@ -1,0 +1,12 @@
+query getAuthorityById($id: uuid!) {
+  authorities(where: {id: {_eq: $id}, is_active: {_eq: true}}) {
+    id
+    authority_name
+    type_name
+    highter_name # 上級機關名稱
+    highter_authority_id # 上級機關id
+    central_name # 中央機關名稱
+    central_authority_id # 中央機關id
+    email # 信箱
+  }
+}

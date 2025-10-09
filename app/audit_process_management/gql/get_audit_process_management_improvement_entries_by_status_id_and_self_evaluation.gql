@@ -1,0 +1,26 @@
+# 取出持續追蹤的待審核事項
+query getAuditProcessManagementImprovementEntriesByStatusIdAndSelfEvaluation(
+  $audit_session_id: uuid!,
+  $self_evaluation: Int!,
+) {
+  audit_report_generator(
+    where: {
+      audit_session_id: { _eq: $audit_session_id },
+      is_deleted: { _eq: false },
+    },
+    order_by: {created_at: desc}
+  ) {
+    audit_process_management_improvement_entries(where: { is_deleted: {_eq: false }, self_evaluation: {_eq: $self_evaluation}}, order_by: {created_at: desc}, limit: 1){
+      id # 管考改善項目紀錄 id
+      document_entry_type # 文件類型
+      document_entry_id # 文件id
+      audit_process_management_task_id # 管考作業 id
+      audit_process_management_status_id # 管考作業狀態id
+      audit_improve_reason # 發生原因
+      audit_execution_description # 因應作為辦理情形
+      audit_proof_material # 佐證資料
+      audit_improve_schedule_date # 時程規劃日期
+      self_evaluation # 自評 0: 尚未完成 1: 已完成 2: 持續追蹤
+    }
+  }
+}

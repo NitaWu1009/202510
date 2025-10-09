@@ -1,0 +1,13 @@
+mutation UpdateObserverTrainStatus($id: uuid!, $observer_train_status_id: uuid!) {
+  update_observer_by_pk(
+    pk_columns: {id: $id}, 
+    _set: {observer_train_status_id: $observer_train_status_id}
+  ) {
+    id
+    observer_train_status_id
+    observer_train_status {
+      id
+      value
+    }
+  }
+}

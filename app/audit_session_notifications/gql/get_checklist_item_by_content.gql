@@ -1,0 +1,10 @@
+query getChecklistItemByContent($topic_title: String!, $item_content: String!) {
+  checklist_item(
+    where: {
+      content: { _eq: $item_content }
+      checklist_topic: { title: { _eq: $topic_title } }
+    }
+  ) {
+    id
+  }
+}

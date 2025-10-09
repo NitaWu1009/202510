@@ -1,0 +1,11 @@
+mutation editAgencyIPv4($objects: [cyber_attack_defense_exercise_agency_ipv4_insert_input!]!) {
+  insert_cyber_attack_defense_exercise_agency_ipv4(
+    objects: $objects,
+    on_conflict: {
+      constraint: cade_agency_ipv4_management_id_order_num_key,
+      update_columns: [ip_start, ip_end, is_deleted]
+    }
+  ) {
+    affected_rows
+  }
+}

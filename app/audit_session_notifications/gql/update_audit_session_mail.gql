@@ -1,0 +1,9 @@
+mutation updateAuditSessionMail($id: uuid!, $set: audit_session_mails_set_input!) {
+  update_audit_session_mails_by_pk(pk_columns: {id: $id}, _set: $set) {
+    id
+    audit_session_id
+    topic
+    content
+    over_date
+  }
+}

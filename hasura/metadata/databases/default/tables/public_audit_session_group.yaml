@@ -1,0 +1,23 @@
+table:
+  name: audit_session_group
+  schema: public
+object_relationships:
+  - name: audit_group
+    using:
+      manual_configuration:
+        column_mapping:
+          audit_group_id: id
+        insertion_order: null
+        remote_table:
+          name: audit_group_setting
+          schema: public
+select_permissions:
+  - role: user
+    permission:
+      columns:
+        - event_count
+        - year
+        - audit_group_id
+      filter: {}
+      allow_aggregations: true
+    comment: ""

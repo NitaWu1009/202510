@@ -1,0 +1,173 @@
+table:
+  name: social_engineering_exercise
+  schema: public
+object_relationships:
+  - name: user
+    using:
+      manual_configuration:
+        column_mapping:
+          editor_id: id
+        insertion_order: null
+        remote_table:
+          name: user
+          schema: public
+array_relationships:
+  - name: social_engineering_exercise_attachments
+    using:
+      foreign_key_constraint_on:
+        column: social_engineering_exercise_id
+        table:
+          name: social_engineering_exercise_attachments
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - editor_id
+        - editor_type
+        - exercise_additional_suggestion
+        - exercise_attachment_description
+        - exercise_criteria
+        - exercise_overview
+        - exercise_review
+        - fill_status
+        - group_a_count
+        - group_b_count
+        - group_c_count
+        - group_d_count
+        - id
+        - social_engineering_exercise_attachment_id
+        - social_engineering_exercise_end_date
+        - social_engineering_exercise_management_id
+        - social_engineering_exercise_start_date
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - editor_id
+        - editor_type
+        - exercise_additional_suggestion
+        - exercise_attachment_description
+        - exercise_criteria
+        - exercise_overview
+        - exercise_review
+        - fill_status
+        - group_a_count
+        - group_b_count
+        - group_c_count
+        - group_d_count
+        - id
+        - social_engineering_exercise_attachment_id
+        - social_engineering_exercise_end_date
+        - social_engineering_exercise_management_id
+        - social_engineering_exercise_start_date
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - exercise_criteria
+        - fill_status
+        - is_deleted
+        - exercise_additional_suggestion
+        - exercise_attachment_description
+        - exercise_overview
+        - exercise_review
+        - social_engineering_exercise_end_date
+        - social_engineering_exercise_start_date
+        - group_a_count
+        - group_b_count
+        - group_c_count
+        - group_d_count
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - social_engineering_exercise_attachment_id
+        - social_engineering_exercise_management_id
+        - editor_id
+        - editor_type
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - exercise_criteria
+        - fill_status
+        - is_deleted
+        - exercise_additional_suggestion
+        - exercise_attachment_description
+        - exercise_overview
+        - exercise_review
+        - social_engineering_exercise_end_date
+        - social_engineering_exercise_start_date
+        - group_a_count
+        - group_b_count
+        - group_c_count
+        - group_d_count
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - social_engineering_exercise_attachment_id
+        - social_engineering_exercise_management_id
+        - editor_id
+        - editor_type
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - deleted_at
+        - editor_id
+        - editor_type
+        - exercise_additional_suggestion
+        - exercise_attachment_description
+        - exercise_criteria
+        - exercise_overview
+        - exercise_review
+        - fill_status
+        - group_a_count
+        - group_b_count
+        - group_c_count
+        - group_d_count
+        - is_deleted
+        - social_engineering_exercise_attachment_id
+        - social_engineering_exercise_end_date
+        - social_engineering_exercise_start_date
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - deleted_at
+        - editor_id
+        - editor_type
+        - exercise_additional_suggestion
+        - exercise_attachment_description
+        - exercise_criteria
+        - exercise_overview
+        - exercise_review
+        - fill_status
+        - group_a_count
+        - group_b_count
+        - group_c_count
+        - group_d_count
+        - is_deleted
+        - social_engineering_exercise_end_date
+        - social_engineering_exercise_start_date
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

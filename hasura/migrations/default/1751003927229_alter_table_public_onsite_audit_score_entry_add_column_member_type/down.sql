@@ -1,0 +1,4 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- alter table "public"."onsite_audit_score_entry" add column "member_type" varchar
+--  not null;

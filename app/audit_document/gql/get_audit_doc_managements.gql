@@ -1,0 +1,93 @@
+query getAuditDocumentManagement($years: [Int]) {
+  audit_document_mgmt(where: {is_deleted: {_eq: false}, year: {_in: $years}}, order_by: {year: asc}) {
+    audit_documents {
+      fname
+      fpath
+      is_deleted
+      type_id
+    }
+    audit_documents {
+      fname
+      fpath
+      is_deleted
+      type_id
+      id
+    }
+    audit_emails {
+      content
+      topic
+      type_id
+      is_deleted
+      id
+    }
+    checklists {
+      checklist_topics {
+        checklist_items {
+          audit_basis
+          audit_code
+          audit_evidence
+          audit_focus
+          audit_reference
+          content
+          is_deleted
+          order
+          topic_id
+          id
+        }
+        is_deleted
+        order
+        title
+        dimension_id
+        checklist_id
+        id
+      }
+      category_id
+      is_deleted
+      name
+      type_id
+      id
+    }
+    code
+    id
+    name
+    year
+    observer_session_score_weights {
+      is_deleted
+      objective_weight
+      subjective_weight
+      type_id
+      id
+    }
+    onsite_audit_score_sheets {
+      category_id
+      is_deleted
+      name
+      note
+      type_id
+      onsite_audit_score_items {
+        id
+        content
+        dimension_id
+        is_deleted
+        max_score
+        sheet_id
+      }
+    }
+    category
+    technical_inspection_categories {
+      allocation
+      id
+      is_deleted
+      name
+      order
+      type_id
+      technical_inspection_items {
+        category_id
+        id
+        is_deleted
+        name
+        order
+      }
+    }
+  }
+}

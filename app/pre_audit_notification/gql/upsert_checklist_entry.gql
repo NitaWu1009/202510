@@ -1,0 +1,31 @@
+# 稽核團隊行前通知 > 觀察員或觀摩人員填寫，當填寫完要儲存前端呼叫此 gql新增和更新
+# audit_session_document_id 和 checklist_item_id 為必填帶入填寫單帶回來的 id
+# 新增的時候 editor_id and editor_type 必填
+# 觀察員：editor_id 填寫 next_observers_id、 editor_type 填寫 observer
+# 觀摩人員: editor_id 填寫 next_observations_id、editor_type 填寫 observation
+# checklist_result: 是否符合的 enum,
+# checklist_reason: 是否符合的理由
+# checklist_record: array json 裡面依序由上到下填入
+mutation upsertChecklistEntry(
+  $objects: [checklist_entry_insert_input!]!
+) {
+  insert_checklist_entry(
+    objects: $objects
+    on_conflict: {
+      constraint: checklist_entry_pkey
+      update_columns: [
+        checklist_record
+        checklist_reason
+        checklist_result
+      ]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      checklist_record
+      checklist_reason
+      checklist_result
+    }
+  }
+}

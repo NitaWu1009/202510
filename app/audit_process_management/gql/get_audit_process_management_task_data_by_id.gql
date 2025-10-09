@@ -1,0 +1,35 @@
+query getAuditProcessManagementTaskById($id: uuid!) {
+  audit_process_management_task(
+    where: {
+      id: { _eq: $id },
+      is_deleted: {_eq: false},
+    }
+  ) {
+    id # 管考作業id
+    year # 年度
+    audit_date # 管考日期
+    fill_date_from # 填寫日期起
+    fill_date_to # 填寫日期訖
+    on_site_audit_date # 稽核日期
+    authority_id # 機關id
+    authority_name # 機關名稱
+    highter_name # 上一級機關名稱
+    central_name # 中央機關名稱
+    audit_method # 稽核方式
+    audit_session_id # 稽核場次id
+    authority_oid # 機關名稱 oid
+    security_level # 資通安全責任等級
+    audit_category # 稽核類型
+    property_name # 屬性
+    audit_process_management_status_id # 最新的管考狀態 id
+    created_at # 建立時間
+    updated_at # 更新時間
+    authority_type_name # 機關屬性(資安法)   主選項 (公務機關/特定非公務機關)  > authority.type_name
+    higher_oid # 上級機關名稱OID
+    central_oid # 中央機關名稱OID
+    num_of_not_filled # 未填寫
+    num_of_keep_trace # 持續追蹤
+    num_of_filled # 完成
+    authority_note # 對機關註解
+  }
+}

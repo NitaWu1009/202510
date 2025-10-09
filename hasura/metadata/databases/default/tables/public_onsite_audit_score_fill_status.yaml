@@ -1,0 +1,135 @@
+table:
+  name: onsite_audit_score_fill_status
+  schema: public
+object_relationships:
+  - name: audit_session
+    using:
+      foreign_key_constraint_on: audit_session_id
+insert_permissions:
+  - role: committee_onsite_audit
+    permission:
+      check:
+        is_deleted:
+          _eq: false
+      columns:
+        - audit_session_id
+        - fill_status
+        - id
+        - user_id
+        - user_type
+    comment: ""
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - fill_status
+        - id
+        - user_id
+        - user_type
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - fill_status
+        - id
+        - user_id
+        - user_type
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - fill_status
+        - is_deleted
+        - user_type
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - user_id
+        - audit_session_id
+      filter:
+        _and:
+          - is_deleted:
+              _eq: false
+          - audit_session_id:
+              _eq: x-hasura-audit-session-id
+          - user_id:
+              _eq: x-hasura-user-id
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - fill_status
+        - is_deleted
+        - user_type
+        - created_at
+        - deleted_at
+        - updated_at
+        - audit_session_id
+        - id
+        - user_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - fill_status
+        - is_deleted
+        - user_type
+        - created_at
+        - deleted_at
+        - updated_at
+        - audit_session_id
+        - id
+        - user_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - deleted_at
+        - fill_status
+        - is_deleted
+        - user_id
+        - user_type
+      filter:
+        _and:
+          - is_deleted:
+              _eq: false
+          - audit_session_id:
+              _eq: x-hasura-audit-session-id
+          - user_id:
+              _eq: x-hasura-user-id
+      check: null
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - deleted_at
+        - fill_status
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - deleted_at
+        - fill_status
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

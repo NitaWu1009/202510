@@ -1,0 +1,112 @@
+table:
+  name: cyber_attack_defense_exercise_chief_contact_persons
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - contact_type
+        - cyber_attack_defense_exercise_chief_contact_survey_id
+        - cyber_attack_defense_exercise_management_id
+        - email
+        - is_deleted
+        - mobile_os
+        - order_num
+        - phone
+        - telecom_carrier
+        - unit
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - contact_type
+        - cyber_attack_defense_exercise_chief_contact_survey_id
+        - cyber_attack_defense_exercise_management_id
+        - email
+        - is_deleted
+        - mobile_os
+        - order_num
+        - phone
+        - telecom_carrier
+        - unit
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - cyber_attack_defense_exercise_chief_contact_survey_id
+        - created_at
+        - unit
+        - mobile_os
+        - phone
+        - is_deleted
+        - updated_at
+        - cyber_attack_defense_exercise_management_id
+        - contact_type
+        - telecom_carrier
+        - email
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - cyber_attack_defense_exercise_chief_contact_survey_id
+        - created_at
+        - unit
+        - mobile_os
+        - phone
+        - is_deleted
+        - updated_at
+        - cyber_attack_defense_exercise_management_id
+        - contact_type
+        - telecom_carrier
+        - email
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - contact_type
+        - cyber_attack_defense_exercise_chief_contact_survey_id
+        - cyber_attack_defense_exercise_management_id
+        - email
+        - is_deleted
+        - mobile_os
+        - order_num
+        - phone
+        - telecom_carrier
+        - unit
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - contact_type
+        - cyber_attack_defense_exercise_chief_contact_survey_id
+        - cyber_attack_defense_exercise_management_id
+        - email
+        - is_deleted
+        - mobile_os
+        - order_num
+        - phone
+        - telecom_carrier
+        - unit
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""

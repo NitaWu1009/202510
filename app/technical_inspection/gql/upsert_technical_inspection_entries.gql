@@ -1,0 +1,25 @@
+mutation upsertTechnicalInspectionEntries(
+  $objects: [technical_inspection_entry_insert_input!]!
+) {
+  insert_technical_inspection_entry(
+    objects: $objects
+    on_conflict: {
+      constraint: technical_inspection_entry_pkey
+      update_columns: [
+        technical_inspection_suggest
+        deleted_at
+        is_deleted
+      ]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      technical_inspection_suggest
+      updated_at
+      created_at
+      deleted_at
+      is_deleted
+    }
+  }
+}

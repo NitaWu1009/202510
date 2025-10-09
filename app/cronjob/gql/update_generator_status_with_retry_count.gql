@@ -1,0 +1,19 @@
+mutation updateGeneratorStatusWithRetryCount(
+    $generator_id: uuid!, 
+    $status: String!, 
+    $retry_count: Int!
+) {
+    update_audit_focus_generator_by_pk(
+        pk_columns: {id: $generator_id}
+        _set: {
+            processing_status: $status
+            retry_count: $retry_count
+            updated_at: "now()"
+        }
+    ) {
+        id
+        processing_status
+        retry_count
+        updated_at
+    }
+}

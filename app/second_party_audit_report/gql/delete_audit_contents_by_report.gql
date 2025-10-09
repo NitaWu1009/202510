@@ -1,0 +1,14 @@
+mutation deleteAuditContentsByReport($report_id: uuid!) {
+  # 軟刪除稽核構面內容資料
+  update_second_party_audit_contents(
+    where: {
+      second_party_audit_report_id: {_eq: $report_id}
+    }
+    _set: {
+      is_deleted: true
+      updated_at: "now()"
+    }
+  ) {
+    affected_rows
+  }
+}

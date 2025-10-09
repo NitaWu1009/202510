@@ -1,0 +1,652 @@
+table:
+  name: authorities
+  schema: public
+array_relationships:
+  - name: audit_sessions
+    using:
+      foreign_key_constraint_on:
+        column: authority_id
+        table:
+          name: audit_sessions
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      set:
+        updated_by: x-hasura-Username
+      columns:
+        - authority_kws
+        - authority_name
+        - authority_oid
+        - central_authority_id
+        - central_kws
+        - central_name
+        - central_oid
+        - email
+        - higher_oid
+        - highter_authority_id
+        - highter_kws
+        - highter_name
+        - infrastructure
+        - is_infrastructure
+        - need_send_recommend_committee
+        - need_send_recommend_observer
+        - new_authority_id
+        - order
+        - parent_authority_id
+        - parent_name
+        - parent_oid
+        - property_name
+        - report_authority_id
+        - report_name
+        - report_oid
+        - security_level
+        - status
+        - sub_property_name
+        - type_name
+        - updated_notes
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _exists:
+          _table:
+            name: user_perm
+            schema: public
+          _where:
+            _and:
+              - user_id:
+                  _eq: X-Hasura-User-Id
+              - perm_code:
+                  _eq: authorities-management-all-all
+      set:
+        updated_by: x-hasura-Username
+      columns:
+        - authority_kws
+        - authority_name
+        - authority_oid
+        - central_authority_id
+        - central_kws
+        - central_name
+        - central_oid
+        - email
+        - higher_oid
+        - highter_authority_id
+        - highter_kws
+        - highter_name
+        - infrastructure
+        - is_infrastructure
+        - need_send_recommend_committee
+        - need_send_recommend_observer
+        - new_authority_id
+        - order
+        - parent_authority_id
+        - parent_name
+        - parent_oid
+        - property_name
+        - report_authority_id
+        - report_name
+        - report_oid
+        - security_level
+        - status
+        - sub_property_name
+        - type_name
+        - updated_notes
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - authority_kws
+        - authority_name
+        - authority_oid
+        - central_authority_id
+        - central_kws
+        - central_name
+        - central_oid
+        - created_at
+        - higher_oid
+        - highter_authority_id
+        - highter_kws
+        - highter_name
+        - id
+        - new_authority_id
+        - parent_authority_id
+        - property_name
+        - report_authority_id
+        - security_level
+        - status
+        - sub_property_name
+        - type_name
+      filter:
+        _and:
+          - audit_sessions:
+              audit_session_next_committees:
+                next_committees_id:
+                  _eq: X-Hasura-User-Id
+          - is_active:
+              _eq: true
+      allow_aggregations: true
+    comment: ""
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - authority_kws
+        - authority_name
+        - authority_oid
+        - central_authority_id
+        - central_name
+        - created_at
+        - email
+        - highter_authority_id
+        - highter_name
+        - id
+        - new_authority_id
+        - parent_authority_id
+        - property_name
+        - report_authority_id
+        - security_level
+        - status
+        - sub_property_name
+        - type_name
+      filter:
+        _and:
+          - audit_sessions:
+              audit_session_next_committees:
+                next_committees_id:
+                  _eq: X-Hasura-User-Id
+          - is_active:
+              _eq: true
+      allow_aggregations: true
+    comment: ""
+  - role: committee_recommended
+    permission:
+      columns:
+        - authority_kws
+        - authority_name
+        - authority_oid
+        - central_authority_id
+        - central_kws
+        - central_name
+        - central_oid
+        - created_at
+        - higher_oid
+        - highter_authority_id
+        - highter_kws
+        - highter_name
+        - id
+        - new_authority_id
+        - parent_authority_id
+        - property_name
+        - report_authority_id
+        - security_level
+        - status
+        - sub_property_name
+        - type_name
+      filter:
+        is_active:
+          _eq: true
+      allow_aggregations: true
+    comment: ""
+  - role: committee_recommender
+    permission:
+      columns:
+        - authority_kws
+        - authority_name
+        - authority_oid
+        - central_authority_id
+        - central_kws
+        - central_name
+        - central_oid
+        - created_at
+        - higher_oid
+        - highter_authority_id
+        - highter_kws
+        - highter_name
+        - id
+        - new_authority_id
+        - parent_authority_id
+        - property_name
+        - report_authority_id
+        - security_level
+        - status
+        - sub_property_name
+        - type_name
+      filter:
+        is_active:
+          _eq: true
+      allow_aggregations: true
+    comment: ""
+  - role: committee_session_invited
+    permission:
+      columns:
+        - authority_kws
+        - authority_name
+        - authority_oid
+        - central_authority_id
+        - central_kws
+        - central_name
+        - central_oid
+        - created_at
+        - higher_oid
+        - highter_authority_id
+        - highter_kws
+        - highter_name
+        - id
+        - new_authority_id
+        - parent_authority_id
+        - property_name
+        - report_authority_id
+        - security_level
+        - status
+        - sub_property_name
+        - type_name
+      filter:
+        _and:
+          - audit_sessions:
+              audit_session_next_committees:
+                next_committees_id:
+                  _eq: X-Hasura-User-Id
+          - is_active:
+              _eq: true
+      allow_aggregations: true
+    comment: ""
+  - role: guest_onsite_audit
+    permission:
+      columns:
+        - authority_kws
+        - authority_name
+        - authority_oid
+        - central_authority_id
+        - central_kws
+        - central_name
+        - central_oid
+        - created_at
+        - higher_oid
+        - highter_authority_id
+        - highter_kws
+        - highter_name
+        - id
+        - new_authority_id
+        - parent_authority_id
+        - property_name
+        - report_authority_id
+        - security_level
+        - status
+        - sub_property_name
+        - type_name
+      filter:
+        is_active:
+          _eq: true
+      allow_aggregations: true
+    comment: ""
+  - role: observer_onsite_audit
+    permission:
+      columns:
+        - authority_kws
+        - authority_name
+        - authority_oid
+        - central_authority_id
+        - central_kws
+        - central_name
+        - central_oid
+        - created_at
+        - higher_oid
+        - highter_authority_id
+        - highter_kws
+        - highter_name
+        - id
+        - new_authority_id
+        - parent_authority_id
+        - property_name
+        - report_authority_id
+        - security_level
+        - status
+        - sub_property_name
+        - type_name
+      filter:
+        is_active: {}
+      allow_aggregations: true
+    comment: ""
+  - role: observer_recommended
+    permission:
+      columns:
+        - authority_kws
+        - authority_name
+        - authority_oid
+        - central_authority_id
+        - central_kws
+        - central_name
+        - central_oid
+        - created_at
+        - higher_oid
+        - highter_authority_id
+        - highter_kws
+        - highter_name
+        - id
+        - new_authority_id
+        - parent_authority_id
+        - property_name
+        - report_authority_id
+        - security_level
+        - status
+        - sub_property_name
+        - type_name
+      filter:
+        is_active:
+          _eq: true
+      allow_aggregations: true
+    comment: ""
+  - role: observer_recommender
+    permission:
+      columns:
+        - authority_kws
+        - authority_name
+        - authority_oid
+        - central_authority_id
+        - central_kws
+        - central_name
+        - central_oid
+        - created_at
+        - higher_oid
+        - highter_authority_id
+        - highter_kws
+        - highter_name
+        - id
+        - new_authority_id
+        - parent_authority_id
+        - property_name
+        - report_authority_id
+        - security_level
+        - status
+        - sub_property_name
+        - type_name
+      filter:
+        is_active:
+          _eq: true
+      allow_aggregations: true
+    comment: ""
+  - role: observer_session_invited
+    permission:
+      columns:
+        - authority_kws
+        - authority_name
+        - authority_oid
+        - central_authority_id
+        - central_kws
+        - central_name
+        - central_oid
+        - created_at
+        - higher_oid
+        - highter_authority_id
+        - highter_kws
+        - highter_name
+        - id
+        - new_authority_id
+        - parent_authority_id
+        - property_name
+        - report_authority_id
+        - security_level
+        - status
+        - sub_property_name
+        - type_name
+      filter:
+        _and:
+          - audit_sessions:
+              audit_session_next_observers:
+                next_observers_id:
+                  _eq: X-Hasura-User-Id
+          - is_active:
+              _eq: true
+      allow_aggregations: true
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - authority_kws
+        - authority_name
+        - authority_oid
+        - central_authority_id
+        - central_kws
+        - central_name
+        - central_oid
+        - created_at
+        - email
+        - higher_oid
+        - highter_authority_id
+        - highter_kws
+        - highter_name
+        - id
+        - infrastructure
+        - is_active
+        - is_infrastructure
+        - need_send_recommend_committee
+        - need_send_recommend_observer
+        - new_authority_id
+        - order
+        - parent_authority_id
+        - parent_name
+        - parent_oid
+        - property_name
+        - report_authority_id
+        - report_name
+        - report_oid
+        - security_level
+        - status
+        - sub_property_name
+        - type_name
+        - updated_at
+        - updated_by
+        - updated_notes
+      filter: {}
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_kws
+        - authority_name
+        - authority_oid
+        - central_authority_id
+        - central_kws
+        - central_name
+        - central_oid
+        - created_at
+        - email
+        - higher_oid
+        - highter_authority_id
+        - highter_kws
+        - highter_name
+        - id
+        - infrastructure
+        - is_active
+        - is_infrastructure
+        - need_send_recommend_committee
+        - need_send_recommend_observer
+        - new_authority_id
+        - order
+        - parent_authority_id
+        - parent_name
+        - parent_oid
+        - property_name
+        - report_authority_id
+        - report_name
+        - report_oid
+        - security_level
+        - status
+        - sub_property_name
+        - type_name
+        - updated_at
+        - updated_by
+        - updated_notes
+      filter:
+        _exists:
+          _table:
+            name: user_perm
+            schema: public
+          _where:
+            _and:
+              - user_id:
+                  _eq: X-Hasura-User-Id
+              - perm_code:
+                  _in:
+                    - dashboard-all-all
+                    - data-search-all-all
+                    - audit-all-all
+                    - second-party-audit-report-management-all-all
+                    - second-party-audit-report-all-all
+                    - cyber-attack-defense-exercise-management-all-all
+                    - cyber-attack-defense-exercise-all-all
+                    - social-engineering-exercise-management-all-all
+                    - social-engineering-exercise-all-all
+                    - ict-live-exercise-appeal-all-all
+                    - ict-live-exercise-review-all-all
+                    - audit-session-management-all-all
+                    - auditor-management-all-all
+                    - committee-management-all-all
+                    - observer-management-all-all
+                    - audit-doc-management-all-all
+                    - audit-group-management-all-all
+                    - audit-session-notification-all-all
+                    - audit-focus-generator-all-all
+                    - pre-audit-notification-all-all
+                    - technical-inspection-fill-all-all
+                    - onsite-audit-score-all-all
+                    - observer-audit-document-fill-all-all
+                    - observation-audit-document-fill-all-all
+                    - audit-report-generator-all-all
+                    - audit-process-all-all
+                    - audit-process-fill-all-all
+                    - audit-process-higher-review-all-all
+                    - audit-process-central-review-all-all
+                    - audit-statistic-generator-all-all
+                    - authorities-management-all-all
+                    - mail-management-all-all
+                    - user-management-all-all
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - authority_kws
+        - authority_name
+        - authority_oid
+        - central_authority_id
+        - central_kws
+        - central_name
+        - central_oid
+        - email
+        - higher_oid
+        - highter_authority_id
+        - highter_kws
+        - highter_name
+        - infrastructure
+        - is_infrastructure
+        - need_send_recommend_committee
+        - need_send_recommend_observer
+        - new_authority_id
+        - order
+        - parent_authority_id
+        - parent_name
+        - parent_oid
+        - property_name
+        - report_authority_id
+        - report_name
+        - report_oid
+        - security_level
+        - status
+        - sub_property_name
+        - type_name
+        - updated_notes
+      filter: {}
+      check: null
+      set:
+        updated_by: x-hasura-Username
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_kws
+        - authority_name
+        - authority_oid
+        - central_authority_id
+        - central_kws
+        - central_name
+        - central_oid
+        - email
+        - higher_oid
+        - highter_authority_id
+        - highter_kws
+        - highter_name
+        - infrastructure
+        - is_infrastructure
+        - need_send_recommend_committee
+        - need_send_recommend_observer
+        - new_authority_id
+        - order
+        - parent_authority_id
+        - parent_name
+        - parent_oid
+        - property_name
+        - report_authority_id
+        - report_name
+        - report_oid
+        - security_level
+        - status
+        - sub_property_name
+        - type_name
+        - updated_notes
+      filter:
+        _exists:
+          _table:
+            name: user_perm
+            schema: public
+          _where:
+            _and:
+              - user_id:
+                  _eq: X-Hasura-User-Id
+              - perm_code:
+                  _eq: authorities-management-all-all
+      check: null
+      set:
+        updated_by: x-hasura-Username
+    comment: ""
+delete_permissions:
+  - role: super_user
+    permission:
+      filter: {}
+    comment: ""
+  - role: user
+    permission:
+      filter:
+        _exists:
+          _table:
+            name: user_perm
+            schema: public
+          _where:
+            _and:
+              - user_id:
+                  _eq: X-Hasura-User-Id
+              - perm_code:
+                  _eq: authorities-management-all-all
+    comment: ""
+event_triggers:
+  - name: trigger_authority_relation_id_update
+    definition:
+      enable_manual: false
+      update:
+        columns:
+          - parent_authority_id
+          - central_authority_id
+          - highter_authority_id
+          - report_authority_id
+    retry_conf:
+      interval_sec: 10
+      num_retries: 0
+      timeout_sec: 60
+    webhook: '{{HASURA_WEBHOOK_BASE_URL}}/api/authorities/trigger/update'
+    headers:
+      - name: token
+        value: hasura_Event_trigger

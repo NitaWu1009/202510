@@ -1,0 +1,8 @@
+mutation insertDongleVerificationCode($object: dongle_verification_code_insert_input = {}, $challenge: String!) {
+  insert_dongle_verification_code_one(object: $object) {
+    id
+  }
+  update_dongle_challenge(where: {challenge: {_eq: $challenge}}, _set: {is_used: true}) {
+    affected_rows
+  }
+}

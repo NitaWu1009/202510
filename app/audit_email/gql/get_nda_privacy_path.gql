@@ -1,0 +1,9 @@
+query getNdaPrivacyPath($codes: [String!], $year: Int!) {
+  audit_document_mgmt(where: {category: {_eq: "document"}, code: {_in: $codes}, is_deleted: {_eq: false}, year: {_eq: $year}}) {
+    audit_documents {
+      fpath
+      fname
+      is_deleted
+    }
+  }
+}

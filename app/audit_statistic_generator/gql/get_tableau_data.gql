@@ -1,0 +1,6 @@
+query getTableauData($id: uuid!, $type: String!) {
+  tableau_report(where: {id: {_eq: $id}, is_deleted: {_eq: false}, type: {_eq: $type}}) {
+    filename
+    fpath
+  }
+}

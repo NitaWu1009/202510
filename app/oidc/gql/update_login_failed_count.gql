@@ -1,0 +1,5 @@
+mutation updateUserFailedCount($id: uuid!, $set_data: user_set_input = {}) {
+  update_user_by_pk(pk_columns: {id: $id}, _inc: {failed_count: 1}, _set: $set_data) {
+    failed_count
+  }
+}

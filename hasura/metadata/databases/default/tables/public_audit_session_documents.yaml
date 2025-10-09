@@ -1,0 +1,178 @@
+table:
+  name: audit_session_documents
+  schema: public
+object_relationships:
+  - name: audit_session
+    using:
+      foreign_key_constraint_on: audit_session_id
+  - name: checklist_documents
+    using:
+      manual_configuration:
+        column_mapping:
+          file_type_id: id
+        insertion_order: null
+        remote_table:
+          name: checklist
+          schema: public
+  - name: onsite_audit_score_sheet
+    using:
+      manual_configuration:
+        column_mapping:
+          file_type_id: id
+        insertion_order: null
+        remote_table:
+          name: onsite_audit_score_sheet
+          schema: public
+array_relationships:
+  - name: audit_authority_survey_statuses
+    using:
+      foreign_key_constraint_on:
+        column: audit_session_document_id
+        table:
+          name: audit_authority_survey_status
+          schema: public
+  - name: checklist_entries
+    using:
+      foreign_key_constraint_on:
+        column: audit_session_document_id
+        table:
+          name: checklist_entry
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - editor_id
+        - file_type
+        - file_type_id
+        - fill_status
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - dimension_name
+        - editor_id
+        - file_type
+        - file_type_id
+        - fill_status
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - is_deleted
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - fill_status
+        - file_type_id
+        - file_type
+        - audit_session_id
+        - editor_id
+        - dimension_name
+      filter:
+        _and:
+          - is_deleted:
+              _eq: false
+          - audit_session_id:
+              _eq: X-Hasura-Audit-Session-Id
+    comment: ""
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - is_deleted
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - fill_status
+        - file_type_id
+        - file_type
+        - audit_session_id
+        - editor_id
+        - dimension_name
+      filter:
+        _and:
+          - is_deleted:
+              _eq: false
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - is_deleted
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - fill_status
+        - file_type_id
+        - file_type
+        - audit_session_id
+        - editor_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audit_session_id
+        - created_at
+        - deleted_at
+        - editor_id
+        - file_type
+        - file_type_id
+        - fill_status
+        - id
+        - is_deleted
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - deleted_at
+        - editor_id
+        - fill_status
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - deleted_at
+        - dimension_name
+        - editor_id
+        - fill_status
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+event_triggers:
+  - name: trigger_audit_focus_generator_create
+    definition:
+      enable_manual: false
+      update:
+        columns:
+          - fill_status
+    retry_conf:
+      interval_sec: 10
+      num_retries: 0
+      timeout_sec: 60
+    webhook: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_focus_generator/trigger/audit_focus_generator_create'
+    headers:
+      - name: token
+        value: hasura_Event_trigger

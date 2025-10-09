@@ -1,0 +1,9 @@
+comment on column "public"."audit_process_management_improvement_entry"."document_entry_type" is NULL;
+comment on column "public"."audit_process_management_improvement_entry"."document_entry_id" is NULL;
+comment on column "public"."audit_process_management_improvement_entry"."audit_session_id" is NULL;
+comment on column "public"."audit_process_management_improvement_entry"."audit_process_management_task_id" is NULL;
+comment on column "public"."audit_process_management_improvement_entry"."audit_improve_reason" is NULL;
+comment on column "public"."audit_process_management_improvement_entry"."audit_execution_description" is NULL;
+comment on column "public"."audit_process_management_improvement_entry"."audit_proof_material" is NULL;
+comment on column "public"."audit_process_management_improvement_entry"."audit_improve_schedule_date" is NULL;
+comment on column "public"."audit_process_management_improvement_entry"."self_evaluation" is NULL;

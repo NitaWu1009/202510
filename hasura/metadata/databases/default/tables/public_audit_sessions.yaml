@@ -1,0 +1,636 @@
+table:
+  name: audit_sessions
+  schema: public
+object_relationships:
+  - name: audit_category
+    using:
+      foreign_key_constraint_on: audit_category_id
+  - name: audit_group
+    using:
+      foreign_key_constraint_on: audit_group_id
+  - name: audit_leader
+    using:
+      foreign_key_constraint_on: audit_leader_id
+  - name: audit_method
+    using:
+      foreign_key_constraint_on: audit_method_id
+  - name: audit_process_management_task
+    using:
+      manual_configuration:
+        column_mapping:
+          id: audit_session_id
+        insertion_order: null
+        remote_table:
+          name: audit_process_management_task
+          schema: public
+  - name: audit_session_budget
+    using:
+      foreign_key_constraint_on:
+        column: audit_session_id
+        table:
+          name: audit_session_budget
+          schema: public
+  - name: audit_session_mail
+    using:
+      foreign_key_constraint_on:
+        column: audit_session_id
+        table:
+          name: audit_session_mails
+          schema: public
+  - name: audit_status
+    using:
+      foreign_key_constraint_on: status_id
+  - name: auditor
+    using:
+      foreign_key_constraint_on: audit_manager_id
+  - name: authority
+    using:
+      foreign_key_constraint_on: authority_id
+  - name: ci_domain
+    using:
+      foreign_key_constraint_on: ci_domain_id
+array_relationships:
+  - name: audit_session_agencies
+    using:
+      foreign_key_constraint_on:
+        column: audit_session_id
+        table:
+          name: audit_session_agencies
+          schema: public
+  - name: audit_session_attachments
+    using:
+      foreign_key_constraint_on:
+        column: audit_sessions_id
+        table:
+          name: audit_session_attachment
+          schema: public
+  - name: audit_session_auditors
+    using:
+      foreign_key_constraint_on:
+        column: audit_session_id
+        table:
+          name: audit_session_auditors
+          schema: public
+  - name: audit_session_next_committees
+    using:
+      foreign_key_constraint_on:
+        column: audit_session_id
+        table:
+          name: audit_session_next_committees
+          schema: public
+  - name: audit_session_next_observations
+    using:
+      foreign_key_constraint_on:
+        column: audit_session_id
+        table:
+          name: audit_session_next_observations
+          schema: public
+  - name: audit_session_next_observers
+    using:
+      foreign_key_constraint_on:
+        column: audit_session_id
+        table:
+          name: audit_session_next_observers
+          schema: public
+  - name: audit_session_other_workers
+    using:
+      foreign_key_constraint_on:
+        column: audit_session_id
+        table:
+          name: audit_session_other_workers
+          schema: public
+  - name: dongle_credential_audit_sessions
+    using:
+      foreign_key_constraint_on:
+        column: audit_session_id
+        table:
+          name: dongle_credential_audit_session
+          schema: public
+  - name: feedback_forms
+    using:
+      foreign_key_constraint_on:
+        column: audit_session_id
+        table:
+          name: feedback_forms
+          schema: public
+  - name: observer_scores
+    using:
+      foreign_key_constraint_on:
+        column: audit_session_id
+        table:
+          name: observer_score
+          schema: public
+  - name: technical_inspection_entries
+    using:
+      foreign_key_constraint_on:
+        column: audit_session_id
+        table:
+          name: technical_inspection_entry
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check:
+        is_deleted:
+          _eq: false
+      set:
+        updated_by: x-hasura-Username
+      columns:
+        - audit_category_id
+        - audit_group_id
+        - audit_leader_id
+        - audit_manager_id
+        - audit_method_id
+        - authority_id
+        - budget
+        - ci_audit_date
+        - ci_domain_id
+        - comments
+        - is_industry_control
+        - is_tech_inspection
+        - meet_addr_city
+        - meet_addr_dist
+        - meet_addr_road
+        - on_site_audit_date
+        - status_id
+        - tech_audit_end_date
+        - tech_audit_start_date
+        - technical_inspection_status
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+      set:
+        updated_by: x-hasura-Username
+      columns:
+        - audit_category_id
+        - audit_group_id
+        - audit_leader_id
+        - audit_manager_id
+        - audit_method_id
+        - authority_id
+        - budget
+        - ci_audit_date
+        - ci_domain_id
+        - comments
+        - is_industry_control
+        - is_tech_inspection
+        - meet_addr_city
+        - meet_addr_dist
+        - meet_addr_road
+        - on_site_audit_date
+        - status_id
+        - tech_audit_end_date
+        - tech_audit_start_date
+        - technical_inspection_status
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - audit_category_id
+        - audit_group_id
+        - audit_leader_id
+        - audit_manager_id
+        - audit_method_id
+        - authority_id
+        - ci_audit_date
+        - ci_domain_id
+        - comments
+        - created_at
+        - has_ai_recommend_committees
+        - has_ai_recommend_observers
+        - id
+        - is_ai_check
+        - is_industry_control
+        - is_report_view
+        - is_tech_inspection
+        - meet_addr_city
+        - meet_addr_dist
+        - meet_addr_road
+        - notify_status
+        - on_site_audit_date
+        - status_id
+        - tech_audit_end_date
+        - tech_audit_start_date
+        - technical_inspection_status
+      filter:
+        _and:
+          - audit_session_next_committees:
+              next_committees_id:
+                _eq: X-Hasura-User-Id
+          - is_deleted:
+              _eq: false
+          - id:
+              _eq: X-Hasura-Audit-Session-Id
+      allow_aggregations: true
+    comment: ""
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - audit_category_id
+        - audit_group_id
+        - audit_leader_id
+        - audit_manager_id
+        - audit_method_id
+        - authority_id
+        - budget
+        - ci_audit_date
+        - ci_domain_id
+        - comments
+        - has_ai_recommend_committees
+        - has_ai_recommend_observers
+        - id
+        - is_ai_check
+        - is_industry_control
+        - is_report_view
+        - is_tech_inspection
+        - meet_addr_city
+        - meet_addr_dist
+        - meet_addr_road
+        - notify_status
+        - on_site_audit_date
+        - status_id
+        - tech_audit_end_date
+        - tech_audit_start_date
+        - technical_inspection_status
+      filter:
+        _and:
+          - audit_session_next_committees:
+              next_committees_id:
+                _eq: X-Hasura-User-Id
+          - is_deleted:
+              _eq: false
+      allow_aggregations: true
+    comment: ""
+  - role: committee_session_invited
+    permission:
+      columns:
+        - authority_id
+        - id
+        - meet_addr_city
+        - meet_addr_dist
+        - meet_addr_road
+        - on_site_audit_date
+      filter:
+        _and:
+          - audit_session_next_committees:
+              next_committees_id:
+                _eq: X-Hasura-User-Id
+          - is_deleted:
+              _eq: false
+      allow_aggregations: true
+    comment: ""
+  - role: guest_onsite_audit
+    permission:
+      columns:
+        - audit_category_id
+        - audit_group_id
+        - audit_leader_id
+        - audit_manager_id
+        - audit_method_id
+        - authority_id
+        - budget
+        - ci_audit_date
+        - ci_domain_id
+        - comments
+        - created_at
+        - has_ai_recommend_committees
+        - has_ai_recommend_observers
+        - id
+        - is_ai_check
+        - is_industry_control
+        - is_report_view
+        - is_tech_inspection
+        - meet_addr_city
+        - meet_addr_dist
+        - meet_addr_road
+        - notify_status
+        - on_site_audit_date
+        - status_id
+        - tech_audit_end_date
+        - tech_audit_start_date
+        - technical_inspection_status
+      filter:
+        _and:
+          - audit_session_next_committees:
+              next_committees_id:
+                _eq: X-Hasura-User-Id
+          - is_deleted:
+              _eq: false
+          - id:
+              _eq: X-Hasura-Audit-Session-Id
+      allow_aggregations: true
+    comment: ""
+  - role: observer_onsite_audit
+    permission:
+      columns:
+        - audit_category_id
+        - audit_group_id
+        - audit_leader_id
+        - audit_manager_id
+        - audit_method_id
+        - authority_id
+        - budget
+        - ci_audit_date
+        - ci_domain_id
+        - comments
+        - created_at
+        - has_ai_recommend_committees
+        - has_ai_recommend_observers
+        - id
+        - is_ai_check
+        - is_industry_control
+        - is_report_view
+        - is_tech_inspection
+        - meet_addr_city
+        - meet_addr_dist
+        - meet_addr_road
+        - notify_status
+        - on_site_audit_date
+        - status_id
+        - tech_audit_end_date
+        - tech_audit_start_date
+        - technical_inspection_status
+      filter:
+        _and:
+          - audit_session_next_observers:
+              next_observers_id:
+                _eq: X-Hasura-User-Id
+          - is_deleted:
+              _eq: false
+          - id:
+              _eq: X-Hasura-Audit-Session-Id
+      allow_aggregations: true
+    comment: ""
+  - role: observer_session_invited
+    permission:
+      columns:
+        - authority_id
+        - id
+        - meet_addr_city
+        - meet_addr_dist
+        - meet_addr_road
+        - on_site_audit_date
+      filter:
+        _and:
+          - audit_session_next_observers:
+              next_observers_id:
+                _eq: X-Hasura-User-Id
+          - is_deleted:
+              _eq: false
+      allow_aggregations: true
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - audit_category_id
+        - audit_group_id
+        - audit_leader_id
+        - audit_manager_id
+        - audit_method_id
+        - authority_id
+        - budget
+        - ci_audit_date
+        - ci_domain_id
+        - comments
+        - created_at
+        - deleted_at
+        - has_ai_recommend_committees
+        - has_ai_recommend_observers
+        - id
+        - is_ai_check
+        - is_deleted
+        - is_industry_control
+        - is_report_view
+        - is_tech_inspection
+        - meet_addr_city
+        - meet_addr_dist
+        - meet_addr_road
+        - notify_status
+        - on_site_audit_date
+        - status_id
+        - tech_audit_end_date
+        - tech_audit_start_date
+        - technical_inspection_status
+        - updated_at
+        - updated_by
+      filter:
+        is_deleted:
+          _eq: false
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audit_category_id
+        - audit_group_id
+        - audit_leader_id
+        - audit_manager_id
+        - audit_method_id
+        - authority_id
+        - budget
+        - ci_audit_date
+        - ci_domain_id
+        - comments
+        - created_at
+        - deleted_at
+        - has_ai_recommend_committees
+        - has_ai_recommend_observers
+        - id
+        - is_ai_check
+        - is_deleted
+        - is_industry_control
+        - is_report_view
+        - is_tech_inspection
+        - meet_addr_city
+        - meet_addr_dist
+        - meet_addr_road
+        - notify_status
+        - on_site_audit_date
+        - status_id
+        - tech_audit_end_date
+        - tech_audit_start_date
+        - technical_inspection_status
+        - updated_at
+        - updated_by
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - committees_review_opinion_fill_status
+      filter:
+        _and:
+          - audit_session_next_committees:
+              next_committees_id:
+                _eq: X-Hasura-User-Id
+          - is_deleted:
+              _eq: false
+          - id:
+              _eq: X-Hasura-Audit-Session-Id
+      check: null
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - audit_category_id
+        - audit_group_id
+        - audit_leader_id
+        - audit_manager_id
+        - audit_method_id
+        - authority_id
+        - budget
+        - ci_audit_date
+        - ci_domain_id
+        - comments
+        - deleted_at
+        - has_ai_recommend_committees
+        - has_ai_recommend_observers
+        - is_deleted
+        - is_industry_control
+        - is_tech_inspection
+        - meet_addr_city
+        - meet_addr_dist
+        - meet_addr_road
+        - on_site_audit_date
+        - status_id
+        - tech_audit_end_date
+        - tech_audit_start_date
+        - technical_inspection_status
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+      set:
+        updated_by: x-hasura-Username
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audit_category_id
+        - audit_group_id
+        - audit_leader_id
+        - audit_manager_id
+        - audit_method_id
+        - authority_id
+        - budget
+        - ci_audit_date
+        - ci_domain_id
+        - comments
+        - deleted_at
+        - has_ai_recommend_committees
+        - has_ai_recommend_observers
+        - is_deleted
+        - is_industry_control
+        - is_tech_inspection
+        - meet_addr_city
+        - meet_addr_dist
+        - meet_addr_road
+        - on_site_audit_date
+        - status_id
+        - tech_audit_end_date
+        - tech_audit_start_date
+        - technical_inspection_status
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+      check: null
+      set:
+        updated_by: x-hasura-Username
+    comment: ""
+event_triggers:
+  - name: trigger_audit_report_generator_create
+    definition:
+      enable_manual: false
+      update:
+        columns:
+          - committees_review_opinion_fill_status
+    retry_conf:
+      interval_sec: 10
+      num_retries: 0
+      timeout_sec: 60
+    webhook: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_report_generator/trigger/create'
+    headers:
+      - name: token
+        value: hasura_Event_trigger
+  - name: trigger_audit_session_document_check
+    definition:
+      enable_manual: false
+      update:
+        columns:
+          - is_tech_inspection
+          - is_industry_control
+    retry_conf:
+      interval_sec: 10
+      num_retries: 0
+      timeout_sec: 60
+    webhook: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_session_notifications/trigger/documents/checks'
+    headers:
+      - name: token
+        value: hasura_Event_trigger
+  - name: trigger_audit_session_document_create
+    definition:
+      enable_manual: false
+      insert:
+        columns: '*'
+    retry_conf:
+      interval_sec: 10
+      num_retries: 0
+      timeout_sec: 60
+    webhook: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_session_notifications/trigger/document'
+    headers:
+      - name: token
+        value: hasura_Event_trigger
+  - name: trigger_audit_session_mail_create
+    definition:
+      enable_manual: false
+      insert:
+        columns: '*'
+    retry_conf:
+      interval_sec: 10
+      num_retries: 0
+      timeout_sec: 60
+    webhook: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_session_notifications/trigger/mail'
+    headers:
+      - name: token
+        value: hasura_Event_trigger

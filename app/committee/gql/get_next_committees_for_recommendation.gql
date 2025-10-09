@@ -1,0 +1,21 @@
+query getNextCommitteesForRecommendation($where: next_committees_bool_exp!) {
+  next_committees(where: $where) {
+    id
+    job_title
+    skill
+    committee_id
+    year
+    committee {
+      next_committees {
+        id
+        special_feedback
+        is_deleted
+        is_selected
+        audit_session_next_committees {
+          is_deleted
+          is_attend
+        }
+      }
+    }
+  }
+}

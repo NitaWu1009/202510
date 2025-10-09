@@ -1,0 +1,25 @@
+# 取得該稽核場次的觀察員
+query getNextObserverByNextObserverIdAndAuditSessionId($audit_session_id: uuid!, $next_observer_id: uuid!) {
+  audit_sessions(
+    where: {
+      id: { _eq: $audit_session_id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    audit_session_next_observers (
+      where: {
+        next_observers_id: {_eq: $next_observer_id},
+        is_selected: {_eq: true},
+        is_deleted: {_eq: false}
+      }
+    ) {
+      id
+      next_observer {
+        id # next_observer_id
+        name # 觀察員姓名
+        email # 觀察員寄信 mail
+      }
+    }
+  }
+}

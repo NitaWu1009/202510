@@ -1,0 +1,1 @@
+INSERT INTO "public"."session_attachment_type"("name", "created_at", "updated_at", "id") VALUES (E'簽到表', E'2025-06-09T07:35:58.72308+00:00', E'2025-06-09T07:35:58.72308+00:00', E'7117b81d-d795-4add-bf05-4520337ab81c');

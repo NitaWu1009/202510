@@ -1,0 +1,27 @@
+query getSessionNextObservers($year: Int!) {
+  audit_session_next_observers(where: {is_deleted: {_eq: false}, year: {_eq: $year}}) {
+    next_observer {
+      comments
+      observer_id
+      dimension {
+        name
+      }
+      committee_type {
+        name
+      }
+      observer_train_status {
+        value
+      }
+    }
+    id
+    is_ai_recommend
+    is_attend
+    audit_session {
+      has_ai_recommend_observers
+      is_deleted
+      id
+    }
+    audit_session_id
+    next_observers_id
+  }
+}

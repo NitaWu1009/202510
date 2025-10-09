@@ -1,0 +1,27 @@
+# 取得書面觀摩人員填寫畫面
+query getPreAuditObserverEntriesByAuditSessionIdAndAuditSessionNextObserverId($audit_session_id: uuid!, $editor_id: uuid!) {
+  audit_session_documents(where: {audit_session_id: {_eq: $audit_session_id}, is_deleted: {_eq: false}}) {
+    id
+    checklist_documents {
+      id
+      checklist_topics(where: {is_deleted: {_eq: false}}) {
+        id
+        checklist_items(where: {is_deleted: {_eq: false}}) {
+          id
+          content
+          checklist_entries(where: {editor_id: {_eq: $editor_id}, editor_type: {_eq: "observation"}}) {
+            id
+            checklist_result
+            checklist_reason
+            checklist_record
+            editor_type
+            editor_id
+          }
+        }
+        title
+        order
+        dimension_id
+      }
+    }
+  }
+}

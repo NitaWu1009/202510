@@ -1,0 +1,64 @@
+table:
+  name: observer_train_status
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - value
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - value
+    comment: ""
+select_permissions:
+  - role: observer_recommended
+    permission:
+      columns:
+        - id
+        - value
+      filter: {}
+      allow_aggregations: true
+    comment: ""
+  - role: observer_recommender
+    permission:
+      columns:
+        - id
+        - value
+      filter: {}
+      allow_aggregations: true
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - value
+        - created_at
+        - updated_at
+      filter: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - value
+        - created_at
+        - updated_at
+      filter: {}
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - value
+      filter: {}
+      check: null
+    comment: ""
+delete_permissions:
+  - role: super_user
+    permission:
+      filter: {}
+    comment: ""

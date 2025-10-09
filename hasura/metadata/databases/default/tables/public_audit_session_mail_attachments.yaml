@@ -1,0 +1,76 @@
+table:
+  name: audit_session_mail_attachments
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_session_mail_id
+        - fname
+        - fpath
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - audit_session_mail_id
+        - fname
+        - fpath
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - is_deleted
+        - fname
+        - fpath
+        - created_at
+        - deleted_at
+        - updated_at
+        - audit_session_mail_id
+        - id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - is_deleted
+        - fname
+        - fpath
+        - created_at
+        - deleted_at
+        - updated_at
+        - audit_session_mail_id
+        - id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - deleted_at
+        - fname
+        - fpath
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - deleted_at
+        - fname
+        - fpath
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

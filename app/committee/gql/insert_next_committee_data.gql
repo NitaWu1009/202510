@@ -1,0 +1,8 @@
+mutation InsertNextCommitteeData($object: next_committees_insert_input!) {
+  insert_next_committees_one(object: $object) {
+    id
+    name
+    email
+    year
+  }
+}

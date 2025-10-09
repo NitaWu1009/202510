@@ -1,0 +1,25 @@
+# 取得書面觀察員填寫畫面
+query getPreAuditObserverEntriesByAuditSessionIdAndAuditSessionNextObserverId($audit_session_id: uuid!, $editor_id: uuid!) {
+  audit_session_documents(where: {audit_session_id: {_eq: $audit_session_id}, is_deleted: {_eq: false}}) {
+    id
+    checklist_documents {
+      id
+      checklist_topics(where: {is_deleted: {_eq: false}}) {
+        id
+        checklist_items(where: {is_deleted: {_eq: false}}) {
+          id
+          content
+          checklist_entries{
+            id
+            checklist_result
+            checklist_reason
+            checklist_record
+          }
+        }
+        title
+        order
+        dimension_id
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+query getAuditSessionNotification($id: uuid!) {
+  audit_sessions_by_pk(id: $id) {
+    id
+    on_site_audit_date
+    is_industry_control
+    is_tech_inspection
+    notify_status
+    phrase {
+      code
+      name
+    }
+    authority {
+      id
+      highter_name
+      central_name
+      authority_name
+      type_name
+      security_level
+      property_name
+      sub_property_name
+      email
+    }
+    auditor {
+      id
+      name
+    }
+  }
+}

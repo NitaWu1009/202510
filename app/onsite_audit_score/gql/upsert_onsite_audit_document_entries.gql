@@ -1,0 +1,26 @@
+mutation upsertMultipleOnsiteAuditDocumentEntries(
+  $objects: [onsite_audit_document_entry_insert_input!]!
+) {
+  insert_onsite_audit_document_entry(
+    objects: $objects
+    on_conflict: {
+      constraint: onsite_audit_document_entry_pkey
+      update_columns: [
+        content_category
+        content
+        note
+      ]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      audit_session_id
+      editor_id
+      editor_type
+      content_category
+      content
+      note
+    }
+  }
+}

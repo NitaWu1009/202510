@@ -1,0 +1,174 @@
+table:
+  name: checklist_topic
+  schema: public
+object_relationships:
+  - name: checklist
+    using:
+      foreign_key_constraint_on: checklist_id
+  - name: phrase
+    using:
+      foreign_key_constraint_on: dimension_id
+array_relationships:
+  - name: checklist_items
+    using:
+      foreign_key_constraint_on:
+        column: topic_id
+        table:
+          name: checklist_item
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - checklist_id
+        - dimension_id
+        - order
+        - title
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-doc-management-all-all
+          - is_deleted:
+              _eq: false
+      columns:
+        - checklist_id
+        - dimension_id
+        - order
+        - title
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - created_at
+        - updated_at
+        - id
+        - deleted_at
+        - title
+        - is_deleted
+        - checklist_id
+        - dimension_id
+        - order
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - created_at
+        - updated_at
+        - id
+        - deleted_at
+        - title
+        - is_deleted
+        - checklist_id
+        - dimension_id
+        - order
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - checklist_id
+        - created_at
+        - deleted_at
+        - dimension_id
+        - id
+        - is_deleted
+        - order
+        - title
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - checklist_id
+        - created_at
+        - deleted_at
+        - dimension_id
+        - id
+        - is_deleted
+        - order
+        - title
+        - updated_at
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - audit-doc-management-all-all
+                        - audit-session-notification-all-all
+                        - audit-focus-generator-all-all
+                        - pre-audit-notification-all-all
+                        - onsite-audit-score-all-all
+                        - observer-audit-document-fill-all-all
+                        - observation-audit-document-fill-all-all
+                        - audit-report-generator-all-all
+          - is_deleted:
+              _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - checklist_id
+        - deleted_at
+        - dimension_id
+        - is_deleted
+        - order
+        - title
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - checklist_id
+        - deleted_at
+        - dimension_id
+        - is_deleted
+        - order
+        - title
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-doc-management-all-all
+          - is_deleted:
+              _eq: false
+      check: null
+    comment: ""

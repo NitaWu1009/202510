@@ -1,0 +1,1 @@
+alter table "public"."audits_content_unit" add constraint "check_ level" check (level::text = ANY (ARRAY['chapter'::character varying::text, 'clause'::character varying::text, 'section'::character varying::text, 'article'::character varying::text]));

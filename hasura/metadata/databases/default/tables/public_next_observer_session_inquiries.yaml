@@ -1,0 +1,86 @@
+table:
+  name: next_observer_session_inquiries
+  schema: public
+object_relationships:
+  - name: audit_session
+    using:
+      foreign_key_constraint_on: audit_session_id
+  - name: next_observer
+    using:
+      foreign_key_constraint_on: next_observer_id
+insert_permissions:
+  - role: super
+    permission:
+      check: {}
+      columns:
+        - next_observer_id
+        - audit_session_id
+        - is_replied
+        - year
+        - updated_by
+    comment: ""
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - next_observer_id
+        - audit_session_id
+        - is_replied
+        - year
+        - updated_by
+    comment: ""
+select_permissions:
+  - role: super
+    permission:
+      columns:
+        - id
+        - next_observer_id
+        - audit_session_id
+        - is_replied
+        - year
+        - created_at
+        - updated_at
+        - updated_by
+      filter: {}
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - next_observer_id
+        - audit_session_id
+        - is_replied
+        - year
+        - created_at
+        - updated_at
+        - updated_by
+      filter: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - next_observer_id
+        - audit_session_id
+        - is_replied
+        - year
+        - created_at
+        - updated_at
+        - updated_by
+      filter: {}
+    comment: ""
+update_permissions:
+  - role: super
+    permission:
+      columns:
+        - is_replied
+      filter: {}
+      check: null
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - is_replied
+      filter: {}
+      check: null
+    comment: ""

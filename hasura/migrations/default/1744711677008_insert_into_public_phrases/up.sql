@@ -1,0 +1,1 @@
+INSERT INTO "public"."phrases"("id", "code", "updated_at", "name", "updated_by", "created_at", "is_active", "order") VALUES (E'31e44efc-b9a9-4fa4-8029-1f681a8fde03', E'property_name', E'2025-04-15T10:07:56.954913+00:00', E'地方機關', E'system', E'2025-04-15T10:07:56.954913+00:00', true, 2);

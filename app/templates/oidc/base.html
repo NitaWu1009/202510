@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="utf-8" />
+    <title>{% block title %}{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="OIDC Login" />
+    <meta name="format-detection" content="telephone=no" />
+    <style>
+        /* @import url("https://fonts.googleapis.com/css?family=Montserrat:400,800"); */
+
+        body {
+            font-family: "Montserrat", sans-serif;
+        }
+    </style>
+    <!-- <link rel="stylesheet" type="text/css" href="{{ url_for('template', path='/toastify.min.css') }}" /> -->
+    <link rel="stylesheet" type="text/css" href="/template/toastify.min.css" />
+</head>
+
+<body>
+    <div class="flex flex:col ai:center h:calc(100vh-16px) jc:center">
+        {% block main %}{% endblock %}
+    </div>
+</body>
+
+<!-- <script src="{{ url_for('static', path='/master.js') }}"></script>
+<script src="{{ url_for('static', path='/fontawesome.js') }}" defer=""></script>
+<script src="{{ url_for('static', path='/toastify.js') }}"></script> -->
+
+<script src="{{ '/static/master.js' }}"></script>
+<script src="{{ '/static/fontawesome.js' }}"></script>
+<script src="{{ '/static/toastify.js' }}"></script>
+
+{% block script %}{% endblock %}
+
+</html>

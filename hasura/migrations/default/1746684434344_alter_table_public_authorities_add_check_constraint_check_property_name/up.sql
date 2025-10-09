@@ -1,0 +1,2 @@
+alter table "public"."authorities" drop constraint "check_ property_name";
+alter table "public"."authorities" add constraint "check_property_name" check (property_name::text = ANY (ARRAY['中央機關'::character varying::text, '地方機關'::character varying::text, '財團法人(屬政府捐助50%以下者)'::character varying::text, '公營事業'::character varying::text, '財團法人(屬政府捐助超過50%者)'::character varying::text, '財團法人(屬政府捐助50%以下，但為主管機關加強監督之財團法人)'::character varying::text, '民間'::character varying::text, '財團法人(屬日本撤退臺灣接收其所遺留財產而成立者)'::character varying::text]));

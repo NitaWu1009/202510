@@ -1,0 +1,9 @@
+query getUsersByAuthorityId($authority_id: uuid!) {
+  user(where: {authority_id: {_eq: $authority_id}, is_active: {_eq: true}}) {
+    id
+    username
+    nickname
+    phone_number
+    email
+  }
+}

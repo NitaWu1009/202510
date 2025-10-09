@@ -1,0 +1,41 @@
+mutation updateReportMainData(
+  $id: uuid!
+  $legal_articles: String
+  $audit_method: String
+  $total_nonpublic_org_count: Int
+  $annual_target_audit_count: Int
+  $expected_full_coverage_year: Int
+  $onsite_audit_session_count: Int
+  $paper_review_reason: String
+  $paper_review_session_count: Int
+  $audit_selection_principle: String
+  $updated_at: timestamptz
+) {
+  update_second_party_audit_report_by_pk(
+    pk_columns: { id: $id }
+    _set: {
+      legal_articles: $legal_articles
+      audit_method: $audit_method
+      total_nonpublic_org_count: $total_nonpublic_org_count
+      annual_target_audit_count: $annual_target_audit_count
+      expected_full_coverage_year: $expected_full_coverage_year
+      onsite_audit_session_count: $onsite_audit_session_count
+      paper_review_reason: $paper_review_reason
+      paper_review_session_count: $paper_review_session_count
+      audit_selection_principle: $audit_selection_principle
+      updated_at: $updated_at
+    }
+  ) {
+    id
+    legal_articles
+    audit_method
+    total_nonpublic_org_count
+    annual_target_audit_count
+    expected_full_coverage_year
+    onsite_audit_session_count
+    paper_review_reason
+    paper_review_session_count
+    audit_selection_principle
+    updated_at
+  }
+}

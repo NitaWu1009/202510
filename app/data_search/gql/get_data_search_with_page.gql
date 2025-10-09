@@ -1,0 +1,30 @@
+query getDataSearchWithPage($limit: Int!, $offset: Int!, $where: data_search_bool_exp!) {
+  data_search(where: $where, order_by: {created_at: desc}, offset: $offset, limit: $limit) {
+    created_at
+    data_date
+    fname
+    fpath
+    id
+    is_active
+    search_count
+    source_id
+    doc_updated_at
+    content
+    updated_by
+    authority {
+      authority_name
+      highter_name
+      central_name
+      type_name
+      security_level
+    }
+    source {
+      name
+    }
+  }
+  data_search_aggregate(where: $where) {
+    aggregate {
+      count
+    }
+  }
+}

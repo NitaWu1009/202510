@@ -1,0 +1,29 @@
+query getTechnicalInspectionByAuditSessionId($audit_session_id: uuid!, $year: Int!) {
+  technical_inspection_category(
+    where:{
+      is_deleted: { _eq: false }
+      doc_mgmt:{ year: { _eq: $year }}
+    }
+  ) {
+    id
+    name
+    allocation
+    order
+    technical_inspection_items{
+      id
+      name
+      order
+      technical_inspection_item_scores(where: { audit_session_id: { _eq: $audit_session_id } is_deleted: { _eq: false } }) {
+        id
+        audit_session_id
+        score
+      }
+      technical_inspection_entries(where: { audit_session_id: { _eq: $audit_session_id } is_deleted: { _eq: false } }) {
+        id
+        technical_inspection_item_id
+        audit_session_id
+        technical_inspection_suggest
+      }
+    }
+  }
+}

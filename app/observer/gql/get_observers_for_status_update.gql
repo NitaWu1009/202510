@@ -1,0 +1,16 @@
+query GetObserversForStatusUpdate($timestamp: timestamptz!) {
+  observer(where: {
+    is_deleted: {_eq: false},
+    observer_train_status: {
+      value: {_nin: ["完訓", "未通過"]}
+    },
+    train_status_updated_at: {_lt: $timestamp}
+  }) {
+    id
+    observer_train_status_id
+    observer_train_status {
+      id
+      value
+    }
+  }
+}

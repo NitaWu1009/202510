@@ -1,0 +1,12 @@
+mutation updateAuditReportGeneratorInSession($audit_session_id: uuid!) {
+  update_audit_sessions(
+    where: { id: { _eq: $audit_session_id } }
+    _set: { is_report_view: true }
+  ) {
+    affected_rows
+    returning {
+      id
+      is_report_view
+    }
+  }
+}

@@ -1,0 +1,5 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- UPDATE system_logs
+-- SET code = 'data_search_batch_import'
+-- WHERE code = 'data_search_import_multi';

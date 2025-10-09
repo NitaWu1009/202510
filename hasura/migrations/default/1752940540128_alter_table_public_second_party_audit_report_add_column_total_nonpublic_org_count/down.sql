@@ -1,0 +1,4 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- alter table "public"."second_party_audit_report" add column "total_nonpublic_org_count" integer
+--  null;

@@ -1,0 +1,16 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- INSERT INTO phrases (code, name, "order", is_active, updated_by, created_at) VALUES
+-- ('source', '實地稽核報告', 1, true, 'system', '2024-12-13 15:00:00'),
+-- ('source', '技術檢測報告', 2, true, 'system', '2024-12-13 15:00:00'),
+-- ('source', '攻防演練資料', 3, true, 'system', '2024-12-13 15:00:00'),
+-- ('source', '資安輔導團報告', 4, true, 'system', '2024-12-13 15:00:00'),
+-- ('source', '維護計畫實施情形', 5, true, 'system', '2024-12-13 15:00:00'),
+-- ('source', '第二方稽核報告', 6, true, 'system', '2024-12-13 15:00:00'),
+-- ('source', '資安治理成熟度資料', 7, true, 'system', '2024-12-13 15:00:00'),
+-- ('source', '機關資安責任等級', 8, true, 'system', '2024-12-13 15:00:00'),
+-- ('agency', '公務機關', 1, true, 'system', '2024-12-13 15:00:00'),
+-- ('agency', '特定非公務機關', 2, true, 'system', '2024-12-13 15:00:00'),
+-- ('level', 'A', 1, true, 'system', '2024-12-13 15:00:00'),
+-- ('level', 'B', 2, true, 'system', '2024-12-13 15:00:00'),
+-- ('level', 'C', 3, true, 'system', '2024-12-13 15:00:00');

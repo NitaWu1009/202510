@@ -1,0 +1,33 @@
+query GetNextObserverById($id: uuid!) {
+  next_observers_by_pk(id: $id) {
+    id
+    authority_id
+    job_title
+    name
+    email
+    phone_number
+    mobile_number
+    is_selected
+    dimension_id
+    is_ai_recommend
+    is_agree
+    observer_train_status_id
+    year
+    created_at
+    updated_at
+    updated_by
+    observer_id
+    authority {
+      id
+      authority_name
+    }
+    dimension {
+      id
+      name
+    }
+    observer_train_status {
+      id
+      value
+    }
+  }
+}

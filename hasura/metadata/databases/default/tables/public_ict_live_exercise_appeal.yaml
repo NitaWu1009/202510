@@ -1,0 +1,169 @@
+table:
+  name: ict_live_exercise_appeal
+  schema: public
+object_relationships:
+  - name: authority
+    using:
+      manual_configuration:
+        column_mapping:
+          authority_id: id
+        insertion_order: null
+        remote_table:
+          name: authorities
+          schema: public
+  - name: ict_live_exercise_appeal_review
+    using:
+      manual_configuration:
+        column_mapping:
+          ict_live_exercise_appeal_review_id: id
+        insertion_order: null
+        remote_table:
+          name: ict_live_exercise_appeal_review
+          schema: public
+array_relationships:
+  - name: ict_live_exercise_appeal_attachments
+    using:
+      manual_configuration:
+        column_mapping:
+          id: ict_live_exercise_appeal_id
+        insertion_order: null
+        remote_table:
+          name: ict_live_exercise_appeal_attachments
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - appeal_reason
+        - applicant_agency
+        - applicant_name
+        - applicant_phone
+        - application_date
+        - application_number
+        - attack_reference_code
+        - attack_summary
+        - authority_id
+        - fill_status
+        - ict_live_exercise_appeal_review_id
+        - id
+        - proof_description
+        - status
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - appeal_reason
+        - applicant_agency
+        - applicant_name
+        - applicant_phone
+        - application_date
+        - application_number
+        - attack_reference_code
+        - attack_summary
+        - authority_id
+        - fill_status
+        - ict_live_exercise_appeal_review_id
+        - id
+        - proof_description
+        - status
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - appeal_reason
+        - applicant_agency
+        - applicant_name
+        - applicant_phone
+        - application_date
+        - application_number
+        - attack_reference_code
+        - attack_summary
+        - authority_id
+        - created_at
+        - deleted_at
+        - fill_status
+        - ict_live_exercise_appeal_review_id
+        - id
+        - is_deleted
+        - proof_description
+        - status
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - appeal_reason
+        - applicant_agency
+        - applicant_name
+        - applicant_phone
+        - application_date
+        - application_number
+        - attack_reference_code
+        - attack_summary
+        - authority_id
+        - created_at
+        - deleted_at
+        - fill_status
+        - ict_live_exercise_appeal_review_id
+        - id
+        - is_deleted
+        - proof_description
+        - status
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - appeal_reason
+        - applicant_agency
+        - applicant_name
+        - applicant_phone
+        - application_date
+        - application_number
+        - attack_reference_code
+        - attack_summary
+        - authority_id
+        - deleted_at
+        - fill_status
+        - ict_live_exercise_appeal_review_id
+        - is_deleted
+        - proof_description
+        - status
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - appeal_reason
+        - applicant_agency
+        - applicant_name
+        - applicant_phone
+        - application_date
+        - application_number
+        - attack_reference_code
+        - attack_summary
+        - authority_id
+        - deleted_at
+        - fill_status
+        - ict_live_exercise_appeal_review_id
+        - is_deleted
+        - proof_description
+        - status
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""

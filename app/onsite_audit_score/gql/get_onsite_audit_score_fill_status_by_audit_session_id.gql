@@ -1,0 +1,11 @@
+query getOnsiteAuditFillStatusByAuditSessionId($audit_session_id: uuid!, $user_type: String!) {
+  onsite_audit_score_fill_status(
+    where: { audit_session_id: { _eq: $audit_session_id }, user_type: { _eq: $user_type } }
+  ) {
+    id
+    audit_session_id
+    user_id
+    user_type
+    fill_status
+  }
+}

@@ -1,0 +1,8 @@
+query GetNextCommitteeByYear($year: Int!) {
+  next_committees(where: {year: {_eq: $year}, is_deleted: {_eq: false}, is_selected: {_eq: true}}) {
+    id
+    name
+    email
+    is_selected
+  }
+}

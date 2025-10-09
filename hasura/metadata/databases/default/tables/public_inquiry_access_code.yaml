@@ -1,0 +1,22 @@
+table:
+  name: inquiry_access_code
+  schema: public
+object_relationships:
+  - name: committee
+    using:
+      foreign_key_constraint_on: committee_id
+  - name: committee_inquiry
+    using:
+      foreign_key_constraint_on: recommender_committee_inquiries_id
+  - name: next_committee
+    using:
+      foreign_key_constraint_on: next_committee_id
+  - name: next_observer
+    using:
+      foreign_key_constraint_on: next_observer_id
+  - name: observer
+    using:
+      foreign_key_constraint_on: observer_id
+  - name: observer_inquiry
+    using:
+      foreign_key_constraint_on: recommender_observer_inquiries_id

@@ -1,0 +1,10 @@
+query getPermByUserIds($user_ids: [uuid!]!) {
+  user_role(where: {user_id: {_in: $user_ids}, role: {is_active: {_eq: true}}}) {
+    user_id
+    role {
+      role_perms {
+        perm_code
+      }
+    }
+  }
+}

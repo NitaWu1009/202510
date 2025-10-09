@@ -1,0 +1,5 @@
+mutation updateUserPwd($id: uuid!, $hashed_password: String!) {
+    update_user_by_pk(pk_columns: {id: $id}, _set: {hashed_password: $hashed_password}) {
+        id
+    }
+}

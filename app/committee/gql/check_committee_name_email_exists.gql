@@ -1,0 +1,7 @@
+query CheckCommitteeNameEmailExists($name: String!, $email: String!) {
+  committee(where: {name: {_eq: $name}, email: {_eq: $email}, is_deleted: {_eq: false}}) {
+    id
+    name
+    email
+  }
+}

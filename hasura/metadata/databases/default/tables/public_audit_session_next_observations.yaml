@@ -1,0 +1,113 @@
+table:
+  name: audit_session_next_observations
+  schema: public
+object_relationships:
+  - name: next_observation
+    using:
+      foreign_key_constraint_on: next_observations_id
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - is_attend
+        - next_observations_id
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+      columns:
+        - audit_session_id
+        - is_attend
+        - next_observations_id
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - deleted_at
+        - audit_session_id
+        - next_observations_id
+        - created_at
+        - is_attend
+        - is_deleted
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - deleted_at
+        - audit_session_id
+        - next_observations_id
+        - created_at
+        - is_attend
+        - is_deleted
+        - updated_at
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - deleted_at
+        - is_attend
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - deleted_at
+        - is_attend
+        - is_deleted
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+      check: {}
+    comment: ""

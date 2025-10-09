@@ -1,0 +1,17 @@
+mutation createNonpublicOrgsForAuthorities($objects: [second_party_audit_nonpublic_orgs_insert_input!]!) {
+  insert_second_party_audit_nonpublic_orgs(
+    objects: $objects
+    on_conflict: {
+      constraint: second_party_audit_nonpublic_orgs_pkey
+      update_columns: [authority_name, is_deleted]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      second_party_audit_report_id
+      authority_id
+      authority_name
+    }
+  }
+}

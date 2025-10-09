@@ -1,0 +1,235 @@
+table:
+  name: audit_session_next_committees
+  schema: public
+object_relationships:
+  - name: audit_session
+    using:
+      foreign_key_constraint_on: audit_session_id
+  - name: next_committee
+    using:
+      foreign_key_constraint_on: next_committees_id
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - is_ai_recommend
+        - next_committees_id
+        - type
+        - year
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+      columns:
+        - audit_session_id
+        - is_ai_recommend
+        - next_committees_id
+        - type
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - audit_session_id
+        - created_at
+        - id
+        - is_ai_recommend
+        - is_attend
+        - is_replied
+        - is_selected
+        - next_committees_id
+        - type
+        - year
+      filter:
+        _and:
+          - next_committees_id:
+              _eq: X-Hasura-User-Id
+          - audit_session_id:
+              _eq: X-Hasura-Audit-Session-Id
+          - is_deleted:
+              _eq: false
+          - is_selected:
+              _eq: true
+          - type:
+              _eq: committee
+      allow_aggregations: true
+    comment: ""
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - created_at
+        - updated_at
+        - id
+        - year
+        - is_deleted
+        - is_replied
+        - is_attend
+        - is_ai_recommend
+        - is_selected
+        - audit_session_id
+        - next_committees_id
+        - type
+      filter:
+        _and:
+          - next_committees_id:
+              _eq: X-Hasura-User-Id
+          - is_deleted:
+              _eq: false
+          - is_selected:
+              _eq: true
+          - type:
+              _eq: committee
+    comment: ""
+  - role: committee_session_invited
+    permission:
+      columns:
+        - audit_session_id
+        - created_at
+        - id
+        - is_attend
+        - is_replied
+        - next_committees_id
+        - type
+        - updated_at
+        - year
+      filter:
+        next_committees_id:
+          _eq: X-Hasura-User-Id
+    comment: ""
+  - role: guest_onsite_audit
+    permission:
+      columns:
+        - audit_session_id
+        - created_at
+        - id
+        - is_ai_recommend
+        - is_attend
+        - is_replied
+        - is_selected
+        - next_committees_id
+        - type
+        - year
+      filter:
+        _and:
+          - next_committees_id:
+              _eq: X-Hasura-User-Id
+          - audit_session_id:
+              _eq: X-Hasura-Audit-Session-Id
+          - is_deleted:
+              _eq: false
+          - is_selected:
+              _eq: true
+          - type:
+              _eq: visitor
+      allow_aggregations: true
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - audit_session_id
+        - created_at
+        - id
+        - is_ai_recommend
+        - is_attend
+        - is_deleted
+        - is_replied
+        - is_selected
+        - next_committees_id
+        - type
+        - updated_at
+        - year
+      filter:
+        is_deleted:
+          _eq: false
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audit_session_id
+        - created_at
+        - id
+        - is_ai_recommend
+        - is_attend
+        - is_deleted
+        - is_replied
+        - is_selected
+        - next_committees_id
+        - type
+        - updated_at
+        - year
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: committee_session_invited
+    permission:
+      columns:
+        - is_attend
+        - is_replied
+      filter: {}
+      check: null
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - is_attend
+        - is_deleted
+        - is_replied
+        - is_selected
+        - type
+      filter: {}
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - is_attend
+        - is_deleted
+        - is_replied
+        - is_selected
+        - type
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+      check: null
+    comment: ""

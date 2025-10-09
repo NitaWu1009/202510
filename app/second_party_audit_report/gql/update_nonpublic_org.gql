@@ -1,0 +1,28 @@
+mutation updateNonpublicOrg(
+  $id: uuid!
+  $audit_start_date: date
+  $audit_end_date: date
+  $improvement_completed: Boolean
+  $info_security_duty_level: String
+  $managed_identity: String
+) {
+  update_second_party_audit_nonpublic_orgs_by_pk(
+    pk_columns: { id: $id }
+    _set: {
+      audit_start_date: $audit_start_date
+      audit_end_date: $audit_end_date
+      improvement_completed: $improvement_completed
+      info_security_duty_level: $info_security_duty_level
+      managed_identity: $managed_identity
+      updated_at: "now()"
+    }
+  ) {
+    id
+    audit_start_date
+    audit_end_date
+    improvement_completed
+    info_security_duty_level
+    managed_identity
+    updated_at
+  }
+}

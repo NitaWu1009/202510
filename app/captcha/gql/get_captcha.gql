@@ -1,0 +1,5 @@
+query getCaptchaCodes($id: uuid!, $text: String!) {
+  captcha_codes(where: {is_used: {_eq: false}, expire_at: {_gte: "now()"}, id: {_eq: $id}, text: {_eq: $text}}) {
+    id
+  }
+}

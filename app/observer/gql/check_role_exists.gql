@@ -1,0 +1,6 @@
+query CheckRoleExists($value: String!) {
+  observer_train_status(where: {value: {_eq: $value}}) {
+    id
+    value
+  }
+}

@@ -1,0 +1,39 @@
+mutation editSecondPartyAuditReport(
+  $id: uuid!
+  $is_second_party_audit: Boolean
+  $ci_domain_type: [uuid!]
+  $audit_report_management_date: date
+  $fname: String
+  $fpath: String
+  $audit_not_conducted_reason: String
+  $audit_authority_id: [uuid!]
+  $editor_id: uuid!
+  $editor_type: String
+) {
+  update_second_party_audit_report_by_pk(
+    pk_columns: { id: $id }
+    _set: {
+      is_second_party_audit: $is_second_party_audit
+      ci_domain_type: $ci_domain_type
+      audit_report_management_date: $audit_report_management_date
+      fname: $fname
+      fpath: $fpath
+      audit_not_conducted_reason: $audit_not_conducted_reason
+      audit_authority_id: $audit_authority_id
+      editor_id: $editor_id
+      editor_type: $editor_type
+    }
+  ) {
+    id
+    is_second_party_audit
+    ci_domain_type
+    audit_report_management_date
+    fname
+    fpath
+    audit_not_conducted_reason
+    audit_authority_id
+    updated_at
+    editor_id
+    editor_type
+  }
+}

@@ -1,0 +1,43 @@
+:9696 {
+	@fastapi {
+		path /api/*
+		path /auth/*
+		path /template/*
+		path /redoc
+		path /docs
+		path /openapi.json
+	}
+
+	@hasura {
+		path /v1*
+		path /v2*
+		path /graphql-engine
+		path /console*
+	}
+
+	handle {
+		# 傳遞原始 IP 給 Hasura
+		reverse_proxy @hasura hasura:8080 {
+			header_up X-Real-IP {remote_host}
+			header_up X-Forwarded-For {remote_host}
+		}
+
+		# 傳遞原始 IP 給 FastAPI
+		reverse_proxy @fastapi localhost:8000 {
+			header_up X-Real-IP {remote_host}
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+}
+
+:8080 {
+    reverse_proxy hasura:8080
+}
+
+:4444 {
+    reverse_proxy hydra:4444
+}
+
+:5555 {
+    reverse_proxy hydra:5555
+}

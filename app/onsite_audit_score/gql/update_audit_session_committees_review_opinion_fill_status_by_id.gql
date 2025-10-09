@@ -1,0 +1,6 @@
+mutation updateAuditSessionCommitteesReviewOpinionFillStatusById($id: uuid!) {
+  update_audit_sessions_by_pk(pk_columns: {id: $id}, _set: { committees_review_opinion_fill_status: true }) {
+    id
+    committees_review_opinion_fill_status
+  }
+}

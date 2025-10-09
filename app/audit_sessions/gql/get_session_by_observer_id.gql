@@ -1,0 +1,12 @@
+
+query getSessionByObserverId($id: uuid!) {
+  observer(where: {id: {_eq: $id}, is_deleted: {_eq: false}}) {
+    next_observers {
+      audit_session_next_observers {
+        is_selected
+        year
+      }
+      is_deleted
+    }
+  }
+}

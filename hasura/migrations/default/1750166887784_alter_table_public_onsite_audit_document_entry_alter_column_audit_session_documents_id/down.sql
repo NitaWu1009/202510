@@ -1,0 +1,11 @@
+comment on column "public"."onsite_audit_document_entry"."audit_session_documents_id" is NULL;
+comment on column "public"."onsite_audit_document_entry"."editor_id" is NULL;
+comment on column "public"."onsite_audit_document_entry"."editor_type" is NULL;
+comment on column "public"."onsite_audit_document_entry"."content_category" is NULL;
+comment on column "public"."onsite_audit_document_entry"."content" is NULL;
+comment on column "public"."onsite_audit_document_entry"."note" is NULL;
+comment on column "public"."onsite_audit_document_entry"."checklist_item_id" is NULL;
+comment on column "public"."onsite_audit_document_entry"."created_at" is NULL;
+comment on column "public"."onsite_audit_document_entry"."updated_at" is NULL;
+comment on column "public"."onsite_audit_document_entry"."deleted_at" is NULL;
+comment on column "public"."onsite_audit_document_entry"."is_deleted" is NULL;

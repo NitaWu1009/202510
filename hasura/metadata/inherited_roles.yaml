@@ -1,0 +1,4 @@
+- role_name: super_user
+  role_set:
+    - super
+    - user

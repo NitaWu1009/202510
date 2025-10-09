@@ -1,0 +1,13 @@
+query getDimensionByNameAndCode($name: String!, $code: String!) {
+  phrases(
+    where: {
+      name: { _eq: $name }
+      code: { _eq: $code }
+      is_active: { _eq: true }
+    }
+  ) {
+    id
+    name
+    code
+  }
+}

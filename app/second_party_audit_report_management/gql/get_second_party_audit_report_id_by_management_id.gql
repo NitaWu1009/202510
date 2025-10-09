@@ -1,0 +1,5 @@
+query getSecondPartyAuditReportIdByManagementId($id: uuid!) {
+  second_party_audit_report_management_by_pk(id: $id) {
+    second_party_audit_report_id
+  }
+}

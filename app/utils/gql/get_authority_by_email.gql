@@ -1,0 +1,10 @@
+query getAuthorityByEmail($email: bpchar!) {
+  authorities(where: {email: {_eq: $email}, is_active: {_eq: true}}) {
+    id
+    authority_name
+    type_name
+    highter_name # 上級機關名稱
+    central_name # 中央機關名稱
+    email # 信箱
+  }
+}

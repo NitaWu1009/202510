@@ -1,0 +1,5 @@
+mutation updateSearchCount($ids: [uuid!]) {
+    update_data_search(where: {id: {_in: $ids}}, _inc: {search_count: 1})   {
+        affected_rows
+    }
+}

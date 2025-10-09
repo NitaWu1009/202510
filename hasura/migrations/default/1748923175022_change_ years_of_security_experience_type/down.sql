@@ -1,0 +1,4 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- ALTER TABLE recommender_next_observers
+-- ALTER COLUMN years_of_security_experience TYPE integer USING years_of_security_experience::integer;

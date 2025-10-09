@@ -1,0 +1,75 @@
+table:
+  name: audit_document
+  schema: public
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - created_at
+        - deleted_at
+        - fname
+        - id
+        - is_deleted
+        - type_id
+        - updated_at
+      filter: {}
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - created_at
+        - deleted_at
+        - fname
+        - id
+        - is_deleted
+        - type_id
+        - updated_at
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - audit-doc-management-all-all
+          - is_deleted:
+              _eq: false
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - deleted_at
+        - is_deleted
+      filter: {}
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - deleted_at
+        - is_deleted
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - audit-doc-management-all-all
+          - is_deleted:
+              _eq: false
+      check: null
+    comment: ""

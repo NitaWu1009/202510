@@ -1,0 +1,19 @@
+query getAllAuditAuthoritySurveyStatusByAuditSessionDocumentId($audit_session_document_id: uuid!) {
+  audit_authority_survey_status(
+    where: {
+      audit_session_document_id: { _eq: $audit_session_document_id }
+    }
+  ) {
+    id
+    audit_session_document_id
+    authority_name
+    location
+    department
+    computer_numbers
+    core_system_name
+    admin_access_core_system_location
+    domain_server_location
+    admin_domain_server_access_location
+    is_deleted
+  }
+}

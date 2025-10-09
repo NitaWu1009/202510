@@ -1,0 +1,10 @@
+query CheckObserverExists($id: uuid!) {
+  observer_by_pk(id: $id) {
+    id
+    name
+    email
+    authority_id
+    division
+    begin_year
+  }
+}

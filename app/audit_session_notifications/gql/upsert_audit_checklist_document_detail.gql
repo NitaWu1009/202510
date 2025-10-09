@@ -1,0 +1,25 @@
+mutation upsertMultipleChecklistEntries(
+  $objects: [checklist_entry_insert_input!]!
+) {
+  insert_checklist_entry(
+    objects: $objects
+    on_conflict: {
+      constraint: checklist_entry_pkey
+      update_columns: [
+        checklist_result
+        checklist_reason
+        checklist_record
+        is_deleted
+        deleted_at
+      ]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      checklist_result
+      checklist_reason
+      checklist_record
+    }
+  }
+}

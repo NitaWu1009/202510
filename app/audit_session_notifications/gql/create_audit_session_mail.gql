@@ -1,0 +1,11 @@
+mutation createAuditSessionMail($object: audit_session_mails_insert_input!) {
+  insert_audit_session_mails_one(object: $object) {
+    id
+    audit_session_id
+    topic
+    content
+    over_date
+    created_at
+    updated_at
+  }
+}

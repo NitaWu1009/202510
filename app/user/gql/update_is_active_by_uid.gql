@@ -1,0 +1,6 @@
+mutation updateIsActiveByUid($id: uuid!, $is_active: Boolean!) {
+  update_user_by_pk(pk_columns: {id: $id}, _set: {is_active: $is_active}) {
+    id
+    is_active
+  }
+}

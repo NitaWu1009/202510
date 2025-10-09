@@ -1,0 +1,29 @@
+# 觀察員心得回饋表新增和更新
+mutation upsertFeedbackForm(
+  $objects: [feedback_forms_insert_input!]!
+) {
+  insert_feedback_forms(
+    objects: $objects
+    on_conflict: {
+      constraint: feedback_forms_audit_session_id_editor_id_key
+      update_columns: [
+        audit_flow_advice
+        experience_help
+        other_advice
+      ]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      audit_session_id
+      audit_flow_advice
+      experience_help
+      other_advice
+      editor_id
+      editor_type
+      updated_at
+      created_at
+    }
+  }
+}

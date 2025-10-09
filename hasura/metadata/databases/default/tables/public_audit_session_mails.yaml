@@ -1,0 +1,140 @@
+table:
+  name: audit_session_mails
+  schema: public
+array_relationships:
+  - name: audit_session_mail_attachments
+    using:
+      foreign_key_constraint_on:
+        column: audit_session_mail_id
+        table:
+          name: audit_session_mail_attachments
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - content
+        - over_date
+        - topic
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - content
+        - over_date
+        - topic
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - audit_session_id
+        - content
+        - id
+        - over_date
+        - topic
+      filter:
+        audit_session_id:
+          _eq: X-Hasura-Audit-Session-Id
+    comment: ""
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - audit_session_id
+        - content
+        - deleted_at
+        - id
+        - is_deleted
+        - over_date
+        - topic
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: guest_onsite_audit
+    permission:
+      columns:
+        - audit_session_id
+        - content
+        - id
+        - over_date
+        - topic
+      filter:
+        audit_session_id:
+          _eq: X-Hasura-Audit-Session-Id
+    comment: ""
+  - role: observer_onsite_audit
+    permission:
+      columns:
+        - audit_session_id
+        - content
+        - id
+        - over_date
+        - topic
+      filter:
+        audit_session_id:
+          _eq: X-Hasura-Audit-Session-Id
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - deleted_at
+        - content
+        - over_date
+        - topic
+        - created_at
+        - is_deleted
+        - updated_at
+        - audit_session_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - deleted_at
+        - content
+        - over_date
+        - topic
+        - created_at
+        - is_deleted
+        - updated_at
+        - audit_session_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - content
+        - deleted_at
+        - is_deleted
+        - over_date
+        - topic
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - content
+        - deleted_at
+        - is_deleted
+        - over_date
+        - topic
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

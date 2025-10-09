@@ -1,0 +1,8 @@
+query CheckNextCommitteeNameEmailYearExists($name: String!, $email: String!, $year: Int!) {
+  next_committees(where: {name: {_eq: $name}, email: {_eq: $email}, year: {_eq: $year}, is_deleted: {_eq: false}}) {
+    id
+    name
+    email
+    year
+  }
+}

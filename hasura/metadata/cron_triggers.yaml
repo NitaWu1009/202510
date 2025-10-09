@@ -1,0 +1,41 @@
+- name: check_train_status
+  webhook: '{{HASURA_WEBHOOK_BASE_URL}}/api/observer/trigger/check_train_status'
+  schedule: 0 0 * * *
+  include_in_metadata: true
+  payload:
+    token: hasura_Event_trigger
+- name: cleanup_old_failed_generators_cronjob
+  webhook: '{{HASURA_WEBHOOK_BASE_URL}}/api/cronjob/trigger/cleanup_old_failed_generators'
+  schedule: 0 2 * * *
+  include_in_metadata: true
+  payload:
+    token: hasura_Event_trigger
+  comment: 每日凌晨2點清理過期的失敗記錄
+- name: copy_audit_document_management
+  webhook: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_document/trigger/clone'
+  schedule: 0 0 * * *
+  include_in_metadata: true
+  payload:
+    token: hasura_Event_trigger
+  comment: 將前一年的稽核文件管理資訊複製一份
+- name: process_missed_audit_focus_triggers_cronjob
+  webhook: '{{HASURA_WEBHOOK_BASE_URL}}/api/cronjob/trigger/process_missed_audit_focus_triggers'
+  schedule: 0 * * * *
+  include_in_metadata: true
+  payload:
+    token: hasura_Event_trigger
+  comment: 每一小時檢查遺漏的稽核重點產製觸發並補救
+- name: retry_audit_focus_generation_cronjob
+  webhook: '{{HASURA_WEBHOOK_BASE_URL}}/api/cronjob/trigger/retry_audit_focus_generation'
+  schedule: '*/10 * * * *'
+  include_in_metadata: true
+  payload:
+    token: hasura_Event_trigger
+  comment: 每10分鐘重試失敗的稽核重點產製AI生成
+- name: send_audit_notify_mail_cronjob
+  webhook: '{{HASURA_WEBHOOK_BASE_URL}}/api/cronjob/trigger/send_audit_notifiy_mail'
+  schedule: 0 7 * * *
+  include_in_metadata: true
+  payload:
+    token: hasura_Event_trigger
+  comment: 寄送各類型稽催信

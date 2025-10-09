@@ -1,0 +1,13 @@
+# 新增 mail schedule jobs
+mutation createMailScheduleJob($objects: [mail_schedule_jobs_insert_input!]!) {
+  insert_mail_schedule_jobs(objects: $objects) {
+      returning {
+        id
+        date
+        status
+        type
+        payload
+        resource_id
+      }
+    }
+}

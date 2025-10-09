@@ -1,0 +1,14 @@
+query getAuditDimensionsByReportId($report_id: uuid!) {
+  second_party_audit_contents(
+    where: {
+      second_party_audit_report_id: {_eq: $report_id}
+      is_deleted: {_eq: false}
+    }
+    order_by: {order_num: asc}
+  ) {
+    id
+    audit_dimension
+    audit_content
+    order_num
+  }
+}

@@ -1,0 +1,3 @@
+table:
+  name: cyber_attack_defense_exercise_excluded_public_ips
+  schema: public

@@ -1,0 +1,107 @@
+table:
+  name: system_logs
+  schema: public
+insert_permissions:
+  - role: committee_onsite_audit
+    permission:
+      check: {}
+      columns:
+        - access_code_id
+        - code
+        - content
+        - data
+        - extra_text
+        - name
+        - user_id
+        - user_name
+        - user_role
+    comment: ""
+  - role: committee_pre_survey
+    permission:
+      check: {}
+      columns:
+        - access_code_id
+        - code
+        - content
+        - data
+        - extra_text
+        - name
+        - user_id
+        - user_name
+        - user_role
+    comment: ""
+  - role: super_user
+    permission:
+      check: {}
+      set:
+        user_id: x-hasura-User-Id
+        user_name: x-hasura-Username
+      columns:
+        - access_code_id
+        - code
+        - content
+        - data
+        - extra_text
+        - name
+        - user_role
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      set:
+        user_id: x-hasura-User-Id
+        user_name: x-hasura-Username
+      columns:
+        - access_code_id
+        - code
+        - content
+        - data
+        - extra_text
+        - name
+        - user_role
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - extra_text
+        - id
+        - user_id
+        - user_name
+        - user_role
+        - data
+        - code
+        - content
+        - name
+        - created_at
+        - access_code_id
+      filter: {}
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - access_code_id
+        - code
+        - content
+        - created_at
+        - data
+        - extra_text
+        - id
+        - name
+        - user_id
+        - user_name
+        - user_role
+      filter:
+        _exists:
+          _table:
+            name: user_perm
+            schema: public
+          _where:
+            _and:
+              - user_id:
+                  _eq: X-Hasura-User-Id
+              - perm_code:
+                  _eq: logs-all-all
+      allow_aggregations: true
+    comment: ""

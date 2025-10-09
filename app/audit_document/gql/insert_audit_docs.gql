@@ -1,0 +1,5 @@
+mutation insertAuditDocs($objects: [audit_document_insert_input!]!) {
+  insert_audit_document(objects: $objects) {
+    affected_rows
+  }
+}

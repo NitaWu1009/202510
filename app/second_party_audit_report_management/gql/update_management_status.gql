@@ -1,0 +1,22 @@
+mutation updateManagementStatus(
+  $id: uuid!
+  $fill_status: Boolean
+  $fill_date: date
+  $last_submit_at: timestamptz
+) {
+  update_second_party_audit_report_management_by_pk(
+    pk_columns: { id: $id }
+    _set: {
+      fill_status: $fill_status
+      fill_date: $fill_date
+      last_submit_at: $last_submit_at
+      updated_at: "now()"
+    }
+  ) {
+    id
+    fill_status
+    fill_date
+    last_submit_at
+    updated_at
+  }
+}

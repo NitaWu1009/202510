@@ -1,0 +1,11 @@
+mutation InsertAuditSessionAttachment($object: audit_session_attachment_insert_input!) {
+  insert_audit_session_attachment_one(object: $object) {
+    id
+    audit_sessions_id
+    session_attachment_type_id
+    fname
+    fpath
+    created_at
+    updated_at
+  }
+}

@@ -1,0 +1,5 @@
+mutation insertAttachment($object: audits_attachment_insert_input!) {
+    insert_audits_attachment_one(object: $object) {
+        id
+    }
+}

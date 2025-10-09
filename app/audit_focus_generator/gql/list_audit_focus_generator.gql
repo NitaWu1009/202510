@@ -1,0 +1,59 @@
+# 取得稽核重點產製列表
+# 需要傳入 limit, offset, order_by
+query listAuditFocusGenerator(
+  $limit: Int!
+  $offset: Int!
+  $order_by: [audit_sessions_order_by!]
+) {
+  audit_sessions(
+    limit: $limit
+    offset: $offset
+    order_by: $order_by
+    where: {
+      is_ai_check: { _eq: true }
+      phrase: {
+        code: { _eq: "audit_session_status" }
+        name: { _neq: "已辦畢" }
+      }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    on_site_audit_date
+    is_industry_control
+    is_tech_inspection
+    is_ai_check
+    phrase {
+      code
+      name
+    }
+    authority {
+      id
+      highter_name
+      central_name
+      authority_name
+      type_name
+      security_level
+      property_name
+      sub_property_name
+    }
+    auditor {
+      id
+      name
+    }
+  }
+  audit_sessions_aggregate(
+    where: {
+      is_ai_check: { _eq: true }
+      phrase: {
+        code: { _eq: "audit_session_status" }
+        name: { _neq: "已辦畢" }
+      }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    aggregate {
+      count
+    }
+  }
+}

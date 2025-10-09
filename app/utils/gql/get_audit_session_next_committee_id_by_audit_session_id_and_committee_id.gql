@@ -1,0 +1,10 @@
+query getAuditSessionNextCommitteeIdByAuditSessionIdAndCommitteeId($audit_session_id: uuid!, $committee_id: uuid!) {
+  audit_session_next_committees(
+    where: {
+      next_committee: {committee: {id: {_eq: $committee_id}}}
+      audit_session_id: { _eq: $audit_session_id } 
+    }
+  ){
+    id
+  }
+}

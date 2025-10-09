@@ -1,0 +1,27 @@
+# 建立一筆管考作業
+mutation createAuditProcessManagementTask($object: audit_process_management_task_insert_input!) {
+  insert_audit_process_management_task_one(object: $object) {
+    id # 管考作業id
+    year # 年度
+    audit_date # 管考日期
+    fill_date_from # 填寫日期起
+    fill_date_to # 填寫日期迄
+    on_site_audit_date # 稽核日期
+    authority_id # 機關 id
+    authority_name # 機關名稱
+    highter_name # 上一級機關名稱
+    central_name # 中央機關名稱
+    audit_method # 稽核方式
+    audit_session_id # 稽核場次 id
+    authority_oid # 機關名稱 did
+    security_level # 資通安全責任等級
+    audit_category # 稽核類型
+    property_name # 屬性
+    authority_type_name # 機關屬性(資安法) - 主選項 (公務機關/特定非公務機關)
+    audit_process_management_status_id # 管考作業狀態 id
+    authority_note  # 對機關註解
+    num_of_not_filled # 尚未填寫的數量
+    num_of_keep_trace # 需要持續追蹤的數量
+    num_of_filled # 已填寫的數量
+  }
+}

@@ -1,0 +1,6 @@
+query getRoleByLabel($label: String!) {
+  role(where: {is_visible: {_eq: true}, is_active: {_eq: true}, label: {_eq: $label}}) {
+    id
+    label
+  }
+}

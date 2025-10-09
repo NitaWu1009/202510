@@ -1,0 +1,11 @@
+mutation insertChecklist($checklist: checklist_insert_input = {}, $checklist_topics: [checklist_topic_insert_input!] = {}, $checklist_items: [checklist_item_insert_input!] = {}) {
+  insert_checklist_one(object: $checklist) {
+    id
+  }
+  insert_checklist_topic(objects: $checklist_topics) {
+    affected_rows
+  }
+  insert_checklist_item(objects: $checklist_items) {
+    affected_rows
+  }
+}

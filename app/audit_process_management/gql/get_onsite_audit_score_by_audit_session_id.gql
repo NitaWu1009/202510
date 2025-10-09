@@ -1,0 +1,25 @@
+# 稽核管考 > 機關填寫 > 實地稽核分數列表
+query getOnsiteAuditScoreDocumentByAuditSessionId(
+  $order_by: [onsite_audit_score_entry_order_by!],
+  $audit_session_id: uuid!
+) {
+  onsite_audit_score_entry(
+    order_by: $order_by,
+    where: {
+      is_deleted: { _eq: false },
+      audit_session: { id: {_eq: $audit_session_id }
+      }
+    }
+  ) {
+    id
+    score # 得分
+    onsite_audit_score_item{
+      content # 項目
+      max_score # 配分
+      dimension_id
+      phrase {
+        name # 構面名稱
+      }
+    }
+  }
+}

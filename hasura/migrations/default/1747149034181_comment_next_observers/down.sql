@@ -1,0 +1,19 @@
+-- COMMENT ON TABLE public.next_observers IS NULL;
+
+-- COMMENT ON COLUMN public.next_observers.id IS NULL;
+-- COMMENT ON COLUMN public.next_observers.authority_id IS NULL;
+-- COMMENT ON COLUMN public.next_observers.job_title IS NULL;
+-- COMMENT ON COLUMN public.next_observers.is_security_person IS NULL;
+-- COMMENT ON COLUMN public.next_observers.security_category IS NULL;
+-- COMMENT ON COLUMN public.next_observers.years_of_security_experience IS NULL;
+-- COMMENT ON COLUMN public.next_observers.years_of_security_audit IS NULL;
+-- COMMENT ON COLUMN public.next_observers.certificates IS NULL;
+-- COMMENT ON COLUMN public.next_observers.is_selected IS NULL;
+-- COMMENT ON COLUMN public.next_observers.dimension_id IS NULL;
+-- COMMENT ON COLUMN public.next_observers.is_ai_recommend IS NULL;
+-- COMMENT ON COLUMN public.next_observers.is_agree IS NULL;
+-- COMMENT ON COLUMN public.next_observers.recommended_observer_id IS NULL;
+-- COMMENT ON COLUMN public.next_observers.year IS NULL;
+-- COMMENT ON COLUMN public.next_observers.created_at IS NULL;
+-- COMMENT ON COLUMN public.next_observers.updated_at IS NULL;
+-- COMMENT ON COLUMN public.next_observers.updated_by IS NULL;

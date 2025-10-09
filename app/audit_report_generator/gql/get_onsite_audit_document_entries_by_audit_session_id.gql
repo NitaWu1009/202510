@@ -1,0 +1,20 @@
+query getOnsiteAuditDocumentEntriesByAuditSessionId($audit_session_id: uuid!) {
+  onsite_audit_document_entry(
+    where: {
+      audit_session_id: { _eq: $audit_session_id }
+      is_deleted: { _eq: false }
+      document_type: { _eq: "checklist_management" }
+      editor_type: { _eq: "committee" }
+    }
+  ) {
+    id
+    audit_session_id
+    document_item_id
+    document_type
+    editor_id
+    editor_type
+    content_category
+    content
+    note
+  }
+}

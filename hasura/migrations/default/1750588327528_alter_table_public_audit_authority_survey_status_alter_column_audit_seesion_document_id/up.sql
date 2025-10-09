@@ -1,0 +1,13 @@
+comment on column "public"."audit_authority_survey_status"."audit_seesion_document_id" is E'受稽機關填寫表ID';
+comment on column "public"."audit_authority_survey_status"."authority_name" is E'受稽機關名稱';
+comment on column "public"."audit_authority_survey_status"."location" is E'辦公地點';
+comment on column "public"."audit_authority_survey_status"."department" is E'辦公單位';
+comment on column "public"."audit_authority_survey_status"."computer_numbers" is E'使用者電腦數量';
+comment on column "public"."audit_authority_survey_status"."core_system_name" is E'核心資通系統名稱';
+comment on column "public"."audit_authority_survey_status"."admin_access_core_system_location" is E'系統管理員存取核心資通系統地點';
+comment on column "public"."audit_authority_survey_status"."domain_server_location" is E'網域主機放地點寫';
+comment on column "public"."audit_authority_survey_status"."admin_domain_server_access_location" is E'網域主機管理者存取網域主機地點';
+comment on column "public"."audit_authority_survey_status"."created_at" is E'建立時間';
+comment on column "public"."audit_authority_survey_status"."updated_at" is E'更新時間';
+comment on column "public"."audit_authority_survey_status"."deleted_at" is E'軟刪除時間';
+comment on column "public"."audit_authority_survey_status"."is_deleted" is E'是否軟刪除';

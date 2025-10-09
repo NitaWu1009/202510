@@ -1,0 +1,16 @@
+# 建立一筆管考作業狀態
+# object: 管考作業狀態物件 只需要帶入 audit_session_id
+mutation createAuditProcessManagementStatus($object: audit_process_management_status_insert_input!) {
+  insert_audit_process_management_status_one(object: $object) {
+    id # 管考作業狀態id
+    audit_process_management_task_id # 管考作業任務id
+    audit_session_id # 稽核場次 id
+    admin_submit_date # 管理員送出日期
+    audited_agency_submit_date # 受稽機關送出日期
+    audited_superior_agency_submit_date #受稽上級機關送出日期
+    audited_competent_authority_submit_date # 受稽主管機關送出日期
+    audited_superior_agency_review_status #受稽上級機關審核狀態: 0-未收到審核 1-填寫中 2-已審核 3-審核退回
+    audited_competent_authority_review_status # 受稽主管機關審核狀態: 0-未收到審核 1-填寫中 2-已審核 3-審核退回
+    audited_process_status # 稽核管考狀態: 0-填寫中 1-上級機關審核中 2-主管機關審核中 3-審核完成
+  }
+}

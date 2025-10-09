@@ -1,0 +1,78 @@
+table:
+  name: social_engineering_exercise_attachments
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - fname
+        - fpath
+        - id
+        - social_engineering_exercise_id
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - fname
+        - fpath
+        - id
+        - social_engineering_exercise_id
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - is_deleted
+        - fname
+        - fpath
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - social_engineering_exercise_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - is_deleted
+        - fname
+        - fpath
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - social_engineering_exercise_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - deleted_at
+        - fname
+        - fpath
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - deleted_at
+        - fname
+        - fpath
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

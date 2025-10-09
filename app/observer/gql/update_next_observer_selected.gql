@@ -1,0 +1,10 @@
+mutation UpdateNextObserverSelected($id: uuid!, $is_selected: Boolean!) {
+  update_next_observers_by_pk(
+    pk_columns: {id: $id}, 
+    _set: {is_selected: $is_selected}
+  ) {
+    id
+    is_selected
+    updated_at
+  }
+}

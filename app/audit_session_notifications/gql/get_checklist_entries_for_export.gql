@@ -1,0 +1,25 @@
+query getChecklistEntriesForExport($audit_session_document_id: uuid!) {
+  checklist_entry(
+    where: {
+      audit_session_document_id: { _eq: $audit_session_document_id }
+      is_deleted: { _eq: false }
+    }
+    order_by: [
+      { checklist_item: { checklist_topic: { order: asc } } }
+      { checklist_item: { order: asc } }
+    ]
+  ) {
+    id
+    checklist_result
+    checklist_reason
+    checklist_record
+    checklist_item {
+      id
+      content
+      checklist_topic {
+        id
+        title
+      }
+    }
+  }
+}

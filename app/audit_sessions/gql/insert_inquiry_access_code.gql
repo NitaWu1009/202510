@@ -1,0 +1,14 @@
+mutation InsertInquiryAccessCode($committee_id: uuid = null, $code: String!, $expired_at: timestamptz!, $next_observer_id: uuid = null, $next_committee_id: uuid = null, $observer_id: uuid = null) {
+  insert_inquiry_access_code(
+    objects: {
+      committee_id: $committee_id,
+      code: $code,
+      expired_at: $expired_at,
+      next_observer_id: $next_observer_id,
+      next_committee_id: $next_committee_id,
+      observer_id: $observer_id,
+    }
+  ) {
+    affected_rows
+  }
+}

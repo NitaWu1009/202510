@@ -1,0 +1,13 @@
+comment on column "public"."social_engineering_exercise_management"."authority_id" is NULL;
+comment on column "public"."social_engineering_exercise_management"."authority_type" is NULL;
+comment on column "public"."social_engineering_exercise_management"."send_mail_at" is NULL;
+comment on column "public"."social_engineering_exercise_management"."last_filled_date" is NULL;
+comment on column "public"."social_engineering_exercise_management"."expected_fill_count" is NULL;
+comment on column "public"."social_engineering_exercise_management"."actual_fill_count" is NULL;
+comment on column "public"."social_engineering_exercise_management"."is_fully_completed" is NULL;
+comment on column "public"."social_engineering_exercise_management"."fill_start_date" is NULL;
+comment on column "public"."social_engineering_exercise_management"."fill_end_date" is NULL;
+comment on column "public"."social_engineering_exercise_management"."created_at" is NULL;
+comment on column "public"."social_engineering_exercise_management"."updated_at" is NULL;
+comment on column "public"."social_engineering_exercise_management"."deleted_at" is NULL;
+comment on column "public"."social_engineering_exercise_management"."is_deleted" is NULL;

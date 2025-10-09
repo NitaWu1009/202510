@@ -1,0 +1,34 @@
+query ExportNextCommittees($where: next_committees_bool_exp!) {
+  next_committees(where: $where) {
+    id
+    year
+    name
+    email
+    mobile_number
+    job_title
+    special_feedback
+    comments
+    plate
+    bank_account
+    is_agree
+    is_ai_recommend
+    is_selected
+    authority {
+      authority_name
+      highter_name
+      central_name
+    }
+    dimension {
+      id
+      name
+    }
+    committee_type {
+      id
+      name
+    }
+    diet_type {
+      id
+      name
+    }
+  }
+}

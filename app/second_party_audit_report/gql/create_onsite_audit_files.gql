@@ -1,0 +1,19 @@
+mutation createOnsiteAuditFiles($objects: [second_party_audit_on_site_audit_file_insert_input!]!) {
+  insert_second_party_audit_on_site_audit_file(
+    objects: $objects
+    on_conflict: {
+      constraint: second_party_audit_on_site_audit_file_pkey
+      update_columns: [title, fname, fpath, order_num, content, updated_at]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      title
+      fname
+      fpath
+      order_num
+      content
+    }
+  }
+}

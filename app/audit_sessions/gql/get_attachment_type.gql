@@ -1,0 +1,8 @@
+query GetSessionAttachmentTypeById($id: uuid!) {
+  session_attachment_type_by_pk(id: $id) {
+    id
+    name
+    created_at
+    updated_at
+  }
+}

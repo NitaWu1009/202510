@@ -1,0 +1,6 @@
+query getAuditSessionNotificationAttachmentsById($id: uuid!) {
+  audit_session_notification_attachments_by_pk(id: $id) {
+    fpath
+    fname
+  }
+}

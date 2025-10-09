@@ -1,0 +1,13 @@
+query getImportInfo($codes: [String!]!) {
+  phrases(where: {is_active: {_eq: true}, code: {_in: $codes}}) {
+    name
+    code
+    id
+  }
+  authorities(distinct_on: authority_name, order_by: {authority_name:asc, created_at: desc}) {
+    authority_name
+    security_level
+    type_name
+    id
+  }
+}

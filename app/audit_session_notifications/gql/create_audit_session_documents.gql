@@ -1,0 +1,13 @@
+mutation createAuditSessionDocuments($objects: [audit_session_documents_insert_input!]!) {
+  insert_audit_session_documents(objects: $objects) {
+    returning {
+      id
+      audit_session_id
+      file_type
+      fill_status
+      file_type_id
+      created_at
+      updated_at
+    }
+  }
+}

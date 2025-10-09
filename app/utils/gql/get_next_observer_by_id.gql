@@ -1,0 +1,13 @@
+# 取得該稽核場次的觀察員
+query getNextObserverById($id: uuid!) {
+  next_observers(
+    where: {
+      id: { _eq: $id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id # next_observer_id
+    name # 觀察員姓名
+    email # 觀察員寄信 mail
+  }
+}

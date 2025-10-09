@@ -1,0 +1,5 @@
+mutation createDataSearch($ids: [uuid!], $object: data_search_insert_input!) {
+    insert_data_search_one(object: $object) {
+        id
+    }
+}

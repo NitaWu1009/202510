@@ -1,0 +1,18 @@
+query getTechnicalInspectionByAuditSessionId($year: Int!) {
+  technical_inspection_category(
+    where:{
+      is_deleted: { _eq: false }
+      doc_mgmt:{year: {_eq: $year}}
+    }
+  ) {
+    id
+    name
+    allocation
+    order
+    technical_inspection_items(where: {is_deleted: { _eq: false }}){
+      id
+      name
+      order
+    }
+  }
+}

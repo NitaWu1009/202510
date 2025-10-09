@@ -1,0 +1,9 @@
+query getSystemLogs($where: system_logs_bool_exp = {}) {
+  system_logs(where: $where) {
+    code
+    content
+    created_at
+    name
+    user_name
+  }
+}

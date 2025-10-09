@@ -1,0 +1,10 @@
+mutation updateAuditChecklistDocumentDetailById($id: uuid!, $set: checklist_entry_set_input!) {
+  update_checklist_entry_by_pk(pk_columns: {id: $id}, _set: $set) {
+    id
+    checklist_result
+    checklist_reason
+    checklist_record
+    updated_at
+    created_at
+  }
+}

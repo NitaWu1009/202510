@@ -1,0 +1,12 @@
+query viewAuditReportGenerator($session_id: uuid!) {
+  audit_report_generator(where: {audit_session_id: {_eq: $session_id}}) {
+    audit_session_id
+    content
+    content_category
+    corrections_content
+    dimension_id
+    next_committees_id
+    note
+    name
+  }
+}

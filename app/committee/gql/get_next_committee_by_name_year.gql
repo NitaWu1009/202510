@@ -1,0 +1,5 @@
+query getNextCommitteeByNameYear($name: String!, $year: Int!) {
+  next_committees(where: {name: {_eq: $name}, year: {_eq: $year}}) {
+    id
+  }
+}

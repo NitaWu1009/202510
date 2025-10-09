@@ -1,0 +1,219 @@
+table:
+  name: checklist_item
+  schema: public
+object_relationships:
+  - name: checklist_topic
+    using:
+      foreign_key_constraint_on: topic_id
+array_relationships:
+  - name: audit_focus_generator_items
+    using:
+      foreign_key_constraint_on:
+        column: checklist_item_id
+        table:
+          name: audit_focus_generator_item
+          schema: public
+  - name: checklist_entries
+    using:
+      foreign_key_constraint_on:
+        column: checklist_item_id
+        table:
+          name: checklist_entry
+          schema: public
+  - name: onsite_audit_document_entries
+    using:
+      manual_configuration:
+        column_mapping:
+          id: document_item_id
+        insertion_order: null
+        remote_table:
+          name: onsite_audit_document_entry
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_basis
+        - audit_code
+        - audit_evidence
+        - audit_focus
+        - audit_reference
+        - content
+        - order
+        - topic_id
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-doc-management-all-all
+          - is_deleted:
+              _eq: false
+      columns:
+        - audit_basis
+        - audit_code
+        - audit_evidence
+        - audit_focus
+        - audit_reference
+        - content
+        - order
+        - topic_id
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - id
+        - content
+        - deleted_at
+        - created_at
+        - is_deleted
+        - updated_at
+        - topic_id
+        - audit_code
+        - audit_evidence
+        - audit_basis
+        - audit_reference
+        - audit_focus
+        - order
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - id
+        - content
+        - deleted_at
+        - created_at
+        - is_deleted
+        - updated_at
+        - topic_id
+        - audit_code
+        - audit_evidence
+        - audit_basis
+        - audit_reference
+        - audit_focus
+        - order
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - content
+        - deleted_at
+        - created_at
+        - is_deleted
+        - updated_at
+        - topic_id
+        - audit_code
+        - audit_evidence
+        - audit_basis
+        - audit_reference
+        - audit_focus
+        - order
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - content
+        - deleted_at
+        - created_at
+        - is_deleted
+        - updated_at
+        - topic_id
+        - audit_code
+        - audit_evidence
+        - audit_basis
+        - audit_reference
+        - audit_focus
+        - order
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - audit-doc-management-all-all
+                        - audit-session-notification-all-all
+                        - audit-focus-generator-all-all
+                        - pre-audit-notification-all-all
+                        - onsite-audit-score-all-all
+                        - observer-audit-document-fill-all-all
+                        - observation-audit-document-fill-all-all
+                        - audit-report-generator-all-all
+          - is_deleted:
+              _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - audit_basis
+        - audit_code
+        - audit_evidence
+        - audit_focus
+        - audit_reference
+        - content
+        - deleted_at
+        - is_deleted
+        - order
+        - topic_id
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audit_basis
+        - audit_code
+        - audit_evidence
+        - audit_focus
+        - audit_reference
+        - content
+        - deleted_at
+        - is_deleted
+        - order
+        - topic_id
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-doc-management-all-all
+          - is_deleted:
+              _eq: false
+      check: null
+    comment: ""

@@ -1,0 +1,82 @@
+table:
+  name: cyber_attack_defense_exercise_excluded_public_ip_list
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - cyber_attack_defense_exercise_management_id
+        - ip
+        - is_deleted
+        - note
+        - order_num
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - cyber_attack_defense_exercise_management_id
+        - ip
+        - is_deleted
+        - note
+        - order_num
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - ip
+        - id
+        - created_at
+        - is_deleted
+        - updated_at
+        - cyber_attack_defense_exercise_management_id
+        - note
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - ip
+        - id
+        - created_at
+        - is_deleted
+        - updated_at
+        - cyber_attack_defense_exercise_management_id
+        - note
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - cyber_attack_defense_exercise_management_id
+        - ip
+        - is_deleted
+        - note
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - cyber_attack_defense_exercise_management_id
+        - ip
+        - is_deleted
+        - note
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""

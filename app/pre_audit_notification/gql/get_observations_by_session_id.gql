@@ -1,0 +1,28 @@
+# 行前通知 - 通知觀察員頁面
+query getObservationsBySessionId($audit_session_id: uuid!) {
+  audit_sessions(
+    where: {
+      id: { _eq: $audit_session_id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    audit_session_next_observations (
+      where: {
+        is_selected: {_eq: true},
+        is_deleted: {_eq: false}
+      }
+    ) {
+      id # 寄信給觀摩人員的觀察員 id
+      next_observation {
+        id # next_obervations_id
+        name # 觀察員姓名
+        email # 觀察員寄信 mail
+      }
+    }
+    authority {
+      id
+      authority_name  # audit_agency
+    }
+  }
+}

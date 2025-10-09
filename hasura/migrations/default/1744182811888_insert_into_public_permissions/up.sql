@@ -1,0 +1,1 @@
+INSERT INTO "public"."permissions"("group_order", "order", "action", "group", "page", "created_at", "code", "label", "type") VALUES (5, 4, E'delete', E'data_search', E'資料檢索', E'2025-02-17T07:06:33.823569+00:00', E'data_search-delete-delete', E'刪除', E'delete');

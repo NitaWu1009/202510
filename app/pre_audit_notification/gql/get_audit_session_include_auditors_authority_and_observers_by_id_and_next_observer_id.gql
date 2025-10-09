@@ -1,0 +1,35 @@
+# 取得觀察員行前通知信的取代參數內容
+query getAuditSessionIncludeAuditorsAuthorityAndObserversByIdAndNextObserverId($id: uuid!, $next_observer_id: uuid!) {
+  audit_sessions(
+    where: {
+      id: { _eq: $id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    on_site_audit_date # audit_date
+    meet_addr_city # meeting_address
+    meet_addr_dist # meeting_address
+    meet_addr_road # meeting_address
+    audit_session_auditors {
+      auditor {
+        id
+        name
+        phone_number # contact_info
+      }
+    }
+    audit_session_next_observers(where: { next_observers_id: { _eq: $next_observer_id } }) {
+      next_observer {
+        id
+        email # 觀察員寄信 mail
+        dimension {
+          name # facets
+        }
+      }
+    }
+    authority {
+      id
+      authority_name  # audit_agency
+    }
+  }
+}

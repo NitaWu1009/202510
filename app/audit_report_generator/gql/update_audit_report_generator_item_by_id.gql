@@ -1,0 +1,18 @@
+mutation updateAuditReportGeneratorItemById($id: uuid!, $set: audit_report_generator_set_input!) {
+  update_audit_report_generator(
+    where: { id: { _eq: $id } }
+    _set: $set 
+  ) {
+    affected_rows
+    returning {
+      id
+      is_editable
+      editor_id
+      editor_type
+      corrections_content
+      is_hiding
+      updated_at
+      audit_code
+    }
+  }
+}

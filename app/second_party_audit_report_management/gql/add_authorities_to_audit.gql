@@ -1,0 +1,6 @@
+query addAuthoritiesToAudit{
+  authorities {
+    id
+    authority_name
+  }
+}

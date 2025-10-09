@@ -1,0 +1,242 @@
+table:
+  name: second_party_audit_report
+  schema: public
+array_relationships:
+  - name: second_party_audit_contents
+    using:
+      foreign_key_constraint_on:
+        column: second_party_audit_report_id
+        table:
+          name: second_party_audit_contents
+          schema: public
+  - name: second_party_audit_improvement_schedules
+    using:
+      foreign_key_constraint_on:
+        column: second_party_audit_report_id
+        table:
+          name: second_party_audit_improvement_schedule
+          schema: public
+  - name: second_party_audit_improvement_summaries
+    using:
+      foreign_key_constraint_on:
+        column: second_party_audit_report_id
+        table:
+          name: second_party_audit_improvement_summary
+          schema: public
+  - name: second_party_audit_nonpublic_orgs
+    using:
+      foreign_key_constraint_on:
+        column: second_party_audit_report_id
+        table:
+          name: second_party_audit_nonpublic_orgs
+          schema: public
+  - name: second_party_audit_on_site_aduit_files
+    using:
+      foreign_key_constraint_on:
+        column: second_party_audit_report_id
+        table:
+          name: second_party_audit_on_site_audit_file
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - highter_name
+        - central_name
+        - created_at
+        - audit_authority_id
+        - onsite_audit_session_count
+        - year
+        - ci_domain_type
+        - total_nonpublic_org_count
+        - is_deleted
+        - is_second_party_audit
+        - updated_at
+        - paper_review_session_count
+        - paper_review_reason
+        - audit_not_conducted_reason
+        - type_name
+        - authority_name
+        - fname
+        - fpath
+        - legal_articles
+        - annual_target_audit_count
+        - audit_selection_principle
+        - audit_method
+        - id
+        - audit_report_management_date
+        - editor_id
+        - editor_type
+        - expected_full_coverage_year
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - highter_name
+        - central_name
+        - created_at
+        - audit_authority_id
+        - onsite_audit_session_count
+        - year
+        - ci_domain_type
+        - total_nonpublic_org_count
+        - is_deleted
+        - is_second_party_audit
+        - updated_at
+        - paper_review_session_count
+        - paper_review_reason
+        - audit_not_conducted_reason
+        - type_name
+        - authority_name
+        - fname
+        - fpath
+        - legal_articles
+        - annual_target_audit_count
+        - audit_selection_principle
+        - audit_method
+        - id
+        - audit_report_management_date
+        - editor_id
+        - editor_type
+        - expected_full_coverage_year
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - highter_name
+        - central_name
+        - created_at
+        - audit_authority_id
+        - onsite_audit_session_count
+        - year
+        - ci_domain_type
+        - total_nonpublic_org_count
+        - is_deleted
+        - is_second_party_audit
+        - updated_at
+        - paper_review_session_count
+        - paper_review_reason
+        - audit_not_conducted_reason
+        - type_name
+        - authority_name
+        - fname
+        - fpath
+        - legal_articles
+        - annual_target_audit_count
+        - audit_selection_principle
+        - audit_method
+        - id
+        - audit_report_management_date
+        - editor_id
+        - editor_type
+        - expected_full_coverage_year
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - highter_name
+        - central_name
+        - created_at
+        - audit_authority_id
+        - onsite_audit_session_count
+        - year
+        - ci_domain_type
+        - total_nonpublic_org_count
+        - is_deleted
+        - is_second_party_audit
+        - updated_at
+        - paper_review_session_count
+        - paper_review_reason
+        - audit_not_conducted_reason
+        - type_name
+        - authority_name
+        - fname
+        - fpath
+        - legal_articles
+        - annual_target_audit_count
+        - audit_selection_principle
+        - audit_method
+        - id
+        - audit_report_management_date
+        - editor_id
+        - editor_type
+        - expected_full_coverage_year
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - annual_target_audit_count
+        - audit_authority_id
+        - audit_method
+        - audit_not_conducted_reason
+        - audit_report_management_date
+        - audit_selection_principle
+        - authority_name
+        - central_name
+        - ci_domain_type
+        - created_at
+        - editor_id
+        - editor_type
+        - expected_full_coverage_year
+        - fname
+        - fpath
+        - highter_name
+        - is_deleted
+        - is_second_party_audit
+        - legal_articles
+        - onsite_audit_session_count
+        - paper_review_reason
+        - paper_review_session_count
+        - total_nonpublic_org_count
+        - type_name
+        - updated_at
+        - year
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - annual_target_audit_count
+        - audit_authority_id
+        - audit_method
+        - audit_not_conducted_reason
+        - audit_report_management_date
+        - audit_selection_principle
+        - authority_name
+        - central_name
+        - ci_domain_type
+        - created_at
+        - editor_id
+        - editor_type
+        - expected_full_coverage_year
+        - fname
+        - fpath
+        - highter_name
+        - is_deleted
+        - is_second_party_audit
+        - legal_articles
+        - onsite_audit_session_count
+        - paper_review_reason
+        - paper_review_session_count
+        - total_nonpublic_org_count
+        - type_name
+        - updated_at
+        - year
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""

@@ -1,0 +1,93 @@
+table:
+  name: audit_document_mgmt
+  schema: public
+array_relationships:
+  - name: audit_documents
+    using:
+      foreign_key_constraint_on:
+        column: type_id
+        table:
+          name: audit_document
+          schema: public
+  - name: audit_emails
+    using:
+      foreign_key_constraint_on:
+        column: type_id
+        table:
+          name: audit_email
+          schema: public
+  - name: checklists
+    using:
+      foreign_key_constraint_on:
+        column: type_id
+        table:
+          name: checklist
+          schema: public
+  - name: observer_session_score_weights
+    using:
+      foreign_key_constraint_on:
+        column: type_id
+        table:
+          name: observer_session_score_weight
+          schema: public
+  - name: onsite_audit_score_sheets
+    using:
+      foreign_key_constraint_on:
+        column: type_id
+        table:
+          name: onsite_audit_score_sheet
+          schema: public
+  - name: technical_inspection_categories
+    using:
+      foreign_key_constraint_on:
+        column: type_id
+        table:
+          name: technical_inspection_category
+          schema: public
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - deleted_at
+        - year
+        - created_at
+        - is_deleted
+        - updated_at
+        - code
+        - category
+        - name
+      filter:
+        is_deleted:
+          _eq: false
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - deleted_at
+        - year
+        - created_at
+        - is_deleted
+        - updated_at
+        - code
+        - category
+        - name
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - audit-doc-management-all-all
+          - is_deleted:
+              _eq: false
+      allow_aggregations: true
+    comment: ""

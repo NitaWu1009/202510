@@ -1,0 +1,27 @@
+mutation updateAuditProcessManagementImprovementEntries(
+  $objects: [audit_process_management_improvement_entry_insert_input!]!
+) {
+  insert_audit_process_management_improvement_entry(
+    objects: $objects
+    on_conflict: {
+      constraint: audit_process_management_improvement_entry_pkey
+      update_columns: [
+        audit_improve_reason
+        audit_execution_description
+        audit_proof_material
+        audit_improve_schedule_date
+        self_evaluation
+      ]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      audit_improve_reason
+      audit_execution_description
+      audit_proof_material
+      audit_improve_schedule_date
+      self_evaluation
+    }
+  }
+}

@@ -1,0 +1,200 @@
+table:
+  name: audit_report_generator
+  schema: public
+array_relationships:
+  - name: audit_process_management_improvement_entries
+    using:
+      manual_configuration:
+        column_mapping:
+          id: document_entry_id
+        insertion_order: null
+        remote_table:
+          name: audit_process_management_improvement_entry
+          schema: public
+computed_fields:
+  - name: final_content
+    definition:
+      function:
+        name: get_final_content
+        schema: public
+      table_argument: report_content
+insert_permissions:
+  - role: committee_onsite_audit
+    permission:
+      check:
+        audit_session_id:
+          _eq: x-hasura-audit-session-id
+      columns:
+        - audit_code
+        - audit_form_category
+        - audit_form_type
+        - audit_session_id
+        - content
+        - content_category
+        - corrections_content
+        - dimension_id
+        - editor_id
+        - editor_type
+        - is_editable
+        - is_hiding
+        - name
+        - next_committees_id
+        - note
+        - order_num
+        - phrase_name
+    comment: ""
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_form_category
+        - audit_form_type
+        - audit_session_id
+        - content
+        - content_category
+        - corrections_content
+        - dimension_id
+        - id
+        - is_hiding
+        - name
+        - next_committees_id
+        - note
+        - phrase_name
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - audit_form_category
+        - audit_form_type
+        - audit_session_id
+        - content
+        - content_category
+        - corrections_content
+        - dimension_id
+        - id
+        - is_hiding
+        - name
+        - next_committees_id
+        - note
+        - phrase_name
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - corrections_content
+        - note
+        - content
+        - content_category
+        - deleted_at
+        - created_at
+        - next_committees_id
+        - name
+        - audit_form_type
+        - is_deleted
+        - updated_at
+        - dimension_id
+        - phrase_name
+        - id
+        - audit_session_id
+        - audit_form_category
+      computed_fields:
+        - final_content
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - corrections_content
+        - note
+        - content
+        - content_category
+        - deleted_at
+        - created_at
+        - next_committees_id
+        - name
+        - audit_form_type
+        - is_deleted
+        - updated_at
+        - dimension_id
+        - phrase_name
+        - id
+        - audit_session_id
+        - audit_form_category
+      computed_fields:
+        - final_content
+      filter:
+        _and:
+          - is_deleted:
+              _eq: true
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - audit-report-generator-all-all
+                        - audit-process-all-all
+                        - audit-process-fill-all-all
+                        - audit-process-higher-review-all-all
+                        - audit-process-central-review-all-all
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - audit_form_category
+        - audit_form_type
+        - content
+        - content_category
+        - corrections_content
+        - deleted_at
+        - is_deleted
+        - is_hiding
+        - name
+        - note
+        - phrase_name
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audit_form_category
+        - audit_form_type
+        - content
+        - content_category
+        - corrections_content
+        - deleted_at
+        - is_deleted
+        - is_hiding
+        - name
+        - note
+        - phrase_name
+      filter:
+        _and:
+          - is_deleted:
+              _eq: true
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - audit-report-generator-all-all
+                        - audit-process-all-all
+      check: null
+    comment: ""

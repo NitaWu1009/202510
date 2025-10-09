@@ -1,0 +1,28 @@
+mutation createAuthorities($objects: [authorities_insert_input!]!) {
+    insert_authorities(objects: $objects, on_conflict: {
+        constraint: authorities_authority_name_key, 
+        update_columns: [
+            updated_by, 
+            authority_oid, 
+            order,
+            security_level,
+            type_name,
+            property_name,
+            sub_property_name,
+            is_infrastructure,
+            infrastructure,
+            updated_notes,
+            highter_authority_id,
+            central_authority_id,
+            parent_authority_id,
+            report_authority_id,
+            new_authority_id,
+            status,
+            need_send_recommend_observer,
+            need_send_recommend_committee,
+            email
+            ]
+        }) {
+        affected_rows
+    }
+}

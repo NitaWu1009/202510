@@ -1,0 +1,5 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- UPDATE authorities
+-- SET property_name = '中央機關'
+-- WHERE property_name IS NULL;

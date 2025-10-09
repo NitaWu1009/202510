@@ -1,0 +1,11 @@
+mutation editExcludedPublicIPList($objects: [cyber_attack_defense_exercise_excluded_public_ip_list_insert_input!]!) {
+  insert_cyber_attack_defense_exercise_excluded_public_ip_list(
+    objects: $objects,
+    on_conflict: {
+      constraint: cade_excluded_public_ip_list_management_id_order_num_key,
+      update_columns: [ip, note, is_deleted]
+    }
+  ) {
+    affected_rows
+  }
+}

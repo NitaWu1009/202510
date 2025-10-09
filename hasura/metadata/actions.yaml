@@ -1,0 +1,2876 @@
+actions:
+  - name: change_password
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/auth/change_password'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status == 403 }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 修改密碼(一般使用者)
+  - name: create_audit_process_management_task
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_process_management/tasks'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 管考作業 - 新增管考
+  - name: create_audit_report_generator
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_report_generator'
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: POST
+        query_params: {}
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status == 422 }}
+              {
+                "message": "格式錯誤",
+                "extensions": {
+                  "code": 422,
+                  "error_msg": {{$body}}
+                }
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 建立多筆稽核報告產製項目，並更新場次 is_report_view
+  - name: create_cyber_attack_defense_exercise_management
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/cyber_attack_defense_exercise_management'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: POST
+        query_params:
+          authority_ids: '{{$body.input?.authority_ids?? null}}'
+          exercise_type: '{{$body.input?.exercise_type?? null}}'
+          fill_end_date: '{{$body.input?.fill_end_date?? null}}'
+          fill_start_date: '{{$body.input?.fill_start_date?? null}}'
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 建立網路攻擊防禦演練管理
+  - name: create_second_party_audit_reports_management
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/second_party_audit_report_management'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: POST
+        query_params:
+          authority_ids: '{{$body.input?.authority_ids?? null}}'
+          fill_end_date: '{{$body.input?.fill_end_date?? null}}'
+          fill_start_date: '{{$body.input?.fill_start_date?? null}}'
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 建立第二方稽核報告管理
+  - name: create_social_engineering_exercise_management
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/social_engineering_exercise'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: POST
+        query_params:
+          authorities_id: '{{$body.input?.authorities_id?? null}}'
+          fill_count: '{{$body.input?.fill_count?? null}}'
+          fill_end_date: '{{$body.input?.fill_end_date?? null}}'
+          fill_start_date: '{{$body.input?.fill_start_date?? null}}'
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 資料填報功能 > 社交工程演練管理 > 新增機關
+  - name: delete_cyber_attack_defense_exercises_management
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/cyber_attack_defense_exercise_management'
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: DELETE
+        query_params:
+          id: '{{$body.input?.id?? null}}'
+          ids: '{{$body.input?.ids?? null}}'
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 刪除網路攻擊防禦演練管理
+  - name: delete_second_party_audit_reports_management
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/second_party_audit_report_management'
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: DELETE
+        query_params:
+          id: '{{$body.input?.id?? null}}'
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 刪除第二方稽核報告管理與報告資料
+  - name: delete_social_engineering_exercises_detail
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/social_engineering_exercise'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: DELETE
+        query_params:
+          id: '{{$body.input?.id?? null}}'
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 刪除社交工程演練資料（軟刪除）
+  - name: edit_cyber_attack_defense_exercise
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/cyber_attack_defense_exercise'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: POST
+        query_params:
+          authority_excluded_system_inventory: '{{$body.input?.authority_excluded_system_inventory?? null}}'
+          authority_profile: '{{$body.input?.authority_profile?? null}}'
+          authority_system_inventory: '{{$body.input?.authority_system_inventory?? null}}'
+          chief_contact_survey: '{{$body.input?.chief_contact_survey?? null}}'
+          id: '{{$body.input?.id?? null}}'
+          social_engineering_excluded_public_ip: '{{$body.input?.social_engineering_excluded_public_ip?? null}}'
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 編輯網路攻擊防禦演練各項資料
+  - name: edit_cyber_attack_defense_exercise_management
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/cyber_attack_defense_exercise_management/edit'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: POST
+        query_params:
+          fill_end_date: '{{$body.input?.fill_end_date?? null}}'
+          fill_start_date: '{{$body.input?.fill_start_date?? null}}'
+          id: '{{$body.input?.id?? null}}'
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 編輯網路攻擊防禦演練管理
+  - name: get_audit
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          category_id: '{{$body.input?.category_id ?? null}}'
+          descending: '{{$body.input?.descending ?? null}}'
+          is_active: '{{$body.input?.is_active ?? null}}'
+          keyword: '{{$body.input?.keyword ?? null}}'
+          order_by: '{{$body.input?.order_by ?? null}}'
+          page: '{{$body.input.page}}'
+          page_num: '{{$body.input.page_num}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: super
+      - role: user
+  - name: get_audit_focus_generators_by_session_id
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_focus_generator'
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          session_id: '{{$body.input?.session_id ?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 根據稽核場次 ID 查詢產製項目，並透過 checklist_item_id 批次查詢 checklist_topic.title
+  - name: get_audit_process_improvement_entry_history
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_process_management/improvement-entry/history'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          id: '{{$body.input?.id?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 管考 > 待審核項目 > 歷史紀錄
+  - name: get_audit_process_management_task_data
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_process_management/task'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          audit_process_management_task_id: '{{$body.input?.audit_process_management_task_id?? null}}'
+          user_role: '{{$body.input?.user_role?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 稽核管考-機關填寫- get data
+  - name: get_audit_process_management_tasks
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_process_management/tasks'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          audited_competent_authority_review_status: '{{$body.input?.audited_competent_authority_review_status ?? null}}'
+          audited_process_status: '{{$body.input?.audited_process_status ?? null}}'
+          audited_superior_agency_review_status: '{{$body.input?.audited_superior_agency_review_status ?? null}}'
+          authority_name: '{{$body.input?.authority_name ?? null}}'
+          central_name: '{{$body.input?.central_name ?? null}}'
+          highter_name: '{{$body.input?.highter_name ?? null}}'
+          is_num_of_keep_trace_bigger_zero: '{{$body.input?.is_num_of_keep_trace_bigger_zero ?? null}}'
+          page: '{{$body.input?.page ?? null}}'
+          page_num: '{{$body.input?.page_num ?? null}}'
+          page_type: '{{$body.input?.page_type ?? null}}'
+          property_name: '{{$body.input?.property_name ?? null}}'
+          sort_by: '{{$body.input?.sort_by ?? null}}'
+          sort_order: '{{$body.input?.sort_order ?? null}}'
+          year: '{{$body.input?.year ?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 管考作業 - 管考列表
+  - name: get_audit_report_generator
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_report_generator'
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          order_by: '{{$body.input?.order_by ?? null}}'
+          page: '{{$body.input?.page ?? null}}'
+          page_size: '{{$body.input?.page_size ?? null}}'
+          sort_by: '{{$body.input?.sort_by ?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 稽核報告產製 - 列出稽核報告產製
+  - name: get_audit_report_generator_item_audit_code_from_ai
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_report_generator/ai/audit-code'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 稽核作業執行 > 稽核報告產製 > AI 填寫稽核代碼
+  - name: get_audit_report_generator_items
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_report_generator/items'
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          session_id: '{{$body.input?.session_id ?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: committee_onsite_audit
+      - role: super_user
+      - role: user
+    comment: 列出指定場次的稽核報告產製項目，並依構面名稱分組
+  - name: get_audit_session_notification_audit_sessions_page_service
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_session_notifications'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          authority_name: '{{$body.input?.authority_name?? null}}'
+          central_name: '{{$body.input?.central_name?? null}}'
+          higher_name: '{{$body.input?.higher_name?? null}}'
+          keyword: '{{$body.input?.keyword?? null}}'
+          limit: '{{$body.input?.limit?? null}}'
+          notify_status: '{{$body.input?.notify_status?? null}}'
+          offset: '{{$body.input?.offset?? null}}'
+          sort_by: '{{$body.input?.sort_by?? null}}'
+          sort_order: '{{$body.input?.sort_order?? null}}'
+          year: '{{$body.input?.year?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 受稽機關通知-稽核場次列表
+  - name: get_audit_session_notification_data
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_session_notifications/detail'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          audit_session_id: '{{$body.input?.audit_session_id?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: committee_onsite_audit
+      - role: super_user
+      - role: user
+    comment: 受稽機關通知-受稽機關填寫-get data
+  - name: get_audit_session_notification_document_detail_data
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_session_notifications/detail/document/filling'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          audit_session_id: '{{$body.input?.audit_session_id?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: committee_onsite_audit
+      - role: super_user
+      - role: user
+    comment: 受稽機關通知-受稽機關填寫-文件填寫-get data
+  - name: get_audit_sessions_technical_inspection_page_data
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/technical_inspection'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          authority_name: '{{$body.input?.authority_name?? null}}'
+          central_name: '{{$body.input?.central_name?? null}}'
+          higher_name: '{{$body.input?.higher_name?? null}}'
+          keyword: '{{$body.input?.keyword?? null}}'
+          limit: '{{$body.input?.limit?? null}}'
+          offset: '{{$body.input?.offset?? null}}'
+          sort_by: '{{$body.input?.sort_by?? null}}'
+          sort_order: '{{$body.input?.sort_order?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 技術檢測填寫-列出稽核場次-get data
+  - name: get_cyber_attack_defense_exercise
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/cyber_attack_defense_exercise'
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          id: '{{$body.input?.id?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 取得網路攻擊防禦演練各項資料
+  - name: get_data_search
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/data_search'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          agency_id: '{{$body.input?.agency_id ?? null}}'
+          authority_name: '{{$body.input?.authority_name ?? null}}'
+          central_name: '{{$body.input?.central_name ?? null}}'
+          descending: '{{$body.input?.descending ?? null}}'
+          highter_name: '{{$body.input?.highter_name ?? null}}'
+          keyword: '{{$body.input?.keyword ?? null}}'
+          month: '{{$body.input?.month ?? null}}'
+          order_by: '{{$body.input?.order_by ?? null}}'
+          page: '{{$body.input.page}}'
+          page_num: '{{$body.input.page_num}}'
+          security_level: '{{$body.input?. security_level ?? null}}'
+          source_id: '{{$body.input?.source_id ?? null}}'
+          upload_end_at: '{{$body.input?.upload_end_at ?? null}}'
+          upload_start_at: '{{$body.input?.upload_start_at ?? null}}'
+          year: '{{$body.input?.year ?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 取得資料檢索文件
+  - name: get_ict_live_exercise_appeal_browse
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/ict_live_exercise_appeal/browse'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          ict_live_exercise_appeal_id: '{{$body.input?.ict_live_exercise_appeal_id?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 資通系統實兵演練申訴書 > 瀏覽
+  - name: get_ict_live_exercise_appeal_review_browse
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/ict_live_exercise_appeal_review/browse'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          ict_live_exercise_appeal_id: '{{$body.input?.ict_live_exercise_appeal_id?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 資通系統實兵演練審核 > 瀏覽
+  - name: get_ict_live_exercise_appeal_review_review
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/ict_live_exercise_appeal_review/review'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          ict_live_exercise_appeal_id: '{{$body.input?.ict_live_exercise_appeal_id?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 資通系統實兵演練審核 > 審核
+  - name: get_ict_live_exercise_appeal_reviews
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/ict_live_exercise_appeal_review'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          applicant_agency: '{{$body.input?.applicant_agency?? null}}'
+          application_date_from: '{{$body.input?.application_date_from?? null}}'
+          application_date_to: '{{$body.input?.application_date_to?? null}}'
+          authority_type: '{{$body.input?.authority_type?? null}}'
+          central_agency: '{{$body.input?.central_agency?? null}}'
+          higher_agency: '{{$body.input?.higher_agency?? null}}'
+          page: '{{$body.input?.page?? null}}'
+          page_num: '{{$body.input?.page_num?? null}}'
+          property_name: '{{$body.input?.property_name?? null}}'
+          security_level: '{{$body.input?.security_level?? null}}'
+          sort_by: '{{$body.input?.sort_by?? null}}'
+          sort_order: '{{$body.input?.sort_order?? null}}'
+          status: '{{$body.input?.status?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 資通系統實兵演練申訴書審核 > 列表
+  - name: get_ict_live_exercise_appeals
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/ict_live_exercise_appeal'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          applicant_agency: '{{$body.input?.applicant_agency?? null}}'
+          application_date_from: '{{$body.input?.application_date_from?? null}}'
+          application_date_to: '{{$body.input?.application_date_to?? null}}'
+          authority_type: '{{$body.input?.authority_type?? null}}'
+          central_agency: '{{$body.input?.central_agency?? null}}'
+          higher_agency: '{{$body.input?.higher_agency?? null}}'
+          page: '{{$body.input?.page?? null}}'
+          page_num: '{{$body.input?.page_num?? null}}'
+          property_name: '{{$body.input?.property_name?? null}}'
+          security_level: '{{$body.input?.security_level?? null}}'
+          sort_by: '{{$body.input?.sort_by?? null}}'
+          sort_order: '{{$body.input?.sort_order?? null}}'
+          status: '{{$body.input?.status?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 資通系統實兵演練申訴書 > 列表
+  - name: get_observer_score
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_sessions/observer/score'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          audit_session_id: '{{$body.input.audit_session_id}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 取得稽核場次觀察員評分
+  - name: get_onsite_audit_score_audit_sessions_page_data
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/onsite_audit_score'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          authority_name: '{{$body.input?.authority_name?? null}}'
+          central_name: '{{$body.input?.central_name?? null}}'
+          higher_name: '{{$body.input?.higher_name?? null}}'
+          keyword: '{{$body.input?.keyword?? null}}'
+          limit: '{{$body.input?.limit?? null}}'
+          offset: '{{$body.input?.offset?? null}}'
+          page_type: '{{$body.input?.page_type?? null}}'
+          sort_by: '{{$body.input?.sort_by?? null}}'
+          sort_order: '{{$body.input?.sort_order?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: committee_onsite_audit
+      - role: user
+      - role: super_user
+    comment: 稽核發現評分-場次列表
+  - name: get_onsite_audit_score_data
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/onsite_audit_score/filling'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          audit_session_id: '{{$body.input?.audit_session_id?? null}}'
+          page_type: '{{$body.input?.page_type?? null}}'
+          queried_user_id: '{{$body.input?.queried_user_id?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: observer_onsite_audit
+      - role: guest_onsite_audit
+      - role: committee_onsite_audit
+      - role: super_user
+      - role: user
+    comment: 稽核發現評分-填寫稽核發現-get data
+  - name: get_onsite_audit_score_feedback_data
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/onsite_audit_score/feedback'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          audit_session_id: '{{$body.input?.audit_session_id?? null}}'
+          page_type: '{{$body.input?.page_type?? null}}'
+          queried_user_id: '{{$body.input?.queried_user_id?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 稽核發現評分-心得回饋表填寫-get data
+  - name: get_pre_audit_notification_audit_sessions_page_data
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/pre_audit_notification'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          authority_name: '{{$body.input?.authority_name?? null}}'
+          central_name: '{{$body.input?.central_name?? null}}'
+          higher_name: '{{$body.input?.higher_name?? null}}'
+          keyword: '{{$body.input?.keyword?? null}}'
+          limit: '{{$body.input?.limit?? null}}'
+          offset: '{{$body.input?.offset?? null}}'
+          sort_by: '{{$body.input?.sort_by?? null}}'
+          sort_order: '{{$body.input?.sort_order?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: committee_pre_survey
+      - role: super_user
+      - role: user
+    comment: 稽核團隊行前通知-通知稽核委員畫面、通知觀察員畫面和通知觀摩人員畫面
+  - name: get_pre_audit_notification_filling
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/pre_audit_notification/filling'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          audit_session_id: '{{$body.input?.audit_session_id?? null}}'
+          page_type: '{{$body.input?.page_type?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: committee_pre_survey
+      - role: super_user
+      - role: user
+    comment: 稽核團隊行前通知 > 書面填寫
+  - name: get_pre_notification_recipients
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/pre_audit_notification/recipients'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          audit_session_id: '{{$body.input?.audit_session_id?? null}}'
+          type: '{{$body.input?.type?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 稽核團隊行前通知-通知稽核委員畫面、通知觀察員畫面和通知觀摩人員畫面
+  - name: get_recommendations_audit_sessions
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_sessions/recommendations'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      timeout: 300
+      request_transform:
+        method: GET
+        query_params:
+          audit_interval_days_order: '{{$body.input?.audit_interval_days_order ?? null}}'
+          bad_audit_result_order: '{{$body.input?.bad_audit_result_order ?? null}}'
+          ci_audit_order: '{{$body.input?.ci_audit_order ?? null}}'
+          easm_order: '{{$body.input?.easm_order ?? null}}'
+          executive_yuan_order: '{{$body.input?.executive_yuan_order ?? null}}'
+          keyword: '{{$body.input?.keyword ?? null}}'
+          num: '{{$body.input?.num ?? null}}'
+          property_name: '{{$body.input?.property_name ?? null}}'
+          security_level: '{{$body.input?.security_level ?? null}}'
+          security_level_order: '{{$body.input?.security_level_order ?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: AI 推薦受稽機關
+  - name: get_second_party_audit_details
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/second_party_audit_report/audit_details'
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params: {}
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 取得第二方稽核報告的所有詳細資料
+  - name: get_second_party_audit_report
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/second_party_audit_report'
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          id: '{{$body.input?.id ?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 取得單筆第二方稽核報告
+  - name: get_social_engineering_exercise_managements
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/social_engineering_exercise/managements'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          authority_name: '{{$body.input?.authority_name?? null}}'
+          authority_type: '{{$body.input?.authority_type?? null}}'
+          central_name: '{{$body.input?.central_name?? null}}'
+          higher_name: '{{$body.input?.higher_name?? null}}'
+          is_fully_completed: '{{$body.input?.is_fully_completed?? null}}'
+          keyword: '{{$body.input?.keyword?? null}}'
+          limit: '{{$body.input?.limit?? null}}'
+          offset: '{{$body.input?.offset?? null}}'
+          property_name: '{{$body.input?.property_name?? null}}'
+          roc_year: '{{$body.input?.roc_year?? null}}'
+          security_level: '{{$body.input?.security_level?? null}}'
+          sort_by: '{{$body.input?.sort_by?? null}}'
+          sort_order: '{{$body.input?.sort_order?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 資料填報功能 > 社交工程演練管理 > 場次列表
+  - name: get_social_engineering_exercises
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/social_engineering_exercise'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          authority_name: '{{$body.input?.authority_name?? null}}'
+          authority_type: '{{$body.input?.authority_type?? null}}'
+          central_name: '{{$body.input?.central_name?? null}}'
+          higher_name: '{{$body.input?.higher_name?? null}}'
+          is_fully_completed: '{{$body.input?.is_fully_completed?? null}}'
+          limit: '{{$body.input?.limit?? null}}'
+          offset: '{{$body.input?.offset?? null}}'
+          property_name: '{{$body.input?.property_name?? null}}'
+          security_level: '{{$body.input?.security_level?? null}}'
+          sort_by: '{{$body.input?.sort_by?? null}}'
+          sort_order: '{{$body.input?.sort_order?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    comment: 資料填報功能 > 社交工程演練 > 場次列表
+  - name: get_social_engineering_exercises_detail
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/social_engineering_exercise/detail'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          social_engineering_exercise_management_id: '{{$body.input?.social_engineering_exercise_management_id?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 資料填報功能 > 社交工程演練 > 瀏覽
+  - name: get_technical_inspection_page_data
+    definition:
+      kind: ""
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/technical_inspection/detail'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: GET
+        query_params:
+          audit_session_id: '{{$body.input?.audit_session_id?? null}}'
+        request_headers:
+          add_headers: {}
+          remove_headers:
+            - content-type
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 技術檢測填寫-填寫技術發現-get data
+  - name: mark_recommendation_committees
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/committee/recommendations'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ elif $response.status == 403 }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 稽核委員管理 AI推薦稽核委員
+  - name: mark_recommendation_observers
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/observer/recommendations'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      timeout: 300
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ elif $response.status == 403 }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 觀察員管理 AI推薦觀察員
+  - name: mark_session_next_committees
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_sessions/recommendations/committees'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      timeout: 300
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ elif $response.status == 403 }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: AI 推薦稽核委員
+  - name: mark_session_next_observers
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_sessions/recommendations/observers'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      timeout: 300
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ elif $response.status == 403 }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: AI 推薦觀察員
+  - name: re_control_audit_process_management_task
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_process_management/tasks/re-control'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 再管考送出
+  - name: reset_user_password
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/auth/reset_password'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status == 403 }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 重設使用者密碼 (需要權限)
+  - name: revise_onsite_audit_score_entry
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/onsite_audit_score/revise'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: committee_onsite_audit
+      - role: user
+      - role: super_user
+    comment: revise_onsite_audit_score_entry
+  - name: send_audit_control_notification_to_authorities
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_process_management/email/audit-control-notification/send'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 管考作業 > 通知信
+  - name: send_audit_session_notifications_mail
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_session_notifications/email/send'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 受稽機關通知寄信
+  - name: send_pre_audit_notification_mail_to_committees
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/pre_audit_notification/email/committees/send'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 稽核團隊行前通知-通知稽核委員
+  - name: send_pre_audit_notification_mail_to_observations
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/pre_audit_notification/email/observations/send'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 稽核團隊行前通知-通知觀摩人員
+  - name: send_pre_audit_notification_mail_to_observers
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/pre_audit_notification/email/observers/send'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 稽核團隊行前通知-通知觀察員
+  - name: set_ict_live_exercise_appeal_review_review
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/ict_live_exercise_appeal_review/review'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: POST
+        query_params:
+          applicant_result: '{{$body.input?.applicant_result?? null}}'
+          applicant_result_comment: '{{$body.input?.applicant_result_comment?? null}}'
+          applicant_result_other: '{{$body.input?.applicant_result_other?? null}}'
+          audit_date: '{{$body.input?.audit_date?? null}}'
+          ict_live_exercise_appeal_id: '{{$body.input?.ict_live_exercise_appeal_id?? null}}'
+          ict_live_exercise_appeal_review_id: '{{$body.input?.ict_live_exercise_appeal_review_id?? null}}'
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 資通系統實兵演練審核 > 審核 (post)
+  - name: soft_delete_onsite_audit_file
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/second_party_audit_report/onsite_audit_file/delete'
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: POST
+        query_params:
+          file_id: '{{$body.input?.file_id?? null}}'
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 軟刪除實地稽核檔案並重新排序
+  - name: sort_audit_report_generator_items
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_report_generator/items/sort'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: POST
+        query_params:
+          session_id: '{{$body.input?.session_id?? null}}'
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 稽核作業執行 > 稽核報告產制 > 送出
+  - name: update_audit_report_generator_is_editable
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_report_generator'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: PUT
+        query_params:
+          audit_code: '{{$body.input?.audit_code?? null}}'
+          corrections_content: '{{$body.input?.corrections_content?? null}}'
+          id: '{{$body.input?.id?? null}}'
+          is_editable: '{{$body.input?.is_editable?? null}}'
+          is_hiding: '{{$body.input?.is_hiding?? null}}'
+          kick_out: '{{$body.input?.kick_out?? null}}'
+          order_num: '{{$body.input?.order_num?? null}}'
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 稽核作業執行 > 稽核報告產制 > 編輯
+  - name: update_onsite_audit_file_content
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/second_party_audit_report/onsite_audit_file/update_content'
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: POST
+        query_params:
+          content: '{{$body.input?.content?? null}}'
+          file_id: '{{$body.input?.file_id?? null}}'
+        template_engine: Kriti
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: user
+      - role: super_user
+    comment: 更新實地稽核檔案內容
+  - name: update_onsite_audit_score_data
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/onsite_audit_score/submit'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: observer_onsite_audit
+      - role: guest_onsite_audit
+      - role: committee_onsite_audit
+      - role: super_user
+      - role: user
+    comment: 稽核發現評分-填寫稽核發現-update data
+  - name: update_user_is_active
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      request_transform:
+        method: PUT
+        query_params: {}
+        template_engine: Kriti
+        url: '{{$base_url}}/api/user/{{$body.input.user_id}}/is_active'
+        version: 2
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 200 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [401, 403] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 啟用/禁用使用者
+  - name: upsert_audit_process_management_task_data
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_process_management/task/submit'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 稽核管考-機關填寫-update data
+  - name: upsert_audit_session_notification_document_data
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit_session_notifications/detail/document/submit'
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 受稽機關通知-受稽機關填寫-文件填寫-upsert data
+  - name: upsert_technical_inspection_page_data
+    definition:
+      kind: synchronous
+      handler: '{{HASURA_WEBHOOK_BASE_URL}}/api/technical_inspection/submit'
+      forward_client_headers: true
+      headers:
+        - name: token
+          value: HASURA_ACTION_TOKEN
+      response_transform:
+        body:
+          action: transform
+          template: |-
+            {{ if $response.status == 201 }}
+              {{$body}}
+            {{ elif $response.status == 400 }}
+              {
+                "message": {{$body.message}}
+              }
+            {{ elif $response.status in [403, 404] }}
+              {
+                "message": {{$body.detail}}
+              }
+            {{ else }}
+              {
+                "message" : {{$body}}#"internal error"
+              }
+            {{ end }}
+        template_engine: Kriti
+        version: 2
+    permissions:
+      - role: super_user
+      - role: user
+    comment: 技術檢測填寫-填寫技術發現-upsert data
+custom_types:
+  enums: []
+  input_objects:
+    - name: AuditNotificationSaveAndSendMailPayloadInput
+    - name: RecipientPayload
+    - name: authorityPayload
+    - name: ReControlAuditProcessManagementTaskPayload
+    - name: AuditProcessManagementTaskMail
+    - name: PostSecondPartyAuditReportsInput
+    - name: PostDeleteSecondPartyAuditReportsInput
+    - name: AuthorityProfileAgencyFillInFormInput
+    - name: AuthorityProfileAgencyIpv4FormInput
+    - name: AuthorityProfileAgencyIpv6FormInput
+    - name: AuthorityProfileInput
+    - name: AuthoritySystemInventoryInput
+    - name: AuthorityExcludedSystemInventoryFormInput
+    - name: ChiefContactPersonFormInput
+    - name: ChiefContactSurveyFormInput
+    - name: SocialEngineeringExcludedIPListInput
+    - name: SocialEngineeringExcludedPublicIPFormInput
+    - name: UpdateOnsiteAuditFileContentInput
+    - name: SoftDeleteOnsiteAuditFileInput
+    - name: GetAllAuditDetailsInput
+  objects:
+    - name: DocResp
+    - name: SearchDocResp
+    - name: Detail
+    - name: UserIsActiveResp
+    - name: AuditSchema
+    - name: SearchAuditResp
+    - name: AuditLogs
+    - name: AuditSessionMailUpdateResponse
+    - name: SendMailToRecipientsResponse
+    - name: Recipients
+    - name: GetFindingAndScoringDataResponse
+    - name: GetOnsiteAuditScoreDataResponse
+    - name: UpdateOnsiteAuditScoreDataResponse
+    - name: GetAuditProcessManagmentDataResponse
+    - name: CreateAuditProcessManagementTasksResponse
+    - name: GetAuditProcessManagementTaskDataResponse
+    - name: GenericResponse
+    - name: UpsertAuditProcessManagementTaskDataResponse
+    - name: GetAuditSessionsDataResponse
+    - name: GetTechnicalInspectionDataResponse
+    - name: PreAuditNotificationPhrase
+    - name: PreAuditNotificationAuditor
+    - name: PreAuditNotificationAuthority
+    - name: PreAuditNotificationAuditSession
+    - name: GetPreAuditNotificationAuditSessionsResponse
+    - name: PreAuditNotificationPage
+    - name: SendToPreAuditNotificationRecipientsResponse
+    - name: PreAuditNotificationRecipientResponse
+    - name: GetPreNotificationRecipientsResponse
+    - name: RecipientResponse
+    - name: GetPreNotificationRecipient
+    - name: PreAuditNotificationFillingResponse
+    - name: AuditReportGeneratorItemsResponse
+    - name: AuditReportGroupByDimensionResponse
+    - name: CreateAuditReportGeneratorResponse
+    - name: RecommendationsAuditSession
+    - name: AuditProcessManagementTask
+    - name: ReControlAuditProcessManagementTasksResponse
+    - name: AuditProcessManagementTaskMailData
+    - name: SendAuditControlNotificationToAuthoritiesResponse
+    - name: CreateSecondPartyAuditReportsResponse
+    - name: GetSecondPartyAuditReportResponse
+    - name: SecondPartyAuditReportData
+    - name: CiDomain
+    - name: AuditAuthority
+    - name: DeleteSecondPartyAuditReportsResponse
+    - name: CreateSocialEngineeringExerciseManagementResponse
+    - name: GetSocialEngineeringExercisesResponse
+    - name: SocialEngineeringExercise
+    - name: DeleteSocialEngineeringExercisesDetailResponse
+    - name: IctLiveExerciseAppealRecord
+    - name: GetIctLiveExerciseAppealData
+    - name: GetIctLiveExerciseAppealsResponse
+    - name: IctLiveExerciseAppealAttachments
+    - name: IctLiveExerciseAppealReview
+    - name: IctLiveExerciseAppealBrowsingData
+    - name: BrowseIctLiveExerciseAppealResponse
+    - name: CreateCyberAttackDefenseExerciseManagementResponse
+    - name: EditCyberAttackDefenseExerciseManagementResponse
+    - name: DeleteCyberAttackDefenseExerciseManagementResponse
+    - name: GetCyberAttackDefenseExerciseResponse
+    - name: GetCyberAttackDefenseExerciseDataResponse
+    - name: AuthorityProfile
+    - name: AuthorityProfileAgencyFillInForm
+    - name: AuthorityProfileAgencyIpv4Form
+    - name: AuthorityProfileAgencyIpv6Form
+    - name: AuthoritySystemInventory
+    - name: AuthorityExcludedSystemInventoryForm
+    - name: ChiefContactSurveyForm
+    - name: ChiefContactPersonForm
+    - name: SocialEngineeringExcludedPublicIPForm
+    - name: SocialEngineeringExcludedIPList
+    - name: EditCyberAttackDefenseExerciseResponse
+    - name: AuditReportGeneratorIsEditableResponse
+    - name: AuditReportGeneratorIsEditable
+    - name: ReviseOnsiteAuditScoreEntryResponse
+    - name: SortAuditReportGeneratorResponse
+    - name: GetAuditCodeFromAiResponse
+    - name: GetAuditProcessManagementTasksResponse
+    - name: GetAuditProcessManagementImprovementEntryHistoryResponse
+    - name: UpdateOnsiteAuditFileContentResponse
+    - name: DeleteOnsiteAuditFileResponse
+    - name: OnsiteAuditFileOutput
+    - name: GetOnsiteAuditScoreAuditSessionsResponse
+    - name: OnsiteAuditScorePage
+    - name: OnsiteAuditScoreAuditSession
+    - name: OnsiteAuditScorePhrase
+    - name: OnsiteAuditScoreAuthority
+    - name: OnsiteAuditScoreAuditor
+    - name: GetAuditSessionNotificationAuditSessionsResponse
+    - name: AuditSessionNotificationPage
+    - name: AuditSessionNotificationAuditSession
+    - name: AuditSessionNotificationPhrase
+    - name: AuditSessionNotificationAuthority
+    - name: AuditSessionNotificationAuditor
+    - name: GetAllAuditDetailsData
+    - name: GetAllAuditDetailsResponse
+    - name: GetOnsiteAuditScoreFeedbackDataResponse
+    - name: GetOnsiteAuditScoreFeedbackData
+    - name: FeedbackForm
+    - name: User
+    - name: UpdateOnsiteAuditScoreResponse
+    - name: UpsertTechnicalInspectionResponse
+    - name: GetTechnicalInspectionResponse
+    - name: GetAuditSessionTechnicalInspectionListResponse
+    - name: GetSocialEngineeringExerciseManagementsResponse
+    - name: AuditSessionObserverScoreResp
+    - name: AuditSessionObserverScoreBase
+    - name: FeedbackItem
+  scalars: []

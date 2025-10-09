@@ -1,0 +1,32 @@
+mutation updateAuditReportGeneratorItems($objects: [audit_report_generator_insert_input!]!) {
+  insert_audit_report_generator(
+    objects: $objects
+    on_conflict: {
+      constraint: audit_report_generator_pkey
+      update_columns: [
+        is_editable
+        editor_id
+        editor_type
+        corrections_content
+        is_hiding
+        deleted_at
+        is_deleted
+        audit_code
+        order_num
+      ]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      is_editable
+      editor_id
+      editor_type
+      corrections_content
+      is_hiding
+      updated_at
+      audit_code
+      order_num
+    }
+  }
+}

@@ -1,0 +1,5 @@
+mutation updateAuditDocMulti($updates: [audit_document_updates!]!) {
+  update_audit_document_many(updates: $updates) {
+    affected_rows
+  }
+}

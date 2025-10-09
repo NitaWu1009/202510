@@ -1,0 +1,19 @@
+mutation insertAuditSessionNotificationAttachment($objects: [audit_session_notification_attachments_insert_input!]!) {
+  insert_audit_session_notification_attachments(
+    objects: $objects
+    on_conflict: {
+      constraint: audit_session_notification_attachments_pkey
+      update_columns: [
+        fname
+        fpath
+      ]
+    }
+    ) {
+    affected_rows
+    returning {
+      audit_session_document_id
+      fname
+      fpath
+    }
+  }
+}

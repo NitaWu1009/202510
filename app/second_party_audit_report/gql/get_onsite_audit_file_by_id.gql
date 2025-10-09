@@ -1,0 +1,14 @@
+query getOnsiteAuditFileById($file_id: uuid!) {
+  second_party_audit_on_site_audit_file_by_pk(id: $file_id) {
+    id
+    title
+    fname
+    fpath
+    order_num
+    content
+    is_deleted
+    second_party_audit_report_id
+    created_at
+    updated_at
+  }
+}

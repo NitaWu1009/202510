@@ -1,0 +1,31 @@
+mutation upsertAuditProcessManagementTaskAgencies(
+  $objects: [audit_process_management_task_agencies_insert_input!]!
+) {
+  insert_audit_process_management_task_agencies(
+    objects: $objects
+    on_conflict: {
+      constraint: audit_process_management_task_agencies_pkey
+      update_columns: [
+        name
+        email
+        phone
+        type
+        user_id
+        is_deleted
+        deleted_at
+      ]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      audit_process_management_task_id
+      authority_id
+      phone
+      name
+      email
+      type
+      user_id
+    }
+  }
+}

@@ -1,0 +1,1 @@
+alter table "public"."onsite_audit_score_item" add constraint "onsite_audit_score_item_aspect_check" check (CHECK (aspect::text = ANY (ARRAY['strategy'::character varying, 'management'::character varying, 'technology'::character varying]::text[])));

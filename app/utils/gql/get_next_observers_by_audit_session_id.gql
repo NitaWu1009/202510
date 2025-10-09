@@ -1,0 +1,25 @@
+# 取得參加稽核場次的所有委員、觀察員、觀摩人員
+query getNextObserversByAuditSessionId($audit_session_id: uuid!) {
+  audit_sessions(
+    where: {
+      id: { _eq: $audit_session_id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    audit_session_next_observers (
+      where: {
+        is_selected: {_eq: true},
+        is_deleted: {_eq: false},
+      }
+      order_by: { next_observer: { name: asc } }  # 依委員姓名由小到大排序
+    ) {
+      id # 寄信給觀察員的觀察員 id
+      next_observer {
+        id # next_observer_id
+        name # 觀察員姓名
+        email # 觀察員寄信 mail
+      }
+    }
+  }
+}

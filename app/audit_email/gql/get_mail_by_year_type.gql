@@ -1,0 +1,13 @@
+query getMailByYearType($year: Int!, $code: String!) {
+  audit_email(where: {is_deleted: {_eq: false}, doc_mgmt: {year: {_eq: $year}, is_deleted: {_eq: false}, code: {_eq: $code}}}) {
+    content
+    content_params
+    id
+    topic
+    topic_params
+    doc_mgmt {
+      year
+      code
+    }
+  }
+}

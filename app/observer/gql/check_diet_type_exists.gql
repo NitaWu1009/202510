@@ -1,0 +1,6 @@
+query CheckDietTypeExists($name: String!) {
+  phrases(where: {name: {_eq: $name}, code: {_eq: "diet_type"}}) {
+    id
+    name
+  }
+}

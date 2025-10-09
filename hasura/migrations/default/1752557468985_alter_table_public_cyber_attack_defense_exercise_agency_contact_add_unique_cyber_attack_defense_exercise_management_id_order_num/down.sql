@@ -1,0 +1,1 @@
+alter table "public"."cyber_attack_defense_exercise_agency_contact" drop constraint "cyber_attack_defense_exercise_agency_contact_cyber_attack_defense_exercise_management_id_order_num_key";

@@ -1,0 +1,15 @@
+# 取得符合 email的 user
+query getUsersByEmails($emails: [String!]) {
+  user(
+    where: {
+      email: { _in: $emails }
+    }
+    order_by: { username: asc }  # 依user的姓名由小到大排序
+  ) {
+    id
+    username
+    nickname
+    email
+    phone_number
+  }
+}

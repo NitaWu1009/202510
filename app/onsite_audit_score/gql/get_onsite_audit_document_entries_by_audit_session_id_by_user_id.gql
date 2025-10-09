@@ -1,0 +1,18 @@
+# GraphQL query not use rightnow, but it will used to enhance
+query getOnsiteAuditDocumentEntriesByAuditSessionIdByUserId($session_documnet_id: uuid!, $user_id: uuid!) {
+  onsite_audit_document_entry(
+    where: {
+      audit_session_documents_id: { _eq: $session_documnet_id }
+      is_deleted: { _eq: false }
+      editor_id: { _eq: $user_id }
+    }
+  ) {
+    id
+    audit_session_documents_id
+    checklist_item_id
+    editor_id
+    editor_type
+    content_category
+    content
+  }
+}

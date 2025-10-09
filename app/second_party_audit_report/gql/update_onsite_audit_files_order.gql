@@ -1,0 +1,5 @@
+mutation updateOnsiteAuditFilesOrder($updates: [second_party_audit_on_site_audit_file_updates!]!) {
+  update_second_party_audit_on_site_audit_file_many(updates: $updates) {
+    affected_rows
+  }
+}

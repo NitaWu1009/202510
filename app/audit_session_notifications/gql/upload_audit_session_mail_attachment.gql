@@ -1,0 +1,7 @@
+mutation insertAuditSessionMailAttachment($object: audit_session_mail_attachments_insert_input!) {
+  insert_audit_session_mail_attachments_one(object: $object) {
+    audit_session_mail_id
+    fname
+    fpath
+  }
+}

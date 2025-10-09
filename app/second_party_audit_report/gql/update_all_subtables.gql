@@ -1,0 +1,77 @@
+mutation updateAllSubtables(
+  $nonpublic_orgs: [second_party_audit_nonpublic_orgs_insert_input!] = []
+  $improvement_summaries: [second_party_audit_improvement_summary_insert_input!] = []
+  $contents: [second_party_audit_contents_insert_input!] = []
+  $improvement_schedules: [second_party_audit_improvement_schedule_insert_input!] = []
+) {
+  # 更新非公機關
+  insert_second_party_audit_nonpublic_orgs(
+    objects: $nonpublic_orgs
+    on_conflict: {
+      constraint: second_party_audit_nonpublic_orgs_pkey
+      update_columns: [
+        audit_start_date
+        audit_end_date
+        improvement_completed
+        info_security_duty_level
+        managed_identity
+        updated_at
+      ]
+    }
+  ) {
+    affected_rows
+  }
+  
+  # 更新改善彙整
+  insert_second_party_audit_improvement_summary(
+    objects: $improvement_summaries
+    on_conflict: {
+      constraint: second_party_audit_improvement_summary_pkey
+      update_columns: [
+        audit_dimension
+        improvement_items
+        audit_code
+        corrective_action
+        estimated_completion_date
+        order_num
+        updated_at
+      ]
+    }
+  ) {
+    affected_rows
+  }
+  
+  # 更新稽核內容
+  insert_second_party_audit_contents(
+    objects: $contents
+    on_conflict: {
+      constraint: second_party_audit_contents_pkey
+      update_columns: [
+        audit_dimension
+        audit_content
+        order_num
+        updated_at
+      ]
+    }
+  ) {
+    affected_rows
+  }
+  
+  # 更新改善期程
+  insert_second_party_audit_improvement_schedule(
+    objects: $improvement_schedules
+    on_conflict: {
+      constraint: second_party_audit_improvement_summaries_pkey
+      update_columns: [
+        authority_name
+        improvement_completed
+        item_count
+        item_target_year
+        item_target_month
+        updated_at
+      ]
+    }
+  ) {
+    affected_rows
+  }
+}

@@ -1,0 +1,1 @@
+CREATE TABLE "public"."audit_statistic_data" ("date" date NOT NULL, "data" jsonb NOT NULL, "type" varchar NOT NULL, "id" bigserial NOT NULL, PRIMARY KEY ("id") );COMMENT ON TABLE "public"."audit_statistic_data" IS E'稽核報表產製、儀表板用假資料';

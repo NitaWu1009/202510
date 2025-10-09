@@ -1,0 +1,42 @@
+table:
+  name: session_attachment_type
+  schema: public
+array_relationships:
+  - name: audit_session_attachments
+    using:
+      foreign_key_constraint_on:
+        column: session_attachment_type_id
+        table:
+          name: audit_session_attachment
+          schema: public
+select_permissions:
+  - role: super
+    permission:
+      columns:
+        - id
+        - name
+        - created_at
+        - updated_at
+      filter: {}
+      allow_aggregations: true
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - name
+        - created_at
+        - updated_at
+      filter: {}
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - name
+        - created_at
+        - updated_at
+      filter: {}
+      allow_aggregations: true
+    comment: ""

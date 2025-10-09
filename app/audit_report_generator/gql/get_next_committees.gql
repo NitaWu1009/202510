@@ -1,0 +1,10 @@
+query getNextCommittees($next_committees_id: uuid!) {
+  next_committees(where: { id: { _eq: $next_committees_id } }){
+    id
+    name
+    dimension {
+      id
+      name
+    }
+  }
+}

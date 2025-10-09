@@ -1,0 +1,262 @@
+table:
+  name: role
+  schema: public
+array_relationships:
+  - name: role_perms
+    using:
+      foreign_key_constraint_on:
+        column: role_id
+        table:
+          name: role_perm
+          schema: public
+  - name: user_roles
+    using:
+      foreign_key_constraint_on:
+        column: role_id
+        table:
+          name: user_role
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - description
+        - is_active
+        - label
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _exists:
+          _table:
+            name: user_perm
+            schema: public
+          _where:
+            _and:
+              - user_id:
+                  _eq: X-Hasura-User-Id
+              - perm_code:
+                  _eq: role-management-all-all
+      columns:
+        - description
+        - is_active
+        - label
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - code
+        - description
+        - id
+        - is_active
+      filter:
+        code:
+          _eq: committee_onsite_audit
+    comment: ""
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - code
+        - description
+        - id
+        - is_active
+      filter:
+        code:
+          _eq: committee_pre_survey
+    comment: ""
+  - role: committee_recommended
+    permission:
+      columns:
+        - code
+        - description
+        - id
+        - is_active
+      filter:
+        code:
+          _eq: committee_recommended
+    comment: ""
+  - role: committee_recommender
+    permission:
+      columns:
+        - code
+        - description
+        - id
+        - is_active
+      filter:
+        code:
+          _eq: committee_recommender
+    comment: ""
+  - role: committee_session_invited
+    permission:
+      columns:
+        - code
+        - description
+        - id
+        - is_active
+      filter:
+        code:
+          _eq: committee_session_invited
+    comment: ""
+  - role: guest_onsite_audit
+    permission:
+      columns:
+        - code
+        - description
+        - id
+        - is_active
+      filter:
+        code:
+          _eq: guest_onsite_audit
+    comment: ""
+  - role: observer_onsite_audit
+    permission:
+      columns:
+        - code
+        - description
+        - id
+        - is_active
+      filter:
+        code:
+          _eq: observer_onsite_audit
+    comment: ""
+  - role: observer_recommended
+    permission:
+      columns:
+        - code
+        - description
+        - id
+        - is_active
+      filter:
+        code:
+          _eq: observer_recommended
+    comment: ""
+  - role: observer_recommender
+    permission:
+      columns:
+        - code
+        - description
+        - id
+        - is_active
+      filter:
+        code:
+          _eq: observer_recommender
+    comment: ""
+  - role: observer_session_invited
+    permission:
+      columns:
+        - code
+        - description
+        - id
+        - is_active
+      filter:
+        code:
+          _eq: observer_session_invited
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - code
+        - created_at
+        - description
+        - id
+        - is_active
+        - is_locked
+        - is_visible
+        - label
+        - updated_at
+      filter: {}
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - code
+        - created_at
+        - description
+        - id
+        - is_active
+        - is_locked
+        - is_visible
+        - label
+        - updated_at
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: role-management-all-all
+          - is_locked:
+              _eq: false
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - description
+        - is_active
+        - label
+      filter: {}
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - description
+        - is_active
+        - label
+      filter:
+        _exists:
+          _table:
+            name: user_perm
+            schema: public
+          _where:
+            _and:
+              - user_id:
+                  _eq: X-Hasura-User-Id
+              - perm_code:
+                  _eq: role-management-all-all
+      check: null
+    comment: ""
+delete_permissions:
+  - role: super_user
+    permission:
+      filter: {}
+    comment: ""
+  - role: user
+    permission:
+      filter:
+        _exists:
+          _table:
+            name: user_perm
+            schema: public
+          _where:
+            _and:
+              - user_id:
+                  _eq: X-Hasura-User-Id
+              - perm_code:
+                  _eq: role-management-all-all
+    comment: ""
+event_triggers:
+  - name: trigger_role_is_active
+    definition:
+      enable_manual: false
+      update:
+        columns:
+          - is_active
+    retry_conf:
+      interval_sec: 10
+      num_retries: 0
+      timeout_sec: 60
+    webhook: '{{HASURA_WEBHOOK_BASE_URL}}/api/role/trigger/is_active'
+    headers:
+      - name: token
+        value: hasura_Event_trigger

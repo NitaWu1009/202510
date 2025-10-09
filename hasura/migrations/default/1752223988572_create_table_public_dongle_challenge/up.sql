@@ -1,0 +1,2 @@
+CREATE TABLE "public"."dongle_challenge" ("id" uuid NOT NULL DEFAULT gen_random_uuid(), "created_at" timestamptz NOT NULL DEFAULT now(), "challenge" text NOT NULL, "type" varchar NOT NULL, "expires_at" timestamptz NOT NULL, "is_used" boolean NOT NULL DEFAULT false, "credential_id" uuid NOT NULL, PRIMARY KEY ("id") , FOREIGN KEY ("credential_id") REFERENCES "public"."dongle_credential"("id") ON UPDATE cascade ON DELETE cascade);COMMENT ON TABLE "public"."dongle_challenge" IS E'challenge 管理';
+CREATE EXTENSION IF NOT EXISTS pgcrypto;

@@ -1,0 +1,128 @@
+table:
+  name: social_engineering_exercise_management
+  schema: public
+object_relationships:
+  - name: authority
+    using:
+      foreign_key_constraint_on: authority_id
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - actual_fill_count
+        - authority_id
+        - authority_name
+        - authority_type
+        - expected_fill_count
+        - fill_end_date
+        - fill_start_date
+        - id
+        - is_fully_completed
+        - last_filled_date
+        - send_mail_at
+        - social_engineering_year
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - actual_fill_count
+        - authority_id
+        - authority_name
+        - authority_type
+        - expected_fill_count
+        - fill_end_date
+        - fill_start_date
+        - id
+        - is_fully_completed
+        - last_filled_date
+        - send_mail_at
+        - social_engineering_year
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - is_deleted
+        - is_fully_completed
+        - authority_name
+        - authority_type
+        - fill_end_date
+        - fill_start_date
+        - last_filled_date
+        - actual_fill_count
+        - expected_fill_count
+        - created_at
+        - deleted_at
+        - send_mail_at
+        - updated_at
+        - id
+        - authority_id
+        - social_engineering_year
+      filter:
+        is_deleted:
+          _eq: false
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - is_deleted
+        - is_fully_completed
+        - authority_name
+        - authority_type
+        - fill_end_date
+        - fill_start_date
+        - last_filled_date
+        - actual_fill_count
+        - expected_fill_count
+        - created_at
+        - deleted_at
+        - send_mail_at
+        - updated_at
+        - id
+        - authority_id
+        - social_engineering_year
+      filter:
+        is_deleted:
+          _eq: false
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - actual_fill_count
+        - deleted_at
+        - expected_fill_count
+        - fill_end_date
+        - fill_start_date
+        - is_deleted
+        - is_fully_completed
+        - last_filled_date
+        - send_mail_at
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - actual_fill_count
+        - deleted_at
+        - expected_fill_count
+        - fill_end_date
+        - fill_start_date
+        - is_deleted
+        - is_fully_completed
+        - last_filled_date
+        - send_mail_at
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

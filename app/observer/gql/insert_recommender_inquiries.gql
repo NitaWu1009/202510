@@ -1,0 +1,5 @@
+mutation insertRecommenderInquiries($object: recommender_inquiries_insert_input!) {
+  insert_recommender_inquiries_one(object: $object) {
+    id
+  }
+}

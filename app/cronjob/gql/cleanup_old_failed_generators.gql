@@ -1,0 +1,10 @@
+mutation cleanupOldFailedGenerators($cleanup_before: timestamptz!, $status_list: [String!]!) {
+    delete_audit_focus_generator(
+        where: {
+            created_at: {_lt: $cleanup_before}
+            processing_status: {_in: $status_list}
+        }
+    ) {
+        affected_rows
+    }
+}

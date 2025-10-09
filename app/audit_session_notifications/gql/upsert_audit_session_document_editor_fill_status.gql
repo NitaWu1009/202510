@@ -1,0 +1,23 @@
+mutation upsertAuditSessionDocumentEditorFillStatus(
+  $objects: [audit_session_document_editor_fill_status_insert_input!]!
+) {
+  insert_audit_session_document_editor_fill_status(
+    objects: $objects
+    on_conflict: {
+      constraint: audit_session_document_editor_fill_status_pkey
+      update_columns: [
+        fill_status
+        editor_id
+        editor_type
+      ]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      fill_status
+      editor_id
+      editor_type
+    }
+  }
+}

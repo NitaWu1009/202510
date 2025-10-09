@@ -1,0 +1,16 @@
+query getChecklistTopicDimensionByChecklistItemId($checklist_item_id: uuid!) {
+  checklist_topic(
+    where: {
+      checklist_items: {
+        id: {_eq: $checklist_item_id}
+      }
+      is_deleted: {_eq: false}
+    }
+  ) {
+    id
+    phrase{
+      id
+      name
+    }
+  }
+}

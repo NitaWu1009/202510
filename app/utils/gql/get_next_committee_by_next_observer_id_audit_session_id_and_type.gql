@@ -1,0 +1,30 @@
+# 取得該稽核場次的稽核委員
+query getNextCommitteeByNextCommitteeIdAuditSessionIdAndType($audit_session_id: uuid!, $next_committee_id: uuid!, $type: String = "committee") {
+  audit_sessions(
+    where: {
+      id: { _eq: $audit_session_id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    audit_session_next_committees (
+      where: {
+        next_committees_id: {_eq: $next_committee_id},
+        type: {_eq: $type},
+        is_selected: {_eq: true},
+        is_deleted: {_eq: false}
+      }
+    ) {
+      id
+      next_committee {
+        id # next_committee_id
+        name # 稽核委員姓名
+        email # 稽核委員寄信 mail
+        dimension {
+          id
+          name
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+mutation InsertCommitteeData($object: committee_insert_input!) {
+  insert_committee_one(object: $object) {
+    id
+    name
+    email
+  }
+}

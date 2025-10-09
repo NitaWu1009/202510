@@ -1,0 +1,23 @@
+mutation upsertTechnicalInspectionItemScores(
+  $objects: [technical_inspection_item_score_insert_input!]!
+) {
+  insert_technical_inspection_item_score(
+    objects: $objects
+    on_conflict: {
+      constraint: technical_inspection_item_score_pkey
+      update_columns: [
+        score
+      ]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      audit_session_id
+      technical_inspection_item_id
+      score
+      updated_at
+      created_at
+    }
+  }
+}

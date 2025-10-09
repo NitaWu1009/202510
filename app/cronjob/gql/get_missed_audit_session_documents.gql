@@ -1,0 +1,19 @@
+query getMissedAuditSessionDocuments($updated_after: timestamptz!) {
+    audit_session_documents(
+        where: {
+            fill_status: {_eq: true}
+            file_type: {_eq: "checklist_management"}
+            updated_at: {_gte: $updated_after}
+        }
+        order_by: {updated_at: asc}
+        limit: 20
+    ) {
+        id
+        audit_session_id
+        dimension_name
+        file_type
+        fill_status
+        updated_at
+        created_at
+    }
+}

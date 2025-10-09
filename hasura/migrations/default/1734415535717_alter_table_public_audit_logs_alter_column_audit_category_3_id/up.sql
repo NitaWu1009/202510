@@ -1,0 +1,1 @@
+comment on column "public"."audit_logs"."audit_category_3_id" is E'所屬分類';

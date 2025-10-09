@@ -1,0 +1,1 @@
+comment on column "public"."audit_process_management_improvement_entry"."document_entry_id" is E'稽核發現文件id, technical_inspection_report 對應到 technical_inspection_category.id, onsite_audit_score_sheet 對應到 onsite_audit_document_entry.id';

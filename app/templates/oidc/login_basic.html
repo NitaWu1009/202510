@@ -1,0 +1,119 @@
+{% extends "oidc/base.html" %}
+{% block title %}登入{% endblock %}
+
+{% block main %}
+<div class="box-sizing:border-box_*">
+  <div class="bg:white r:10 shadow:0|14|28|rgba(0,0,0,.25),0|10|10|rgba(0,0,0,.22) rel overflow:hidden w:384@sm w:320 max-w:full min-h:480" id="container">
+    <div class="abs top:0 h:full ~all|500ms|ease-in-out left:0 w:100%@sm w:full z:2 .right-panel-active_{transform:translateX(100%)}">
+      <form id="loginForm" class="bg:white flex ai:center jc:center flex:col p:0|50 h:full t:center" method="post" action="{{api_host}}/login?login_challenge={{challenge}}">
+        <h1 class="f:bold m:8|0">登入</h1>
+        <input name="username" class="bg:#eee b:none p:12|15 m:8|0 w:full" required placeholder="帳號" />
+        <input id="password" class="bg:#eee b:none p:12|15 m:8|0 w:full" required type="password" placeholder="密碼" />
+        <input type="hidden" name="encrypted_password" id="encryptedPassword" />
+
+        <!-- CAPTCHA 區塊 -->
+        <div class="w:full m:12|0">
+          <input type="text" name="captcha_code" required placeholder="請輸入下方驗證碼" class="bg:#eee b:none p:12|15 m:8|0 w:full" />
+          <input type="hidden" name="captcha_id" id="captchaId" />
+          <div class="flex ai:center jc:between">
+            <img id="captchaImage" src="" alt="驗證碼圖片" style="height:48px;border-radius:4px;border:1px solid #ccc;" />
+            <button type="button" onclick="loadCaptcha()" class="ml:8 f:12">重新載入</button>
+          </div>
+          <div id="captchaCountdown" class="f:12 f:gray mt:4"></div>
+        </div>
+
+        <div class="w:full flex jc:right p:4">
+          <input type="checkbox" name="remember" id="remember" />
+          <label class="f:12 user-select:none" for="remember">記住我?</label>
+        </div>
+        <input type="hidden" name="challenge" value="{{challenge}}" />
+        <input type="hidden" name="csrf_token" value="{{csrf_token}}" />
+        <button class="r:20 b:1|solid|#4e9875 bg:#4e9875 f:white f:12 f:bold p:12|45 ls:1 ~transform|80ms|ease-in m:8 transform:scale(0.95):active" type="submit">
+          登入
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="{{ '/template/jsencrypt.min.js' }}"></script>
+<script>
+  let countdownInterval = null;
+  function loadCaptcha() {
+  fetch("/captcha")
+    .then(res => res.json())
+    .then(data => {
+      // 顯示圖片
+      const base64Str = data.captcha_image_base64_str;
+      document.getElementById("captchaImage").src = data.captcha_image_base64_str;
+      document.getElementById("captchaId").value = data.captcha_id;
+      const expiresAtStr = data.expire_at;
+      if (!expiresAtStr) {
+        console.error("expires_at 不存在，無法計算倒數時間");
+        return;
+      }
+      // 修正時間格式
+      const rawTime = data.expire_at.split('.')[0]; // "2025-08-15T14:47:37"
+      const expiresAt = new Date(rawTime).getTime();
+      const now = Date.now();
+      let remainingSeconds = Math.floor((expiresAt - now) / 1000);
+
+      console.log("expires_at:", data.expire_at);
+      console.log("parsed expiresAt:", expiresAt);
+      console.log("remainingSeconds:", remainingSeconds);
+
+      clearInterval(countdownInterval);
+
+      function updateCountdown() {
+        if (remainingSeconds <= 0) {
+          document.getElementById("captchaCountdown").innerText = "驗證碼已過期，請重新載入";
+          clearInterval(countdownInterval);
+          return;
+        }
+        document.getElementById("captchaCountdown").innerText =
+          `驗證碼將在 ${remainingSeconds} 秒後過期`;
+        remainingSeconds--;
+      }
+
+      updateCountdown();
+      countdownInterval = setInterval(updateCountdown, 1000);
+    });
+}
+
+
+  document.getElementById("loginForm").onsubmit = function(e) {
+    e.preventDefault();
+
+    const publicKey = `{{ public_key }}`;
+    const encrypt = new JSEncrypt();
+    encrypt.setPublicKey(publicKey);
+
+    const password = document.getElementById("password").value;
+    const encryptedPassword = encrypt.encrypt(password);
+    document.getElementById("encryptedPassword").value = encryptedPassword;
+    document.getElementById("password").value = "";
+
+    e.target.submit();
+  };
+
+  // 錯誤提示
+  let error = "{{ error | default('', true) }}";
+  if (error) {
+    Toastify({
+      text: error,
+      close: true,
+      position: "center",
+      stopOnFocus: true,
+      style: {
+        background: "#ffc107",
+      },
+      className: "user-select:none",
+    }).showToast();
+  }
+
+  // 初始化載入 CAPTCHA
+  window.onload = loadCaptcha;
+</script>
+{% endblock %}

@@ -1,0 +1,153 @@
+table:
+  name: audit_session_auditors
+  schema: public
+object_relationships:
+  - name: audit_session
+    using:
+      foreign_key_constraint_on: audit_session_id
+  - name: auditor
+    using:
+      foreign_key_constraint_on: auditor_id
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - auditor_id
+        - is_attend
+        - is_deleted
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+          - auditor:
+              is_deleted:
+                _eq: false
+          - audit_session:
+              is_deleted:
+                _eq: false
+      columns:
+        - audit_session_id
+        - auditor_id
+        - is_attend
+        - is_deleted
+    comment: ""
+select_permissions:
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - is_attend
+        - is_deleted
+        - created_at
+        - updated_at
+        - audit_session_id
+        - auditor_id
+        - id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - audit_session_id
+        - auditor_id
+        - created_at
+        - id
+        - is_attend
+        - is_deleted
+        - updated_at
+      filter:
+        _and:
+          - is_deleted:
+              _eq: false
+          - audit_session:
+              is_deleted:
+                _eq: false
+          - auditor:
+              is_deleted:
+                _eq: false
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audit_session_id
+        - auditor_id
+        - created_at
+        - id
+        - is_attend
+        - is_deleted
+        - updated_at
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+          - auditor:
+              is_deleted:
+                _eq: false
+          - audit_session:
+              is_deleted:
+                _eq: false
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - is_attend
+        - is_deleted
+      filter: {}
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - is_attend
+        - is_deleted
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+          - auditor:
+              is_deleted:
+                _eq: false
+          - audit_session:
+              is_deleted:
+                _eq: false
+      check: null
+    comment: ""

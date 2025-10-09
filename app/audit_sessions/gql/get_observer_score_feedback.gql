@@ -1,0 +1,24 @@
+query getObserverScoreFeedback($id: uuid!) {
+  audit_sessions(where: {id: {_eq: $id}, is_deleted: {_eq: false}}) {
+    on_site_audit_date
+    observer_scores {
+      id
+      next_observer {
+        id
+        authority {
+          authority_name
+        }
+        name
+        email
+      }
+      score
+      objective_score
+    }
+    feedback_forms {
+      updated_at
+      editor_id
+      is_deleted
+      editor_type
+    }
+  }
+}

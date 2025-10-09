@@ -1,0 +1,12 @@
+query getDocTypeIds($year: Int!, $types: [String!]) {
+  audit_document_mgmt(
+    where: {
+      year: { _eq: $year }
+      code: { _in: $types }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    code
+  }
+}

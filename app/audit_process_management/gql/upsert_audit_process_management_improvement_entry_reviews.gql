@@ -1,0 +1,29 @@
+mutation upsertAuditProcessManagementImprovementEntryReviews(
+  $objects: [audit_process_management_improvement_entry_review_insert_input!]!
+) {
+  insert_audit_process_management_improvement_entry_review(
+    objects: $objects
+    on_conflict: {
+      constraint: audit_process_management_improvement_entry_review_pkey
+      update_columns: [
+        reviewer_type
+        review_status
+        review_note
+      ]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      audit_process_management_improvement_entry_id
+      reviewer_type
+      review_status
+      review_note
+    }
+  }
+}
+
+
+
+
+

@@ -1,0 +1,21 @@
+query getAuditFocusGeneratorById($audit_session_id: uuid!) {
+  audit_focus_generator(where: { audit_session_id: { _eq: $audit_session_id } }) {
+    id
+    audit_session_id
+    audit_focus_generator_items {
+      checklist_item_id
+      checklist_content
+      ai_check_item
+      ai_suggestion
+      order
+    }
+  }
+  audit_session_documents(where: { audit_session_id: { _eq: $audit_session_id } }) {
+    checklist_documents {
+      checklist_topics {
+        title
+        order
+      }
+    }
+  }
+}

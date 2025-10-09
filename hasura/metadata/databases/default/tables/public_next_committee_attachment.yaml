@@ -1,0 +1,114 @@
+table:
+  name: next_committee_attachment
+  schema: public
+configuration:
+  column_config: {}
+  custom_column_names: {}
+  custom_name: next_committee_attachment
+  custom_root_fields: {}
+object_relationships:
+  - name: next_committee
+    using:
+      foreign_key_constraint_on: next_committee_id
+insert_permissions:
+  - role: user
+    permission:
+      check:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: committee-management-all-all
+      columns:
+        - next_committee_id
+        - type
+        - audit_year
+        - fname
+        - fpath
+    comment: ""
+select_permissions:
+  - role: committee_recommended
+    permission:
+      columns:
+        - audit_year
+        - created_at
+        - fname
+        - id
+        - next_committee_id
+        - type
+        - updated_at
+      filter:
+        next_committee_id:
+          _eq: X-Hasura-User-Id
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - audit_year
+        - created_at
+        - fname
+        - id
+        - next_committee_id
+        - type
+        - updated_at
+      filter: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audit_year
+        - created_at
+        - fname
+        - id
+        - next_committee_id
+        - type
+        - updated_at
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - committee-management-all-all
+                        - audit-session-management-all-all
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: user
+    permission:
+      columns:
+        - type
+        - audit_year
+        - fname
+        - fpath
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: committee-management-all-all
+      check: null
+    comment: ""
+delete_permissions:
+  - role: super_user
+    permission:
+      filter: {}
+    comment: ""

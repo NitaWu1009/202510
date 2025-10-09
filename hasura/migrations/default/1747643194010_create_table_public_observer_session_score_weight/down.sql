@@ -1,0 +1,1 @@
+DROP TABLE IF EXISTS "public"."observer_session_score_weight";

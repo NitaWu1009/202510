@@ -1,0 +1,13 @@
+mutation updateSecondPartyAuditReportManagementBatch($updates: [second_party_audit_report_management_updates!]!) {
+  update_second_party_audit_report_management_many(updates: $updates) {
+    affected_rows
+    returning {
+      id
+      authority_name
+      fill_start_date
+      fill_end_date
+      fill_status
+      is_deleted
+    }
+  }
+}

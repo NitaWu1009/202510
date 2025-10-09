@@ -1,0 +1,5 @@
+query CheckAccessCodeExists($code: String!) {
+  inquiry_access_code(where: {code: {_eq: $code}}, limit: 1) {
+    id
+  }
+}

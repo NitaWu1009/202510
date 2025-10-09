@@ -1,0 +1,34 @@
+table:
+  name: permissions
+  schema: public
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - category
+        - group_order
+        - order
+        - action
+        - group
+        - page
+        - created_at
+        - code
+        - label
+        - type
+      filter: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - action
+        - category
+        - code
+        - created_at
+        - group
+        - group_order
+        - label
+        - order
+        - page
+        - type
+      filter: {}
+    comment: ""

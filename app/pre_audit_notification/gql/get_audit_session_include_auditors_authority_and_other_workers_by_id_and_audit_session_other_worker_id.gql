@@ -1,0 +1,35 @@
+# 取得工作人員行前通知信的取代參數內容
+query getAuditSessionIncludeAuditorsAuthorityAndOtherWorkersByIdAndAuditSessionOtherWorkerId($id: uuid!, $audit_session_other_worker_id: uuid!) {
+  audit_sessions(
+    where: {
+      id: { _eq: $id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    on_site_audit_date # audit_date
+    meet_addr_city # meeting_address
+    meet_addr_dist # meeting_address
+    meet_addr_road # meeting_address
+    audit_session_auditors {
+      auditor {
+        id
+        name
+        phone_number # contact_info
+      }
+    }
+    authority {
+      id
+      authority_name  # audit_agency
+    }
+    audit_session_other_workers(where: { id: { _eq: $audit_session_other_worker_id } }) {
+        id
+        name
+        email # 觀察員寄信 mail
+        committee_type {
+          name # facets
+        }
+      }
+    }
+
+}

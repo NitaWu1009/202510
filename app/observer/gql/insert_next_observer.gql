@@ -1,0 +1,13 @@
+mutation InsertNextObserver($object: next_observers_insert_input!) {
+  insert_next_observers_one(object: $object) {
+    id
+    name
+    email
+    mobile_number
+    authority_id
+    dimension_id
+    observer_train_status_id
+    year
+    created_at
+  }
+}

@@ -1,0 +1,6 @@
+query getUserById($id: uuid!) {
+    user_by_pk(id: $id) {
+        hashed_password
+        recent_password
+    }
+}

@@ -1,0 +1,28 @@
+# 行前通知 - 通知稽核委員頁面
+query getCommitteesBySessionId($audit_session_id: uuid!) {
+  audit_sessions(
+    where: {
+      id: { _eq: $audit_session_id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    audit_session_next_committees (
+      where: {
+        is_selected: {_eq: true},
+        is_deleted: {_eq: false}
+      }
+    ) {
+      id # 寄信的 audit_session_next_committee_id
+      next_committee {
+        id # next_committee_id
+        name # 稽核委員姓名
+        email # 稽核委員寄信 mail
+      }
+    }
+    authority {
+      id
+      authority_name  # audit_agency
+    }
+  }
+}

@@ -1,0 +1,7 @@
+table:
+  name: dongle_verification_code
+  schema: public
+object_relationships:
+  - name: dongle_credential
+    using:
+      foreign_key_constraint_on: credential_id

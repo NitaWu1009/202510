@@ -1,0 +1,19 @@
+# 稽核管考 > 改善事項 和 法遵符合情形
+query getAuditReportGeneratorByAuditSessionIdAuditFormTypeContentCategory(
+  $audit_session_id: uuid!,
+  $content_category: Boolean,
+) {
+  audit_report_generator(
+    where: {
+      is_deleted: { _eq: false },
+      content_category: { _eq: $content_category},
+      audit_session_id: { _eq: $audit_session_id},
+    }
+  ) {
+    id
+    content_category # 改善項目 - 分類 true-法遵符合情形 false-待改善事項
+    final_content # 改善項目 - corrections_content優先，沒有則取 content
+    audit_form_type # 文件類型
+    audit_form_category # 稽核管考 > 改善事項 > 分類名稱
+  }
+}

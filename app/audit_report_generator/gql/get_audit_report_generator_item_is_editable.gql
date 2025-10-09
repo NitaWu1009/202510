@@ -1,0 +1,15 @@
+query getAuditReportGeneratorItemIsEditable($id: uuid!){
+  audit_report_generator(
+    where: {
+      id: {_eq: $id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    audit_session_id
+    is_editable
+    editor_id
+    editor_type
+    audit_form_type
+  }
+}

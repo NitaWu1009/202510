@@ -1,0 +1,21 @@
+query getGeneratorsByStatus($status_list: [String!]!, $max_retry_count: Int!) {
+    audit_focus_generator(
+        where: {
+            processing_status: {_in: $status_list}
+            _or: [
+                {retry_count: {_is_null: true}},
+                {retry_count: {_lt: $max_retry_count}}
+            ]
+        }
+        limit: 50
+        order_by: {created_at: asc}
+    ) {
+        id
+        audit_session_id
+        audit_session_document_id
+        processing_status
+        retry_count
+        created_at
+        updated_at
+    }
+}

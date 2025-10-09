@@ -1,0 +1,11 @@
+# 管考作業 > 新增 > 選擇機關
+query getAuditSessionIdByAuditProcessManagementTaskId($id: uuid!) {
+  audit_process_management_task(
+    where: {
+      id: { _eq: $id }
+    }
+  ) {
+    id
+    audit_session_id
+  }
+}

@@ -1,0 +1,1 @@
+DROP TABLE IF EXISTS "public"."technical_inspection_category";

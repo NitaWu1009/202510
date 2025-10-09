@@ -1,0 +1,14 @@
+mutation uploadAudit($content_units: [audits_content_unit_insert_input!] = {}, $attachments: [audits_attachment_insert_input!] = {}, $category_id: uuid!, $init_content: String!, $is_active: Boolean!, $name: String!, $template: String!, $audits_id: uuid!, $audits_logs_id: uuid!, $updated_at: timestamptz!, $updated_by: String!) {
+    update_audits_by_pk(pk_columns: {id: $audits_id}, _set: {init_content: $init_content, category_id: $category_id, template: $template, name: $name, is_active: $is_active, updated_at: $updated_at, updated_by: $updated_by}) {
+        id
+    }
+    update_audit_logs_by_pk(pk_columns: {id: $audits_logs_id}, _set: {updated_at: $updated_at, updated_by: $updated_by}) {
+        audit_id
+    }
+    insert_audits_content_unit(objects: $content_units) {
+        affected_rows
+    }
+    insert_audits_attachment(objects: $attachments) {
+        affected_rows
+    }   
+}

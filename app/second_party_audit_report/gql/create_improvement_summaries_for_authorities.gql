@@ -1,0 +1,16 @@
+mutation createImprovementSummariesForAuthorities($objects: [second_party_audit_improvement_summary_insert_input!]!) {
+  insert_second_party_audit_improvement_summary(
+    objects: $objects
+    on_conflict: {
+      constraint: second_party_audit_improvement_summary_pkey
+      update_columns: [is_deleted]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      second_party_audit_report_id
+      authority_id
+    }
+  }
+}

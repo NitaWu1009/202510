@@ -1,0 +1,25 @@
+mutation InsertNextCommitteeAttachment(
+  $next_committee_id: uuid!,
+  $type: String!,
+  $audit_year: Int!,
+  $fname: String!,
+  $fpath: String!
+) {
+  insert_next_committee_attachment_one(
+    object: {
+      next_committee_id: $next_committee_id,
+      type: $type,
+      audit_year: $audit_year,
+      fname: $fname,
+      fpath: $fpath
+    }
+  ) {
+    id
+    next_committee_id
+    type
+    audit_year
+    fname
+    fpath
+    created_at
+  }
+}

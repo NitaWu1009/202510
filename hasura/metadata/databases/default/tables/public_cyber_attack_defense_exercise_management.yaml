@@ -1,0 +1,200 @@
+table:
+  name: cyber_attack_defense_exercise_management
+  schema: public
+array_relationships:
+  - name: cyber_attack_defense_exercise_agency_contacts
+    using:
+      foreign_key_constraint_on:
+        column: cyber_attack_defense_exercise_management_id
+        table:
+          name: cyber_attack_defense_exercise_agency_contact
+          schema: public
+  - name: cyber_attack_defense_exercise_agency_ipv4s
+    using:
+      foreign_key_constraint_on:
+        column: cyber_attack_defense_exercise_management_id
+        table:
+          name: cyber_attack_defense_exercise_agency_ipv4
+          schema: public
+  - name: cyber_attack_defense_exercise_agency_ipv6s
+    using:
+      foreign_key_constraint_on:
+        column: cyber_attack_defense_exercise_management_id
+        table:
+          name: cyber_attack_defense_exercise_agency_ipv6
+          schema: public
+  - name: cyber_attack_defense_exercise_chief_contact_persons
+    using:
+      foreign_key_constraint_on:
+        column: cyber_attack_defense_exercise_management_id
+        table:
+          name: cyber_attack_defense_exercise_chief_contact_persons
+          schema: public
+  - name: cyber_attack_defense_exercise_chief_contact_surveys
+    using:
+      foreign_key_constraint_on:
+        column: cyber_attack_defense_exercise_management_id
+        table:
+          name: cyber_attack_defense_exercise_chief_contact_survey
+          schema: public
+  - name: cyber_attack_defense_exercise_excluded_public_ip_lists
+    using:
+      foreign_key_constraint_on:
+        column: cyber_attack_defense_exercise_management_id
+        table:
+          name: cyber_attack_defense_exercise_excluded_public_ip_list
+          schema: public
+  - name: cyber_attack_defense_exercise_excluded_system_inventories
+    using:
+      foreign_key_constraint_on:
+        column: cyber_attack_defense_exercise_management_id
+        table:
+          name: cyber_attack_defense_exercise_excluded_system_inventory
+          schema: public
+  - name: cyber_attack_defense_exercise_se_excluded_ips
+    using:
+      foreign_key_constraint_on:
+        column: cyber_attack_defense_exercise_management_id
+        table:
+          name: cyber_attack_defense_exercise_se_excluded_ips
+          schema: public
+  - name: cyber_attack_defense_exercise_system_inventories
+    using:
+      foreign_key_constraint_on:
+        column: cyber_attack_defense_exercise_management_id
+        table:
+          name: cyber_attack_defense_exercise_system_inventory
+          schema: public
+computed_fields:
+  - name: is_overdue_exercise
+    definition:
+      function:
+        name: is_overdue_exercise
+        schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - authority_id
+        - authority_name
+        - exercise_type
+        - fill_date
+        - fill_end_date
+        - fill_start_date
+        - fill_status
+        - is_deleted
+        - last_submit_at
+        - mail_sent_at
+        - type_name
+        - year
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - authority_id
+        - authority_name
+        - exercise_type
+        - fill_date
+        - fill_end_date
+        - fill_start_date
+        - fill_status
+        - is_deleted
+        - last_submit_at
+        - mail_sent_at
+        - type_name
+        - year
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - fill_end_date
+        - fill_start_date
+        - mail_sent_at
+        - fill_date
+        - year
+        - created_at
+        - is_deleted
+        - fill_status
+        - updated_at
+        - last_submit_at
+        - authority_id
+        - type_name
+        - authority_name
+        - exercise_type
+      computed_fields:
+        - is_overdue_exercise
+      filter:
+        is_deleted:
+          _eq: false
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - fill_end_date
+        - fill_start_date
+        - mail_sent_at
+        - fill_date
+        - year
+        - created_at
+        - is_deleted
+        - fill_status
+        - updated_at
+        - last_submit_at
+        - authority_id
+        - type_name
+        - authority_name
+        - exercise_type
+      computed_fields:
+        - is_overdue_exercise
+      filter:
+        is_deleted:
+          _eq: false
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - authority_id
+        - authority_name
+        - exercise_type
+        - fill_date
+        - fill_end_date
+        - fill_start_date
+        - fill_status
+        - is_deleted
+        - last_submit_at
+        - mail_sent_at
+        - type_name
+        - year
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_id
+        - authority_name
+        - exercise_type
+        - fill_date
+        - fill_end_date
+        - fill_start_date
+        - fill_status
+        - is_deleted
+        - last_submit_at
+        - mail_sent_at
+        - type_name
+        - year
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""

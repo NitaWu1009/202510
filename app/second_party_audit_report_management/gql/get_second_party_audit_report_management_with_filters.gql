@@ -1,0 +1,15 @@
+query getSecondPartyAuditReportManagementWithFilters($where: second_party_audit_report_management_bool_exp) {
+  second_party_audit_report_management(where: $where, order_by: {created_at: desc}) {
+    id
+    year
+    authority_name
+    type_name
+    fill_status
+    fill_start_date
+    fill_end_date
+    mail_sent_at
+    last_submit_at
+    is_deleted
+    is_overdue_check
+  }
+}

@@ -1,0 +1,284 @@
+table:
+  name: auditor
+  schema: public
+array_relationships:
+  - name: audit_session_auditors
+    using:
+      foreign_key_constraint_on:
+        column: auditor_id
+        table:
+          name: audit_session_auditors
+          schema: public
+  - name: audit_sessions
+    using:
+      foreign_key_constraint_on:
+        column: audit_manager_id
+        table:
+          name: audit_sessions
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - authority_id
+        - comments
+        - committee_type_id
+        - diet_type_id
+        - email
+        - job_title
+        - mobile_number
+        - name
+        - phone_number
+        - status
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: auditor-management-all-all
+          - is_deleted:
+              _eq: false
+      columns:
+        - authority_id
+        - comments
+        - committee_type_id
+        - diet_type_id
+        - email
+        - job_title
+        - mobile_number
+        - name
+        - phone_number
+        - status
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - id
+        - name
+      filter:
+        audit_sessions:
+          _and:
+            - is_deleted:
+                _eq: false
+            - audit_session_next_committees:
+                _and:
+                  - is_deleted:
+                      _eq: false
+                  - is_selected:
+                      _eq: true
+                  - next_committee:
+                      _and:
+                        - is_deleted:
+                            _eq: false
+                        - id:
+                            _eq: X-Hasura-User-Id
+                  - type:
+                      _eq: committee
+      allow_aggregations: true
+    comment: ""
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - authority_id
+        - comments
+        - committee_type_id
+        - deleted_at
+        - diet_type_id
+        - email
+        - id
+        - is_deleted
+        - job_title
+        - mobile_number
+        - name
+        - phone_number
+        - status
+      filter:
+        audit_sessions:
+          _and:
+            - is_deleted:
+                _eq: false
+            - audit_session_next_committees:
+                _and:
+                  - is_deleted:
+                      _eq: false
+                  - is_selected:
+                      _eq: true
+                  - next_committee:
+                      _and:
+                        - is_deleted:
+                            _eq: false
+                        - id:
+                            _eq: X-Hasura-User-Id
+                  - type:
+                      _eq: committee
+    comment: ""
+  - role: guest_onsite_audit
+    permission:
+      columns:
+        - id
+        - name
+      filter:
+        audit_sessions:
+          _and:
+            - is_deleted:
+                _eq: false
+            - audit_session_next_committees:
+                _and:
+                  - is_deleted:
+                      _eq: false
+                  - is_selected:
+                      _eq: true
+                  - next_committee:
+                      _and:
+                        - is_deleted:
+                            _eq: false
+                        - id:
+                            _eq: X-Hasura-User-Id
+                  - type:
+                      _eq: visitor
+      allow_aggregations: true
+    comment: ""
+  - role: observer_onsite_audit
+    permission:
+      columns:
+        - id
+        - name
+      filter:
+        audit_sessions:
+          _and:
+            - is_deleted:
+                _eq: false
+            - audit_session_next_observers:
+                _and:
+                  - is_deleted:
+                      _eq: false
+                  - is_selected:
+                      _eq: true
+                  - next_observer:
+                      _and:
+                        - is_deleted:
+                            _eq: false
+                        - id:
+                            _eq: X-Hasura-User-Id
+      allow_aggregations: true
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - created_at
+        - updated_at
+        - id
+        - email
+        - comments
+        - committee_type_id
+        - deleted_at
+        - name
+        - mobile_number
+        - is_deleted
+        - authority_id
+        - status
+        - job_title
+        - phone_number
+        - diet_type_id
+      filter:
+        is_deleted:
+          _eq: false
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_id
+        - comments
+        - committee_type_id
+        - created_at
+        - deleted_at
+        - diet_type_id
+        - email
+        - id
+        - is_deleted
+        - job_title
+        - mobile_number
+        - name
+        - phone_number
+        - status
+        - updated_at
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - auditor-management-all-all
+                        - audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - authority_id
+        - comments
+        - committee_type_id
+        - deleted_at
+        - diet_type_id
+        - email
+        - is_deleted
+        - job_title
+        - mobile_number
+        - name
+        - phone_number
+        - status
+      filter: {}
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_id
+        - comments
+        - committee_type_id
+        - deleted_at
+        - diet_type_id
+        - email
+        - is_deleted
+        - job_title
+        - mobile_number
+        - name
+        - phone_number
+        - status
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: auditor-management-all-all
+          - is_deleted:
+              _eq: false
+      check: null
+    comment: ""

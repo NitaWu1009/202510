@@ -1,0 +1,7 @@
+mutation deleteTechnicalInspectionEntryById ($id: uuid!, $set: checklist_entry_set_input!) {
+  update_technical_inspection_entry_by_pk(pk_columns: {id: $id}, _set: $set) {
+    id
+    deleted_at
+    is_deleted
+  }
+}

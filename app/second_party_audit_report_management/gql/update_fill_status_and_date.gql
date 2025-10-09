@@ -1,0 +1,8 @@
+mutation UpdateFillStatusAndDate($id: uuid!, $fill_status: Boolean!, $fill_date: date!) {
+  update_second_party_audit_report_management(
+    where: { id: { _eq: $id } },
+    _set: { fill_status: $fill_status, fill_date: $fill_date }
+  ) {
+    affected_rows
+  }
+}

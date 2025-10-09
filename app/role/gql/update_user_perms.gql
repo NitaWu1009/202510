@@ -1,0 +1,12 @@
+mutation MyMutation($user_ids: [uuid]!, $objects: [user_perm_insert_input!]!) {
+    delete_user_perm(where: {user_id: {_in: $user_ids}}) {
+        returning {
+            user_id
+        }
+    }
+    insert_user_perm(objects: $objects, on_conflict: {constraint: user_perm_user_id_perm_code_key}) {
+        returning {
+            user_id
+        }
+    }
+}

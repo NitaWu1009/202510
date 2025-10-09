@@ -1,0 +1,27 @@
+mutation updateAuditSession($id: uuid!, $set: audit_sessions_set_input!) {
+  update_audit_sessions_by_pk(pk_columns: {id: $id}, _set: $set) {
+    id
+    on_site_audit_date
+    is_industry_control
+    is_tech_inspection
+    notify_status
+    authority {
+      id
+      highter_name
+      central_name
+      authority_name
+      type_name
+      security_level
+      property_name
+      sub_property_name
+    }
+    auditor {
+      id
+      name
+    }
+    audit_status {
+      code
+      name
+    }
+  }
+}

@@ -1,0 +1,301 @@
+table:
+  name: committee
+  schema: public
+object_relationships:
+  - name: authority
+    using:
+      foreign_key_constraint_on: authority_id
+  - name: clothes_size
+    using:
+      foreign_key_constraint_on: clothes_size_id
+  - name: committee_type
+    using:
+      foreign_key_constraint_on: committee_type_id
+  - name: diet_type
+    using:
+      foreign_key_constraint_on: diet_type_id
+  - name: dimension
+    using:
+      foreign_key_constraint_on: dimension_id
+array_relationships:
+  - name: next_committees
+    using:
+      foreign_key_constraint_on:
+        column: committee_id
+        table:
+          name: next_committees
+          schema: public
+insert_permissions:
+  - role: committee_recommended
+    permission:
+      check: {}
+      columns:
+        - addr_city
+        - addr_dict
+        - addr_road
+        - authority_id
+        - bank_account
+        - clothes_size_id
+        - comments
+        - committee_type_id
+        - diet_type_id
+        - dimension_id
+        - email
+        - id
+        - job_title
+        - mobile_number
+        - name
+        - origin_addr_city
+        - origin_addr_dict
+        - origin_addr_road
+        - phone_number
+        - plate
+        - skill
+    comment: ""
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - authority_id
+        - name
+        - job_title
+        - mobile_number
+        - phone_number
+        - email
+        - dimension_id
+        - committee_type_id
+        - addr_city
+        - addr_dict
+        - addr_road
+        - origin_addr_city
+        - origin_addr_dict
+        - origin_addr_road
+        - skill
+        - special_feedback
+        - plate
+        - diet_type_id
+        - clothes_size_id
+        - is_leader
+        - bank_account
+        - comments
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: committee-management-all-all
+          - is_deleted:
+              _eq: false
+      columns:
+        - authority_id
+        - name
+        - job_title
+        - mobile_number
+        - phone_number
+        - email
+        - dimension_id
+        - committee_type_id
+        - addr_city
+        - addr_dict
+        - addr_road
+        - origin_addr_city
+        - origin_addr_dict
+        - origin_addr_road
+        - skill
+        - special_feedback
+        - plate
+        - diet_type_id
+        - clothes_size_id
+        - is_leader
+        - bank_account
+        - comments
+    comment: ""
+select_permissions:
+  - role: committee_recommended
+    permission:
+      columns:
+        - addr_city
+        - addr_dict
+        - addr_road
+        - authority_id
+        - bank_account
+        - clothes_size_id
+        - comments
+        - committee_type_id
+        - diet_type_id
+        - dimension_id
+        - email
+        - id
+        - job_title
+        - mobile_number
+        - name
+        - origin_addr_city
+        - origin_addr_dict
+        - origin_addr_road
+        - phone_number
+        - plate
+        - skill
+      filter: {}
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - addr_city
+        - addr_dict
+        - addr_road
+        - authority_id
+        - bank_account
+        - clothes_size_id
+        - comments
+        - committee_type_id
+        - created_at
+        - diet_type_id
+        - dimension_id
+        - email
+        - id
+        - is_deleted
+        - is_leader
+        - job_title
+        - mobile_number
+        - name
+        - origin_addr_city
+        - origin_addr_dict
+        - origin_addr_road
+        - phone_number
+        - plate
+        - skill
+        - special_feedback
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - is_deleted
+        - is_leader
+        - created_at
+        - updated_at
+        - addr_city
+        - addr_dict
+        - addr_road
+        - bank_account
+        - comments
+        - email
+        - id
+        - job_title
+        - mobile_number
+        - name
+        - origin_addr_city
+        - origin_addr_dict
+        - origin_addr_road
+        - phone_number
+        - plate
+        - skill
+        - special_feedback
+        - authority_id
+        - clothes_size_id
+        - committee_type_id
+        - diet_type_id
+        - dimension_id
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - committee-management-all-all
+                        - audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - addr_city
+        - addr_dict
+        - addr_road
+        - authority_id
+        - bank_account
+        - clothes_size_id
+        - comments
+        - committee_type_id
+        - diet_type_id
+        - dimension_id
+        - email
+        - is_deleted
+        - is_leader
+        - job_title
+        - mobile_number
+        - name
+        - origin_addr_city
+        - origin_addr_dict
+        - origin_addr_road
+        - phone_number
+        - plate
+        - skill
+        - special_feedback
+      filter: {}
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - addr_city
+        - addr_dict
+        - addr_road
+        - authority_id
+        - bank_account
+        - clothes_size_id
+        - comments
+        - committee_type_id
+        - diet_type_id
+        - dimension_id
+        - email
+        - is_deleted
+        - is_leader
+        - job_title
+        - mobile_number
+        - name
+        - origin_addr_city
+        - origin_addr_dict
+        - origin_addr_road
+        - phone_number
+        - plate
+        - skill
+        - special_feedback
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: committee-management-all-all
+          - is_deleted:
+              _eq: false
+      check: null
+    comment: ""

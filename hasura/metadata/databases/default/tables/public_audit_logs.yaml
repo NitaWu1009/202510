@@ -1,0 +1,138 @@
+table:
+  name: audit_logs
+  schema: public
+object_relationships:
+  - name: audit
+    using:
+      foreign_key_constraint_on: audit_id
+array_relationships:
+  - name: audits_attachments
+    using:
+      foreign_key_constraint_on:
+        column: audit_logs_id
+        table:
+          name: audits_attachment
+          schema: public
+  - name: audits_content_units
+    using:
+      foreign_key_constraint_on:
+        column: audit_logs_id
+        table:
+          name: audits_content_unit
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      set:
+        updated_by: x-hasura-Username
+      columns:
+        - audit_id
+        - content
+        - is_visable
+        - "no"
+        - revision_date
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-all-all
+      set:
+        updated_by: x-hasura-Username
+      columns:
+        - audit_id
+        - content
+        - is_visable
+        - "no"
+        - revision_date
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - is_deleted
+        - id
+        - updated_at
+        - updated_by
+        - content
+        - revision_date
+        - created_at
+        - is_visable
+        - audit_id
+        - "no"
+      filter:
+        is_deleted:
+          _eq: false
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audit_id
+        - content
+        - created_at
+        - id
+        - is_deleted
+        - is_visable
+        - "no"
+        - revision_date
+        - updated_at
+        - updated_by
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-all-all
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - content
+        - is_deleted
+        - revision_date
+      filter: {}
+      check: null
+      set:
+        updated_by: x-hasura-Username
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - content
+        - is_deleted
+        - revision_date
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-all-all
+      check: null
+      set:
+        updated_by: x-hasura-Username
+    comment: ""

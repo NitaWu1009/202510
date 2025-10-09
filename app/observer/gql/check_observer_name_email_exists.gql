@@ -1,0 +1,7 @@
+query CheckObserverNameEmailExists($name: String!, $email: String!) {
+  observer(where: {_and: [{name: {_eq: $name}}, {email: {_eq: $email}}], is_deleted: {_eq: false}}) {
+    id
+    name
+    email
+  }
+}

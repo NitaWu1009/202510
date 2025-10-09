@@ -1,0 +1,14 @@
+query getObserversByAuditSessionId($audit_session_id: uuid!) {
+  audit_session_next_observers(
+    where: {
+      audit_session_id: { _eq: $audit_session_id }
+      is_selected: { _eq: true }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    next_observer{  
+      id
+      name
+    }
+  }
+}

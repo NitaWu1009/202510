@@ -1,0 +1,1 @@
+CREATE TABLE "public"."permission" ("code" text NOT NULL, "group" text NOT NULL, "label" text NOT NULL, "type" varchar NOT NULL, "page" text NOT NULL, "order" int2 NOT NULL DEFAULT 0, "created_at" timestamptz NOT NULL DEFAULT now(), PRIMARY KEY ("code") );

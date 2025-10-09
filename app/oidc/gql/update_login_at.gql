@@ -1,0 +1,5 @@
+mutation updateLoginAt($id: uuid!){
+    update_user_by_pk(pk_columns: {id: $id}, _set: {last_login_at: "now()", first_failed_at: null, last_failed_at: null, failed_count: 0}){
+        last_login_at
+    }
+}

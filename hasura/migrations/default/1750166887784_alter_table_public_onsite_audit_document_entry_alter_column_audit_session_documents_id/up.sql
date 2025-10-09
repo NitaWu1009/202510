@@ -1,0 +1,11 @@
+comment on column "public"."onsite_audit_document_entry"."audit_session_documents_id" is E'受稽機關填寫表id';
+comment on column "public"."onsite_audit_document_entry"."editor_id" is E'填寫者id';
+comment on column "public"."onsite_audit_document_entry"."editor_type" is E'填寫者類型 ex: 稽核委員、觀察員及觀摩人員';
+comment on column "public"."onsite_audit_document_entry"."content_category" is E'內容分類 true-法遵符合情形 false-待改善事項';
+comment on column "public"."onsite_audit_document_entry"."content" is E'內容';
+comment on column "public"."onsite_audit_document_entry"."note" is E'查檢表小項id';
+comment on column "public"."onsite_audit_document_entry"."checklist_item_id" is E'查檢表小項id';
+comment on column "public"."onsite_audit_document_entry"."created_at" is E'建立時間';
+comment on column "public"."onsite_audit_document_entry"."updated_at" is E'更新時間';
+comment on column "public"."onsite_audit_document_entry"."deleted_at" is E'軟刪除時間';
+comment on column "public"."onsite_audit_document_entry"."is_deleted" is E'是否軟刪除';

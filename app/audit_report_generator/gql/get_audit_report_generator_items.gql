@@ -1,0 +1,27 @@
+query getAuditReportGeneratorItems($audit_session_id: uuid!) {
+  audit_report_generator(
+    where: {
+      audit_session_id: {_eq: $audit_session_id }
+      audit_form_type: { _eq: "onsite_audit" }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    audit_session_id
+    dimension_id
+    next_committees_id
+    name
+    content_category
+    content
+    note
+    corrections_content
+    audit_form_type
+    phrase_name
+    audit_form_category
+    audit_code
+    is_hiding
+    is_editable
+    editor_id
+    editor_type
+  }
+}

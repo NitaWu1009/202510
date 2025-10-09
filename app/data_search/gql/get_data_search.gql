@@ -1,0 +1,26 @@
+query getDataSearch($where: data_search_bool_exp!) {
+  data_search(where: $where, order_by: {created_at: desc}) {
+    created_at
+    data_date
+    fname
+    fpath
+    id
+    is_active
+    search_count
+    source_id
+    content
+    doc_updated_at
+    updated_by
+    authority {
+      authority_name
+      highter_name
+      central_name
+      type_name
+      security_level
+    }
+    source {
+      name
+    }
+  
+  }
+}

@@ -1,0 +1,13 @@
+query GetAuditSessionDocuments($audit_session_id: uuid!) {
+  audit_session_documents(
+    where: { 
+      audit_session_id: { _eq: $audit_session_id }
+    }
+  ) {
+    id
+    file_type
+    file_type_id
+    dimension_name
+    is_deleted
+  }
+}

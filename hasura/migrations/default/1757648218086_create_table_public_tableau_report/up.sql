@@ -1,0 +1,2 @@
+CREATE TABLE "public"."tableau_report" ("created_at" timestamptz NOT NULL DEFAULT now(), "title" varchar NOT NULL, "filename" varchar NOT NULL, "fpath" text NOT NULL, "is_deleted" boolean NOT NULL DEFAULT false, "deleted_at" timestamptz, "id" uuid NOT NULL DEFAULT gen_random_uuid(), PRIMARY KEY ("id") );COMMENT ON TABLE "public"."tableau_report" IS E'Tableau 報表上傳資料';
+CREATE EXTENSION IF NOT EXISTS pgcrypto;

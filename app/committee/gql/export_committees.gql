@@ -1,0 +1,44 @@
+query ExportCommittees($where: committee_bool_exp!) {
+  committee(where: $where) {
+    id
+    authority {
+      id
+      authority_name
+      highter_name
+      central_name
+    }
+    name
+    phone_number
+    mobile_number
+    email
+    dimension {
+      id
+      name
+    }
+    committee_type {
+      id
+      name
+    }
+    job_title
+    skill
+    special_feedback
+    comments
+    plate
+    diet_type {
+      id
+      name
+    }
+    clothes_size {
+      id
+      size
+    }
+    addr_city
+    addr_dict
+    addr_road
+    origin_addr_city
+    origin_addr_dict
+    origin_addr_road
+    bank_account
+    is_leader
+  }
+}

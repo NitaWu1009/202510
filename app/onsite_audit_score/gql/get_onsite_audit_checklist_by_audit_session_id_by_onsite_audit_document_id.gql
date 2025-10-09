@@ -1,0 +1,47 @@
+query getOnsiteAuditChecklistByAuditSessionIdByOnsiteAuditDocumentId($audit_session_id: uuid!, $onsite_audit_document_id: uuid!, $user_id: uuid!, $checklist_item_dimension_id: uuid!) {
+  audit_session_documents(
+    where: {
+      file_type_id: { _eq: $onsite_audit_document_id }
+      audit_session_id: { _eq: $audit_session_id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    audit_session_id
+    fill_status
+    updated_at
+    checklist_documents{
+      id
+      name
+      checklist_topics(where: {is_deleted: {_eq: false}, dimension_id: {_eq: $checklist_item_dimension_id}}) {
+        id
+        title
+        order
+        checklist_items(where: {is_deleted: {_eq: false}}) {
+          audit_basis
+          audit_code
+          audit_evidence
+          audit_focus
+          audit_reference
+          content
+          order
+          onsite_audit_document_entries(where:{ editor_id:{_eq: $user_id}, is_deleted: { _eq: false } audit_session_id: {_eq: $audit_session_id} }) {
+            id
+            editor_id
+            content_category
+            content
+            note
+          }
+          id
+          content
+          audit_focus
+          audit_basis
+          audit_reference
+          audit_evidence
+          audit_code
+          order
+        }
+      }
+    }
+  }
+}

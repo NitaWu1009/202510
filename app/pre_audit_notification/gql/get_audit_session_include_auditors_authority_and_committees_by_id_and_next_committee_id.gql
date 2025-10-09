@@ -1,0 +1,35 @@
+# 取得寄信給稽核委員行前通知信取代參數內容
+query getAuditSessionIncludeAuditorsAuthorityCommitteesByIdAndNextCommitteeId($id: uuid!, $next_committee_id: uuid!, $type: String = "committee") {
+  audit_sessions(
+    where: {
+      id: { _eq: $id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    on_site_audit_date # audit_date
+    meet_addr_city # meeting_address
+    meet_addr_dist # meeting_address
+    meet_addr_road # meeting_address
+    audit_session_auditors {
+      auditor {
+        id
+        name
+        phone_number # contact_info
+      }
+    }
+    audit_session_next_committees(where: { next_committees_id: { _eq: $next_committee_id }, type: { _eq: $type } }) {
+      next_committee {
+        id
+        email # 稽核委員寄信 mail
+        dimension {
+          name # facets
+        }
+      }
+    }
+    authority {
+      id
+      authority_name  # audit_agency
+    }
+  }
+}

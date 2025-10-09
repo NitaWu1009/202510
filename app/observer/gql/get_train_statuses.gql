@@ -1,0 +1,6 @@
+query GetTrainStatuses {
+  observer_train_status {
+    id
+    value
+  }
+}

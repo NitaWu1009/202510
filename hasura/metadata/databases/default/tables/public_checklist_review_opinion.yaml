@@ -1,0 +1,133 @@
+table:
+  name: checklist_review_opinion
+  schema: public
+insert_permissions:
+  - role: committee_pre_survey
+    permission:
+      check:
+        _and:
+          - is_deleted:
+              _eq: false
+      columns:
+        - audit_session_id
+        - checklist_entry_id
+        - id
+        - review_opinion
+        - user_id
+        - user_type
+    comment: ""
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - checklist_entry_id
+        - id
+        - review_opinion
+        - user_id
+        - user_type
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - checklist_entry_id
+        - id
+        - review_opinion
+        - user_id
+        - user_type
+    comment: ""
+select_permissions:
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - id
+        - review_opinion
+        - checklist_entry_id
+        - created_at
+        - is_deleted
+        - updated_at
+        - user_id
+        - user_type
+        - audit_session_id
+        - deleted_at
+      filter:
+        _and:
+          - is_deleted:
+              _eq: false
+          - user_id:
+              _eq: X-Hasura-User-Id
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - review_opinion
+        - checklist_entry_id
+        - created_at
+        - is_deleted
+        - updated_at
+        - user_id
+        - user_type
+        - audit_session_id
+        - deleted_at
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - review_opinion
+        - checklist_entry_id
+        - created_at
+        - is_deleted
+        - updated_at
+        - user_id
+        - user_type
+        - audit_session_id
+        - deleted_at
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - deleted_at
+        - is_deleted
+        - review_opinion
+      filter:
+        _and:
+          - is_deleted:
+              _eq: false
+          - user_id:
+              _eq: X-Hasura-User-Id
+      check: null
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - audit_session_id
+        - deleted_at
+        - is_deleted
+        - review_opinion
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - deleted_at
+        - is_deleted
+        - review_opinion
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

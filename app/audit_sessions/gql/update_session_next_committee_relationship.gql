@@ -1,0 +1,5 @@
+mutation updateSessionCommitteeRelationship($updates: [audit_session_next_committees_updates!]!) {
+  update_audit_session_next_committees_many(updates: $updates) {
+    affected_rows
+  }
+}

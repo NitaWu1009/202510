@@ -1,0 +1,5 @@
+query CheckSessionNextObserverExists($next_observer_id: uuid!, $audit_session_id: uuid!, $year: Int!) {
+  audit_session_next_observers(where: {next_observers_id: {_eq: $next_observer_id}, audit_session_id: {_eq: $audit_session_id}, year: {_eq: $year}}) {
+    id
+  }
+}

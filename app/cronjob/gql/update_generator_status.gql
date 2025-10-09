@@ -1,0 +1,13 @@
+mutation updateGeneratorStatus($generator_id: uuid!, $status: String!) {
+    update_audit_focus_generator_by_pk(
+        pk_columns: {id: $generator_id}
+        _set: {
+            processing_status: $status
+            updated_at: "now()"
+        }
+    ) {
+        id
+        processing_status
+        updated_at
+    }
+}

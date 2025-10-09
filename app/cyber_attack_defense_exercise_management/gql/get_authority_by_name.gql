@@ -1,0 +1,7 @@
+query getAuthorityByName($authority_name: String!) {
+  authorities(where: {authority_name: {_eq: $authority_name}}) {
+    id
+    authority_name
+    type_name
+  }
+}

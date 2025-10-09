@@ -1,0 +1,5 @@
+mutation updateDataFileById($id: uuid!, $object: data_search_set_input!) {
+    update_data_search_by_pk(pk_columns: {id: $id}, _set: $object) {
+        id
+    }
+}

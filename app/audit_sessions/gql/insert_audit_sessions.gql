@@ -1,0 +1,5 @@
+mutation insertAuditSessions($objects: [audit_sessions_insert_input!] = {}) {
+  insert_audit_sessions(objects: $objects, on_conflict: {constraint: audit_sessions_pkey, update_columns: [authority_id, on_site_audit_date, tech_audit_start_date, tech_audit_end_date, ci_audit_date, audit_group_id, is_industry_control, is_tech_inspection, ci_domain_id, audit_category_id, audit_method_id, audit_leader_id, audit_manager_id, meet_addr_city, meet_addr_dist, meet_addr_road, status_id, updated_by]}) {
+    affected_rows
+  }
+}

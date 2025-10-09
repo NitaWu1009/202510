@@ -1,0 +1,26 @@
+# 稽核管考 > 機關填寫 > 實地稽核分數列表
+query getTechnicalInspectionScoreDocumentByAuditSessionId(
+  $order_by: [technical_inspection_item_score_order_by!],
+  $audit_session_id: uuid!
+) {
+  technical_inspection_item_score(
+    order_by: $order_by,
+    where: {
+      is_deleted: { _eq: false },
+      audit_session: { id: {_eq: $audit_session_id }
+      }
+    }
+  ) {
+    id
+    score # 得分
+    technical_inspection_item{
+      id
+      name # 項目
+      technical_inspection_category{
+        id
+        name # 分類
+        allocation # 配分
+      }
+    }
+  }
+}

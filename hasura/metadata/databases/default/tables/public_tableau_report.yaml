@@ -1,0 +1,109 @@
+table:
+  name: tableau_report
+  schema: public
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - created_at
+        - deleted_at
+        - filename
+        - id
+        - is_deleted
+        - title
+        - type
+      filter: {}
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - created_at
+        - deleted_at
+        - filename
+        - id
+        - is_deleted
+        - title
+        - type
+      filter:
+        _or:
+          - _and:
+              - _exists:
+                  _table:
+                    name: user_perm
+                    schema: public
+                  _where:
+                    _and:
+                      - id:
+                          _eq: X-Hasura-User-Id
+                      - perm_code:
+                          _eq: dashboard-all-all
+              - is_deleted:
+                  _eq: false
+              - type:
+                  _eq: dashboard
+          - _and:
+              - _exists:
+                  _table:
+                    name: user_perm
+                    schema: public
+                  _where:
+                    _and:
+                      - id:
+                          _eq: X-Hasura-User-Id
+                      - perm_code:
+                          _eq: audit-statistic-generator-all-all
+              - is_deleted:
+                  _eq: false
+              - type:
+                  _eq: audit_statistic_generator
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - deleted_at
+        - is_deleted
+      filter: {}
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - deleted_at
+        - is_deleted
+      filter:
+        _or:
+          - _and:
+              - _exists:
+                  _table:
+                    name: user_perm
+                    schema: public
+                  _where:
+                    _and:
+                      - id:
+                          _eq: X-Hasura-User-Id
+                      - perm_code:
+                          _eq: dashboard-all-all
+              - is_deleted:
+                  _eq: false
+              - type:
+                  _eq: dashboard
+          - _and:
+              - _exists:
+                  _table:
+                    name: user_perm
+                    schema: public
+                  _where:
+                    _and:
+                      - id:
+                          _eq: X-Hasura-User-Id
+                      - perm_code:
+                          _eq: audit-statistic-generator-all-all
+              - is_deleted:
+                  _eq: false
+              - type:
+                  _eq: audit_statistic_generator
+      check: {}
+    comment: ""

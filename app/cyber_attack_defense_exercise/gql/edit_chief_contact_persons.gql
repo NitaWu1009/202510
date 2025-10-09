@@ -1,0 +1,19 @@
+mutation editChiefContactPersons($objects: [cyber_attack_defense_exercise_chief_contact_persons_insert_input!]!) {
+  insert_cyber_attack_defense_exercise_chief_contact_persons(
+    objects: $objects,
+    on_conflict: {
+      constraint: cade_chief_contact_person_management_id_order_num_key,
+      update_columns: [
+        contact_type,
+        unit,
+        email,
+        phone,
+        telecom_carrier,
+        mobile_os,
+        is_deleted
+      ]
+    }
+  ) {
+    affected_rows
+  }
+}

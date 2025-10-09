@@ -1,0 +1,9 @@
+mutation createMultipleSeExcludedIps($objects: [cyber_attack_defense_exercise_se_excluded_ips_insert_input!]!) {
+  insert_cyber_attack_defense_exercise_se_excluded_ips(objects: $objects) {
+    affected_rows
+    returning {
+      id
+      cyber_attack_defense_exercise_management_id
+    }
+  }
+}

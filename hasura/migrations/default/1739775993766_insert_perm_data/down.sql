@@ -1,0 +1,23 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- INSERT INTO permissions (code, "group", label, type, page, action, group_order, "order") VALUES
+-- ('data_search-read-read', 'data_search', '查看', 'read', '資料檢索', 'read', 0, 0),
+-- ('data_search-create-import', 'data_search', '匯入', 'create', '資料檢索', 'import', 0, 1),
+-- ('data_search-read-export', 'data_search', '匯出', 'read', '資料檢索', 'export', 0, 2),
+-- ('data_search-update-update', 'data_search', '編輯', 'update', '資料檢索', 'update', 0, 3),
+-- ('data_search-read-download', 'data_search', '檔案下載', 'read', '資料檢索', 'download', 0, 4),
+-- ('audit-read-read', 'audit', '查看', 'read', '稽核準則管理', 'read', 1, 0),
+-- ('audit-upsert-upsert', 'audit', '新增/修改', 'upsert', '稽核準則管理', 'upsert', 1, 1),
+-- ('audit-insert-import', 'audit', '匯入', 'create', '稽核準則管理', 'import', 1, 2),
+-- ('audit-read-export', 'audit', '匯出', 'read', '稽核準則管理', 'export', 1, 3),
+-- ('audit-delete-delete', 'audit', '刪除', 'delete', '稽核準則管理', 'delete', 1, 4),
+-- ('auths-read-read', 'auths', '查看', 'read', '機關管理', 'read', 2, 0),
+-- ('auths-upsert-upsert', 'auths', '新增/修改', 'upsert', '機關管理', 'upsert', 2, 1),
+-- ('auths-insert-import', 'auths', '匯入', 'create', '機關管理', 'import', 2, 2),
+-- ('auths-read-export', 'auths', '匯出', 'read', '機關管理', 'export', 2, 3),
+-- ('auths-delete-delete', 'auths', '刪除', 'delete', '機關管理', 'delete', 2, 4),
+-- ('perm-read-read', 'perm', '查看', 'read', '權限管理', 'read', 3, 0),
+-- ('perm-upsert-upsert', 'perm', '新增/修改', 'upsert', '權限管理', 'upsert', 3, 1),
+-- ('perm-delete-delete', 'perm', '刪除', 'delete', '權限管理', 'delete', 3, 2),
+-- ('logs-read-read', 'logs', '查看', 'read', '權限管理', 'read', 4, 0),
+-- ('logs-read-export', 'logs', '匯出', 'read', '權限管理', 'export', 4, 1);

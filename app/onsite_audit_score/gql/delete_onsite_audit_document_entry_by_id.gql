@@ -1,0 +1,9 @@
+mutation deleteOnsiteAuditDocumentEntryById($id: uuid!) {
+  update_audit_session_agencies_by_pk(
+    pk_columns: { id: $id }
+    _set: { is_deleted: true }
+  ){
+    id
+    is_deleted
+  }
+}

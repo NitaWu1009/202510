@@ -1,0 +1,6 @@
+query getAuditorByName($name: String!) {
+  auditor(where: {name: {_eq: $name}}) {
+    id
+    name
+  }
+}

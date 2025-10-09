@@ -1,0 +1,5 @@
+query getAuthorityById($id: uuid!) {
+  authorities_by_pk(id: $id) {
+    id
+  }
+}

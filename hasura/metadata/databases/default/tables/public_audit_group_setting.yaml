@@ -1,0 +1,55 @@
+table:
+  name: audit_group_setting
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - name
+        - year
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - name
+        - year
+    comment: ""
+select_permissions:
+  - role: user
+    permission:
+      columns:
+        - name
+        - created_at
+        - deleted_at
+        - id
+        - is_deleted
+        - updated_at
+        - year
+      filter:
+        is_deleted:
+          _eq: false
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - name
+        - deleted_at
+        - is_deleted
+        - year
+      filter: {}
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - name
+        - deleted_at
+        - is_deleted
+        - year
+      filter: {}
+      check: null
+    comment: ""

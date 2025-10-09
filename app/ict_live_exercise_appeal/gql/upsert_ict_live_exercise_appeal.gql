@@ -1,0 +1,46 @@
+# 稽核團隊行前通知 > 填寫書審意見，當填寫完要儲存前端呼叫此 gql新增和更新
+# audit_session_id: 稽核場次id
+# user_id: 填寫人id
+# user_type: 填寫人類型 ex: committee-稽核委員、observer-觀察員及observation-觀摩人員
+# checklist_entry_id 為必填帶入填寫單帶回來的 id
+# review_opinion: array json 裡面依序由上到下填入
+mutation upsertIctLiveExerciseAppeal(
+  $objects: [ict_live_exercise_appeal_insert_input!]!
+) {
+  insert_ict_live_exercise_appeal(
+    objects: $objects
+    on_conflict: {
+      constraint: ict_live_exercise_appeal_pkey
+      update_columns: [
+        application_date
+        applicant_agency
+        applicant_name
+        applicant_phone
+        application_number
+        attack_reference_code
+        attack_summary
+        appeal_reason
+        proof_description
+        authority_id
+        status
+        fill_status
+      ]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      application_date
+      applicant_agency
+      applicant_name
+      applicant_phone
+      application_number
+      attack_reference_code
+      attack_summary
+      appeal_reason
+      proof_description
+      status
+      fill_status
+    }
+  }
+}

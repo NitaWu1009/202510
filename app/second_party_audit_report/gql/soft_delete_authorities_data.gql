@@ -1,0 +1,43 @@
+mutation softDeleteAuthoritiesData($report_id: uuid!, $authority_ids: [uuid!]!) {
+  # 軟刪除受稽核非公務機關資料
+  update_second_party_audit_nonpublic_orgs(
+    where: {
+      second_party_audit_report_id: {_eq: $report_id}
+      authority_id: {_in: $authority_ids}
+    }
+    _set: {
+      is_deleted: true
+      updated_at: "now()"
+    }
+  ) {
+    affected_rows
+  }
+  
+  # 軟刪除改善事項彙整資料
+  update_second_party_audit_improvement_summary(
+    where: {
+      second_party_audit_report_id: {_eq: $report_id}
+      authority_id: {_in: $authority_ids}
+    }
+    _set: {
+      is_deleted: true
+      updated_at: "now()"
+    }
+  ) {
+    affected_rows
+  }
+  
+  # 軟刪除改善期程規劃資料
+  update_second_party_audit_improvement_schedule(
+    where: {
+      second_party_audit_report_id: {_eq: $report_id}
+      authority_id: {_in: $authority_ids}
+    }
+    _set: {
+      is_deleted: true
+      updated_at: "now()"
+    }
+  ) {
+    affected_rows
+  }
+}

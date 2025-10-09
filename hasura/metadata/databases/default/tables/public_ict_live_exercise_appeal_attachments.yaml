@@ -1,0 +1,76 @@
+table:
+  name: ict_live_exercise_appeal_attachments
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - fname
+        - fpath
+        - ict_live_exercise_appeal_id
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - fname
+        - fpath
+        - ict_live_exercise_appeal_id
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - is_deleted
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - fname
+        - fpath
+        - ict_live_exercise_appeal_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - is_deleted
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - fname
+        - fpath
+        - ict_live_exercise_appeal_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - deleted_at
+        - fname
+        - fpath
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - deleted_at
+        - fname
+        - fpath
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""

@@ -1,0 +1,25 @@
+query getOnsiteAuditScoreEntriesByOnsiteAuditScoreByUserId($onsite_audit_score_id: uuid!, $user_id: uuid!, $audit_session_id: uuid!, $dimension_id:uuid!) {
+  onsite_audit_score_sheet(
+    where: {
+      id: { _eq: $onsite_audit_score_id }
+      is_deleted: { _eq: false }
+    }
+  ){
+    id
+    type_id
+    name
+    note
+    onsite_audit_score_items(where: { dimension_id: { _eq: $dimension_id }, is_deleted: { _eq: false }}) {
+      id
+      sheet_id
+      content
+      max_score
+      dimension_id
+      onsite_audit_score_entries(where: { audit_session_id: { _eq: $audit_session_id }, is_deleted: { _eq: false }, member_id: { _eq: $user_id } }) {
+        id
+        item_id
+        score
+      }
+    }
+  }
+}

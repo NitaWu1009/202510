@@ -1,0 +1,35 @@
+query getSecondPartyAuditReportManagement(
+  $limit: Int!
+  $offset: Int!
+  $order_by: [second_party_audit_report_management_order_by!]
+) {
+  second_party_audit_report_management(
+    limit: $limit
+    offset: $offset
+    order_by: $order_by
+    where: {
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    year
+    authority_name
+    type_name
+    fill_status
+    fill_start_date
+    fill_end_date
+    mail_sent_at
+    last_submit_at
+    is_overdue_check
+  }
+
+  second_party_audit_report_management_aggregate(
+    where: {
+      is_deleted: { _eq: false }
+    }
+  ) {
+    aggregate {
+      count
+    }
+  }
+}

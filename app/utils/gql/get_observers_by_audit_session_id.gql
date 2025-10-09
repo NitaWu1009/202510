@@ -1,0 +1,16 @@
+# 稽核發現及評分 - 填寫稽核發現 
+query getAuditSessionObserversByAuditSessionId($audit_session_id: uuid!) {
+  audit_sessions(
+    where: {
+      id: { _eq: $audit_session_id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    audit_session_next_observers {
+      next_observer{  
+        id
+        name
+      }
+    }
+  }
+}

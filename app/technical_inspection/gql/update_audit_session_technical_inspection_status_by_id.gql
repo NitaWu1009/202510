@@ -1,0 +1,12 @@
+mutation updateAuditSessionTechnicalInspectionStatusById ($id: uuid!) {
+  update_audit_sessions(
+    where: { id: { _eq: $id } }
+    _set: { technical_inspection_status: true }
+  ) {
+    affected_rows
+    returning {
+      id
+      technical_inspection_status
+    }
+  }
+}

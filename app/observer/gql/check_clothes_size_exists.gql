@@ -1,0 +1,6 @@
+query CheckClothesSizeExists($size: String!) {
+  clothes_size(where: {size: {_eq: $size}}) {
+    id
+    size
+  }
+}

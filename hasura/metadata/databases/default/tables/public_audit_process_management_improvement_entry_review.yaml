@@ -1,0 +1,88 @@
+table:
+  name: audit_process_management_improvement_entry_review
+  schema: public
+object_relationships:
+  - name: audit_process_management_improvement_entry
+    using:
+      foreign_key_constraint_on: audit_process_management_improvement_entry_id
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_process_management_improvement_entry_id
+        - id
+        - review_note
+        - review_status
+        - reviewer_type
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - audit_process_management_improvement_entry_id
+        - id
+        - review_note
+        - review_status
+        - reviewer_type
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - is_deleted
+        - review_note
+        - reviewer_type
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - review_status
+        - audit_process_management_improvement_entry_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - is_deleted
+        - review_note
+        - reviewer_type
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - review_status
+        - audit_process_management_improvement_entry_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - deleted_at
+        - is_deleted
+        - review_note
+        - review_status
+        - reviewer_type
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - deleted_at
+        - is_deleted
+        - review_note
+        - review_status
+        - reviewer_type
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

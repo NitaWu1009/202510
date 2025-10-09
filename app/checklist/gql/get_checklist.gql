@@ -1,0 +1,34 @@
+query getChecklist($limit: Int, $offset: Int, $where: checklist_bool_exp) {
+  checklist(
+    limit: $limit
+    offset: $offset
+    where: $where
+    order_by: {created_at: asc}
+  ) {
+    id
+    name
+    type_id
+    category_id
+    checklist_topics(order_by: {order: asc}) {
+      checklist_items(order_by: {order: asc}) {
+        audit_basis
+        audit_code
+        audit_evidence
+        audit_focus
+        audit_reference
+        content
+        id
+        order
+        topic_id
+      }
+      checklist_id
+      title
+      order
+      id
+      dimension_id
+    }
+    phrase {
+      name
+    }
+  }
+}

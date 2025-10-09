@@ -1,0 +1,3 @@
+table:
+  name: dongle_challenge
+  schema: public

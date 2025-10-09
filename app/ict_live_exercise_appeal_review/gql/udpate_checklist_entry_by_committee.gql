@@ -1,0 +1,9 @@
+# 書面稽核委員第一次新增書審意見時要更新 checklist_entry
+mutation updateChecklistEntryById($id: uuid!, $set: checklist_entry_set_input!) {
+  update_checklist_entry_by_pk(pk_columns: {id: $id}, _set: $set) {
+    id
+    editor_id
+    created_at
+    updated_at
+  }
+}

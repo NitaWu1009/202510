@@ -1,0 +1,7 @@
+query getAuthoritiesByConfitions($where: authorities_bool_exp = {}) {
+  authorities(where: $where) {
+    authority_name
+    id
+    email
+  }
+}

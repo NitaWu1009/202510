@@ -1,0 +1,174 @@
+table:
+  name: recommender_next_observers
+  schema: public
+object_relationships:
+  - name: observer_inquiry
+    using:
+      foreign_key_constraint_on: recommended_inquiry_id
+insert_permissions:
+  - role: observer_recommender
+    permission:
+      check:
+        recommended_inquiry_id:
+          _eq: X-Hasura-Inquiry-Id
+      columns:
+        - authority_id
+        - certificates
+        - dimension_id
+        - email
+        - is_security_person
+        - job_title
+        - name
+        - next_observer_id
+        - phone_number
+        - recommended_inquiry_id
+        - security_category
+        - years_of_security_audit
+        - years_of_security_experience
+    comment: ""
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - authority_id
+        - certificates
+        - dimension_id
+        - email
+        - is_security_person
+        - job_title
+        - name
+        - next_observer_id
+        - phone_number
+        - recommended_inquiry_id
+        - security_category
+        - years_of_security_audit
+        - years_of_security_experience
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: observer-management-all-all
+      columns:
+        - authority_id
+        - certificates
+        - dimension_id
+        - email
+        - is_security_person
+        - job_title
+        - name
+        - next_observer_id
+        - phone_number
+        - recommended_inquiry_id
+        - security_category
+        - years_of_security_audit
+        - years_of_security_experience
+    comment: ""
+select_permissions:
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - created_at
+        - updated_at
+        - id
+        - next_observer_id
+        - security_category
+        - years_of_security_experience
+        - email
+        - name
+        - certificates
+        - is_security_person
+        - dimension_id
+        - authority_id
+        - job_title
+        - recommended_inquiry_id
+        - years_of_security_audit
+        - phone_number
+      filter: {}
+    comment: ""
+  - role: observer_recommender
+    permission:
+      columns:
+        - created_at
+        - updated_at
+        - id
+        - next_observer_id
+        - security_category
+        - years_of_security_experience
+        - email
+        - name
+        - certificates
+        - is_security_person
+        - dimension_id
+        - authority_id
+        - job_title
+        - recommended_inquiry_id
+        - years_of_security_audit
+        - phone_number
+      filter:
+        recommended_inquiry_id:
+          _eq: X-Hasura-Inquiry-Id
+      allow_aggregations: true
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - created_at
+        - updated_at
+        - id
+        - next_observer_id
+        - security_category
+        - years_of_security_experience
+        - email
+        - name
+        - certificates
+        - is_security_person
+        - dimension_id
+        - authority_id
+        - job_title
+        - recommended_inquiry_id
+        - years_of_security_audit
+        - phone_number
+      filter: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - created_at
+        - updated_at
+        - id
+        - next_observer_id
+        - security_category
+        - years_of_security_experience
+        - email
+        - name
+        - certificates
+        - is_security_person
+        - dimension_id
+        - authority_id
+        - job_title
+        - recommended_inquiry_id
+        - years_of_security_audit
+        - phone_number
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: observer-management-all-all
+    comment: ""

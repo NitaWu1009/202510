@@ -1,0 +1,8 @@
+mutation createOnsiteAuditScoreFillStatus($object: onsite_audit_score_fill_status_insert_input!) {
+  insert_onsite_audit_score_fill_status_one(object: $object) {
+    audit_session_id
+    user_id
+    user_type
+    fill_status
+  }
+}

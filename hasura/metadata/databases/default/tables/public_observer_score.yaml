@@ -1,0 +1,175 @@
+table:
+  name: observer_score
+  schema: public
+object_relationships:
+  - name: audit_session
+    using:
+      foreign_key_constraint_on: audit_session_id
+  - name: next_committee
+    using:
+      foreign_key_constraint_on: next_committee_id
+  - name: next_observer
+    using:
+      foreign_key_constraint_on: next_observer_id
+insert_permissions:
+  - role: committee_onsite_audit
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - id
+        - next_committee_id
+        - next_observer_id
+        - score
+    comment: ""
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - next_committee_id
+        - id
+        - next_observer_id
+        - score
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+      columns:
+        - audit_session_id
+        - next_committee_id
+        - id
+        - next_observer_id
+        - score
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - is_deleted
+        - score
+        - created_at
+        - deleted_at
+        - updated_at
+        - audit_session_id
+        - id
+        - next_committee_id
+        - next_observer_id
+      filter:
+        _and:
+          - next_committee_id:
+              _eq: X-Hasura-User-Id
+          - audit_session_id:
+              _eq: X-Hasura-Audit-Session-Id
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - audit_session_id
+        - created_at
+        - deleted_at
+        - id
+        - is_deleted
+        - next_committee_id
+        - next_observer_id
+        - objective_score
+        - score
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audit_session_id
+        - created_at
+        - deleted_at
+        - id
+        - is_deleted
+        - next_committee_id
+        - next_observer_id
+        - objective_score
+        - score
+        - updated_at
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+    comment: ""
+update_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - deleted_at
+        - is_deleted
+        - next_committee_id
+        - next_observer_id
+        - score
+      filter:
+        _and:
+          - next_committee_id:
+              _eq: X-Hasura-User-Id
+          - audit_session_id:
+              _eq: X-Hasura-Audit-Session-Id
+      check: null
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - deleted_at
+        - is_deleted
+        - objective_score
+        - score
+      filter: {}
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - deleted_at
+        - is_deleted
+        - objective_score
+        - score
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+      check: {}
+    comment: ""

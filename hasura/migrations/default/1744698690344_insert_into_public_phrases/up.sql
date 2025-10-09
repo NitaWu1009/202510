@@ -1,0 +1,1 @@
+INSERT INTO "public"."phrases"("id", "code", "updated_at", "name", "updated_by", "created_at", "is_active", "order") VALUES (E'71a10a4a-1e10-4355-80ca-def1067f468c', E'audit_type', E'2025-04-15T06:31:30.296834+00:00', E'參考指引', E'system', E'2025-04-15T06:31:30.296834+00:00', true, 6);

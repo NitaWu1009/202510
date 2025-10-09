@@ -1,0 +1,9 @@
+query getAuthorities($authority_ids: [uuid!]!) {
+  authorities(where: {id: {_in: $authority_ids}}) {
+    id
+    authority_name
+    central_name
+    highter_name
+    type_name
+  }
+}

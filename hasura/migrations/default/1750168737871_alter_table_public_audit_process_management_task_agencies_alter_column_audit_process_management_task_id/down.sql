@@ -1,0 +1,10 @@
+comment on column "public"."audit_process_management_task_agencies"."audit_process_management_task_id" is NULL;
+comment on column "public"."audit_process_management_task_agencies"."authority_id" is NULL;
+comment on column "public"."audit_process_management_task_agencies"."name" is NULL;
+comment on column "public"."audit_process_management_task_agencies"."email" is NULL;
+comment on column "public"."audit_process_management_task_agencies"."type" is NULL;
+comment on column "public"."audit_process_management_task_agencies"."concat_id" is NULL;
+comment on column "public"."audit_process_management_task_agencies"."created_at" is NULL;
+comment on column "public"."audit_process_management_task_agencies"."updated_at" is NULL;
+comment on column "public"."audit_process_management_task_agencies"."deleted_at" is NULL;
+comment on column "public"."audit_process_management_task_agencies"."is_deleted" is NULL;

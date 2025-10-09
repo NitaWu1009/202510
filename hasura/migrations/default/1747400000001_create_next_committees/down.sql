@@ -1,0 +1,1 @@
+DROP TABLE "public"."next_committees";

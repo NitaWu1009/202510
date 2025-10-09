@@ -1,0 +1,21 @@
+# 稽核管考 > 機關填寫 > 技術檢測 > topic
+query getTopicOnsiteAuditByDocumentEntryId($document_entry_id: uuid!) {
+  audit_process_management_improvement_entry(
+    where:{
+      is_deleted: { _eq: false },
+      document_entry_id: { _eq: $document_entry_id },
+    },
+    order_by: {created_at: desc},
+    limit: 1
+  ) {
+    id
+    audit_improve_reason
+    audit_execution_description
+    audit_report_generator {
+      id
+      audit_form_category
+      final_content
+    }
+
+  }
+}

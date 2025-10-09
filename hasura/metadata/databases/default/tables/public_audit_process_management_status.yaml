@@ -1,0 +1,115 @@
+table:
+  name: audit_process_management_status
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_process_management_task_id
+        - audit_session_id
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - audit_process_management_task_id
+        - audit_session_id
+    comment: ""
+select_permissions:
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - admin_submit_date
+        - audit_process_management_task_id
+        - audit_session_id
+        - audited_agency_submit_date
+        - audited_competent_authority_review_status
+        - audited_competent_authority_submit_date
+        - audited_process_status
+        - audited_superior_agency_review_status
+        - audited_superior_agency_submit_date
+        - deleted_at
+        - id
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - audited_superior_agency_review_status
+        - audited_superior_agency_submit_date
+        - audited_competent_authority_review_status
+        - audited_competent_authority_submit_date
+        - audited_agency_submit_date
+        - created_at
+        - is_deleted
+        - updated_at
+        - audit_session_id
+        - audited_process_status
+        - id
+        - admin_submit_date
+        - audit_process_management_task_id
+        - deleted_at
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audited_superior_agency_review_status
+        - audited_superior_agency_submit_date
+        - audited_competent_authority_review_status
+        - audited_competent_authority_submit_date
+        - audited_agency_submit_date
+        - created_at
+        - is_deleted
+        - updated_at
+        - audit_session_id
+        - audited_process_status
+        - id
+        - admin_submit_date
+        - audit_process_management_task_id
+        - deleted_at
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - admin_submit_date
+        - audited_agency_submit_date
+        - audited_competent_authority_review_status
+        - audited_competent_authority_submit_date
+        - audited_process_status
+        - audited_superior_agency_review_status
+        - audited_superior_agency_submit_date
+        - deleted_at
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - admin_submit_date
+        - audited_agency_submit_date
+        - audited_competent_authority_review_status
+        - audited_competent_authority_submit_date
+        - audited_process_status
+        - audited_superior_agency_review_status
+        - audited_superior_agency_submit_date
+        - deleted_at
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

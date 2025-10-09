@@ -1,0 +1,9 @@
+mutation batchInsertGeneratorItems($items: [audit_focus_generator_item_insert_input!]!) {
+    insert_audit_focus_generator_item(objects: $items) {
+        affected_rows
+        returning {
+            id
+            generator_id
+        }
+    }
+}

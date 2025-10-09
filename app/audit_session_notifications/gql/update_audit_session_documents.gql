@@ -1,0 +1,12 @@
+mutation UpdateAuditSessionDocuments($ids: [uuid!]!, $is_deleted: Boolean!) {
+  update_audit_session_documents(
+    where: { id: { _in: $ids } }
+    _set: { is_deleted: $is_deleted }
+  ) {
+    affected_rows
+    returning {
+      id
+      is_deleted
+    }
+  }
+}

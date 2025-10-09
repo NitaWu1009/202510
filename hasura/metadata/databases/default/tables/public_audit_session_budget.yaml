@@ -1,0 +1,220 @@
+table:
+  name: audit_session_budget
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_session_id
+        - committee_accommodation_fee
+        - committee_attendance_fee
+        - committee_review_fee
+        - committee_transportation_fee
+        - observer_accommodation_fee
+        - observer_transportation_fee
+        - other_workers_accommodation_fee
+        - other_workers_misc_fee
+        - other_workers_transportation_fee
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - audit-session-management-all-all
+      columns:
+        - audit_session_id
+        - committee_accommodation_fee
+        - committee_attendance_fee
+        - committee_review_fee
+        - committee_transportation_fee
+        - observer_accommodation_fee
+        - observer_transportation_fee
+        - other_workers_accommodation_fee
+        - other_workers_misc_fee
+        - other_workers_transportation_fee
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - audit_session_id
+        - committee_accommodation_fee
+        - committee_attendance_fee
+        - committee_review_fee
+        - committee_transportation_fee
+        - id
+        - observer_accommodation_fee
+        - observer_transportation_fee
+        - other_workers_accommodation_fee
+        - other_workers_misc_fee
+        - other_workers_transportation_fee
+      filter:
+        audit_session_id:
+          _eq: X-Hasura-Audit-Session-Id
+    comment: ""
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - audit_session_id
+        - committee_accommodation_fee
+        - committee_attendance_fee
+        - committee_review_fee
+        - committee_transportation_fee
+        - id
+        - observer_accommodation_fee
+        - observer_transportation_fee
+        - other_workers_accommodation_fee
+        - other_workers_misc_fee
+        - other_workers_transportation_fee
+      filter: {}
+    comment: ""
+  - role: guest_onsite_audit
+    permission:
+      columns:
+        - audit_session_id
+        - committee_accommodation_fee
+        - committee_attendance_fee
+        - committee_review_fee
+        - committee_transportation_fee
+        - id
+        - observer_accommodation_fee
+        - observer_transportation_fee
+        - other_workers_accommodation_fee
+        - other_workers_misc_fee
+        - other_workers_transportation_fee
+      filter:
+        audit_session_id:
+          _eq: X-Hasura-Audit-Session-Id
+    comment: ""
+  - role: observer_onsite_audit
+    permission:
+      columns:
+        - audit_session_id
+        - committee_accommodation_fee
+        - committee_attendance_fee
+        - committee_review_fee
+        - committee_transportation_fee
+        - id
+        - observer_accommodation_fee
+        - observer_transportation_fee
+        - other_workers_accommodation_fee
+        - other_workers_misc_fee
+        - other_workers_transportation_fee
+      filter:
+        audit_session_id:
+          _eq: X-Hasura-Audit-Session-Id
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - created_at
+        - updated_at
+        - id
+        - committee_transportation_fee
+        - committee_accommodation_fee
+        - committee_attendance_fee
+        - committee_review_fee
+        - other_workers_transportation_fee
+        - other_workers_accommodation_fee
+        - other_workers_misc_fee
+        - audit_session_id
+        - observer_transportation_fee
+        - observer_accommodation_fee
+      filter: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - created_at
+        - updated_at
+        - id
+        - committee_transportation_fee
+        - committee_accommodation_fee
+        - committee_attendance_fee
+        - committee_review_fee
+        - other_workers_transportation_fee
+        - other_workers_accommodation_fee
+        - other_workers_misc_fee
+        - audit_session_id
+        - observer_transportation_fee
+        - observer_accommodation_fee
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - audit-session-management-all-all
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - committee_accommodation_fee
+        - committee_attendance_fee
+        - committee_review_fee
+        - committee_transportation_fee
+        - observer_accommodation_fee
+        - observer_transportation_fee
+        - other_workers_accommodation_fee
+        - other_workers_misc_fee
+        - other_workers_transportation_fee
+      filter: {}
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - committee_accommodation_fee
+        - committee_attendance_fee
+        - committee_review_fee
+        - committee_transportation_fee
+        - observer_accommodation_fee
+        - observer_transportation_fee
+        - other_workers_accommodation_fee
+        - other_workers_misc_fee
+        - other_workers_transportation_fee
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - audit-session-management-all-all
+      check:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - audit-session-management-all-all
+    comment: ""

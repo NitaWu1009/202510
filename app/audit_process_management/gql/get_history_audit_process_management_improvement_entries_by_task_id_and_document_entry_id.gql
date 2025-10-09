@@ -1,0 +1,37 @@
+# 管考作業 > 待審核項目 > 歷史紀錄
+query getAuditProcessManagementImprovementEntryById(
+  $task_id: uuid!,
+  $document_entry_id: uuid!
+) {
+  audit_process_management_improvement_entry(
+    where: {
+      audit_process_management_task_id: { _eq: $task_id },
+      document_entry_id: { _eq: $document_entry_id },
+      is_deleted: {_eq: false},
+    },
+    order_by: {created_at: desc}
+  ) {
+    id
+    document_entry_type # 文件類型 technical_inspection_report, onsite_audit_score_sheet, checklist_management
+    document_entry_id # 稽核發現文件id, technical_inspection_report 對應到 technical_inspection_entry.id, onsite_audit_score_sheet 對應到 onsite_audit_document_entry.id
+    audit_process_management_task_id # 管考作業 id
+    audit_process_management_status_id # 管考作業狀態id
+    audit_improve_reason # 發生原因
+    audit_execution_description # 因應作為辦理情形
+    audit_proof_material # 佐證資料
+    audit_improve_schedule_date # 時程規劃日期
+    self_evaluation # 自評 0: 尚未完成 1: 已完成 2: 持續追蹤
+    audit_process_management_status {
+      id
+      audited_agency_submit_date # 送審時間
+      audited_superior_agency_review_status # 上級機關審核
+      audited_competent_authority_review_status # 主管機關審核
+    }
+    audit_process_management_improvement_entry_reviews {
+      id # 審核的 id
+      reviewer_type # 審核 higher_authority-上級/中央目的事業主管機關 competent_authority-主管機關審核
+      review_status # 審核狀態: null-未填寫 true-同意 false-不同意
+      review_note # 審核備註
+    }
+  }
+}

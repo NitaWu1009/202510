@@ -1,0 +1,25 @@
+query getSocialEngineeringExerciseById($id: uuid!) {
+  social_engineering_exercise(
+    where: {
+      id: { _eq: $id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    social_engineering_exercise_management_id
+    exercise_overview
+    social_engineering_exercise_start_date
+    social_engineering_exercise_end_date
+    exercise_criteria
+    group_a_count
+    group_b_count
+    group_c_count
+    group_d_count
+    exercise_review
+    exercise_additional_suggestion
+    fill_status
+    exercise_attachment_description
+    editor_id
+    editor_type
+  }
+}

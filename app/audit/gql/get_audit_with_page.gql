@@ -1,0 +1,25 @@
+query getAuditWithPage($where: audits_bool_exp) {
+    audits(where: $where) {
+      audit_category{
+        id
+        name
+      }
+      content
+      is_active
+      name
+      id
+      init_content
+      template
+      audit_logs_aggregate (where: {is_deleted: {_eq: false}, is_visable: {_eq: true}}) {
+        nodes {
+          id
+        }
+        aggregate {
+          count(columns: audit_id)
+        }
+      }
+      audit_logs(limit: 1, order_by: {updated_at: desc}, where: {is_deleted: {_eq: false}}) {
+        id
+      }
+  }
+}

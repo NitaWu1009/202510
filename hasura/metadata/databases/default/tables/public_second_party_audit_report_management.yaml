@@ -1,0 +1,147 @@
+table:
+  name: second_party_audit_report_management
+  schema: public
+object_relationships:
+  - name: second_party_audit_report
+    using:
+      foreign_key_constraint_on: second_party_audit_report_id
+computed_fields:
+  - name: is_overdue_check
+    definition:
+      function:
+        name: is_overdue
+        schema: public
+      table_argument: report
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - fill_end_date
+        - fill_start_date
+        - mail_sent_at
+        - fill_date
+        - year
+        - created_at
+        - is_deleted
+        - fill_status
+        - updated_at
+        - last_submit_at
+        - authority_id
+        - type_name
+        - authority_name
+        - second_party_audit_report_id
+        - id
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - fill_end_date
+        - fill_start_date
+        - mail_sent_at
+        - fill_date
+        - year
+        - created_at
+        - is_deleted
+        - fill_status
+        - updated_at
+        - last_submit_at
+        - authority_id
+        - type_name
+        - authority_name
+        - second_party_audit_report_id
+        - id
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - fill_end_date
+        - fill_start_date
+        - mail_sent_at
+        - fill_date
+        - year
+        - created_at
+        - is_deleted
+        - fill_status
+        - updated_at
+        - last_submit_at
+        - authority_id
+        - type_name
+        - authority_name
+        - second_party_audit_report_id
+        - id
+      computed_fields:
+        - is_overdue_check
+      filter:
+        is_deleted:
+          _eq: false
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_id
+        - authority_name
+        - created_at
+        - fill_date
+        - fill_end_date
+        - fill_start_date
+        - fill_status
+        - id
+        - is_deleted
+        - last_submit_at
+        - mail_sent_at
+        - second_party_audit_report_id
+        - type_name
+        - updated_at
+        - year
+      computed_fields:
+        - is_overdue_check
+      filter:
+        is_deleted:
+          _eq: false
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - authority_id
+        - authority_name
+        - fill_date
+        - fill_end_date
+        - fill_start_date
+        - fill_status
+        - is_deleted
+        - last_submit_at
+        - mail_sent_at
+        - second_party_audit_report_id
+        - type_name
+        - year
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_id
+        - authority_name
+        - fill_date
+        - fill_end_date
+        - fill_start_date
+        - fill_status
+        - is_deleted
+        - last_submit_at
+        - mail_sent_at
+        - second_party_audit_report_id
+        - type_name
+        - year
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""

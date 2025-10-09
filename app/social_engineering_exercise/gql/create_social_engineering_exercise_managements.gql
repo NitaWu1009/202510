@@ -1,0 +1,23 @@
+mutation createSocialEngineeringExerciseManagements(
+  $objects: [social_engineering_exercise_management_insert_input!]!
+) {
+  insert_social_engineering_exercise_management(
+    objects: $objects
+  ) {
+    affected_rows
+    returning {
+      id
+      social_engineering_year
+      authority_id
+      authority_type
+      authority_name
+      send_mail_at
+      last_filled_date
+      expected_fill_count
+      actual_fill_count
+      is_fully_completed
+      fill_start_date
+      fill_end_date
+    }
+  }
+}

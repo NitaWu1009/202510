@@ -1,0 +1,8 @@
+query GetNextObserversByYear($year: Int!) {
+  next_observers(where: {year: {_eq: $year}, is_deleted: {_eq: false}}) {
+    id
+    name
+    email
+    is_selected
+  }
+}

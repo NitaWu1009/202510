@@ -1,0 +1,6 @@
+query getSecondPartyAuditReportId($id: uuid!) {
+  second_party_audit_report_management(where: { id: { _eq: $id } })  {
+    second_party_audit_report_id
+    fill_status
+  }
+}

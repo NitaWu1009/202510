@@ -1,0 +1,18 @@
+query getNonpublicOrgsByReportId($report_id: uuid!) {
+  second_party_audit_nonpublic_orgs(
+    where: {
+      second_party_audit_report_id: {_eq: $report_id}
+      is_deleted: {_eq: false}
+    }
+    order_by: {authority_name: asc}
+  ) {
+    id
+    authority_id
+    authority_name
+    audit_start_date
+    audit_end_date
+    improvement_completed
+    info_security_duty_level
+    managed_identity
+  }
+}

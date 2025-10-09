@@ -1,0 +1,1 @@
+DROP TABLE public.inquiry_access_code;

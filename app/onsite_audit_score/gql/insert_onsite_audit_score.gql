@@ -1,0 +1,8 @@
+mutation insertOnsiteAuditScore($score_sheet: onsite_audit_score_sheet_insert_input = {}, $score_items: [onsite_audit_score_item_insert_input!] = {}) {
+  insert_onsite_audit_score_sheet_one(object: $score_sheet) {
+    id
+  }
+  insert_onsite_audit_score_item(objects: $score_items) {
+    affected_rows
+  }
+}

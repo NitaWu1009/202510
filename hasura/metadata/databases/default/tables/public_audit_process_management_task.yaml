@@ -1,0 +1,175 @@
+table:
+  name: audit_process_management_task
+  schema: public
+object_relationships:
+  - name: audit_process_management_status
+    using:
+      foreign_key_constraint_on: audit_process_management_status_id
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_category
+        - audit_date
+        - audit_method
+        - audit_process_management_status_id
+        - audit_session_id
+        - authority_id
+        - authority_name
+        - authority_oid
+        - authority_type_name
+        - central_name
+        - central_oid
+        - fill_date_from
+        - fill_date_to
+        - higher_oid
+        - highter_name
+        - on_site_audit_date
+        - property_name
+        - security_level
+        - year
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - audit_category
+        - audit_date
+        - audit_method
+        - audit_process_management_status_id
+        - audit_session_id
+        - authority_id
+        - authority_name
+        - authority_oid
+        - authority_type_name
+        - central_name
+        - central_oid
+        - fill_date_from
+        - fill_date_to
+        - higher_oid
+        - highter_name
+        - on_site_audit_date
+        - property_name
+        - security_level
+        - year
+    comment: ""
+select_permissions:
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - audit_category
+        - audit_date
+        - audit_method
+        - audit_process_management_status_id
+        - audit_session_id
+        - authority_id
+        - authority_name
+        - authority_note
+        - authority_oid
+        - authority_type_name
+        - central_name
+        - central_oid
+        - deleted_at
+        - fill_date_from
+        - fill_date_to
+        - higher_oid
+        - highter_name
+        - id
+        - is_deleted
+        - num_of_filled
+        - num_of_keep_trace
+        - num_of_not_filled
+        - on_site_audit_date
+        - property_name
+        - security_level
+        - year
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - is_deleted
+        - created_at
+        - deleted_at
+        - updated_at
+        - highter_name
+        - higher_oid
+        - central_name
+        - central_oid
+        - fill_date_to
+        - fill_date_from
+        - property_name
+        - year
+        - audit_process_management_status_id
+        - authority_id
+        - authority_name
+        - authority_oid
+        - authority_type_name
+        - audit_session_id
+        - audit_method
+        - on_site_audit_date
+        - audit_category
+        - id
+        - audit_date
+        - security_level
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - is_deleted
+        - created_at
+        - deleted_at
+        - updated_at
+        - highter_name
+        - higher_oid
+        - central_name
+        - central_oid
+        - fill_date_to
+        - fill_date_from
+        - property_name
+        - year
+        - audit_process_management_status_id
+        - authority_id
+        - authority_name
+        - authority_oid
+        - authority_type_name
+        - audit_session_id
+        - audit_method
+        - on_site_audit_date
+        - audit_category
+        - id
+        - audit_date
+        - security_level
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - audit_process_management_status_id
+        - deleted_at
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audit_process_management_status_id
+        - deleted_at
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

@@ -1,0 +1,12 @@
+query getAuditNotifyMailDocumentNotFillStatusesByAuditSessionId($audit_session_id: uuid!) {
+  audit_session_documents(
+    where: {
+      audit_session_id: { _eq: $audit_session_id }
+      fill_status: { _eq: false }
+      file_type: { _neq: "cyber_security_status_report" }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+  }
+}

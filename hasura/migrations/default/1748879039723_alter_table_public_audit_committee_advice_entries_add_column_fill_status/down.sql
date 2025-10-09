@@ -1,0 +1,4 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- alter table "public"."audit_committee_advice_entries" add column "fill_status" boolean
+--  null default 'False';

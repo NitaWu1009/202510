@@ -1,0 +1,12 @@
+query GetObserver($id: uuid!) {
+  observer_by_pk(id: $id) {
+    id
+    name
+    email
+    committee_type_id
+    committee_type {
+      id
+      name
+    }
+  }
+}

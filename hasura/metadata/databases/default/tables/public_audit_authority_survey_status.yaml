@@ -1,0 +1,114 @@
+table:
+  name: audit_authority_survey_status
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - admin_access_core_system_location
+        - admin_domain_server_access_location
+        - audit_session_document_id
+        - authority_name
+        - computer_numbers
+        - core_system_name
+        - department
+        - domain_server_location
+        - id
+        - location
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - admin_access_core_system_location
+        - admin_domain_server_access_location
+        - audit_session_document_id
+        - authority_name
+        - computer_numbers
+        - core_system_name
+        - department
+        - domain_server_location
+        - id
+        - location
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - is_deleted
+        - admin_access_core_system_location
+        - admin_domain_server_access_location
+        - authority_name
+        - core_system_name
+        - department
+        - domain_server_location
+        - location
+        - computer_numbers
+        - deleted_at
+        - updated_at
+        - created_at
+        - audit_session_document_id
+        - id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - is_deleted
+        - admin_access_core_system_location
+        - admin_domain_server_access_location
+        - authority_name
+        - core_system_name
+        - department
+        - domain_server_location
+        - location
+        - computer_numbers
+        - deleted_at
+        - updated_at
+        - created_at
+        - audit_session_document_id
+        - id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - admin_access_core_system_location
+        - admin_domain_server_access_location
+        - authority_name
+        - computer_numbers
+        - core_system_name
+        - deleted_at
+        - department
+        - domain_server_location
+        - is_deleted
+        - location
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - admin_access_core_system_location
+        - admin_domain_server_access_location
+        - authority_name
+        - computer_numbers
+        - core_system_name
+        - deleted_at
+        - department
+        - domain_server_location
+        - is_deleted
+        - location
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

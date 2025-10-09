@@ -1,0 +1,5 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- -- 稽核委員行前填寫
+-- INSERT INTO role_perm (role_id, perm_code) VALUES
+-- ('235d049b-3198-402b-b7ea-e10fcc15d907', 'pre-audit-notification-all-all');

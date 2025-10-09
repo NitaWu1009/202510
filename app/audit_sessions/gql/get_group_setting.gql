@@ -1,0 +1,7 @@
+query getGroupSetting($name: String!, $year: smallint!) {
+  audit_group_setting(where: {name: {_eq: $name}, year: {_eq: $year}, is_deleted: {_eq: false}}) {
+    name
+    id
+    year
+  }
+}

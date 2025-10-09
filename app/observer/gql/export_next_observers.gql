@@ -1,0 +1,38 @@
+query ExportNextObservers($where: next_observers_bool_exp!) {
+  next_observers(where: $where) {
+    authority {
+      authority_name
+      highter_name
+      central_name
+    }
+    begin_year
+    clothes_size {
+      size
+    }
+    comments
+    committee_type {
+      name
+    }
+    diet_type {
+      name
+    }
+    dimension {
+      name
+    }
+    division
+    email
+    id
+    is_educated
+    job_title
+    mobile_number
+    name
+    observer_train_status {
+      value
+    }
+    phone_number
+    plate
+    train_status_updated_at
+    special_feedback
+    year
+  }
+}

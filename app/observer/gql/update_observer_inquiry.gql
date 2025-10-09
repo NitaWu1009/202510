@@ -1,0 +1,5 @@
+mutation updateObserverInquiry($code: String!, $id: uuid!, $expired_at: timestamptz!) {
+  update_inquiry_access_code_by_pk(pk_columns: {id: $id}, _set: {code: $code, expired_at: $expired_at}) {
+    code
+  }
+}

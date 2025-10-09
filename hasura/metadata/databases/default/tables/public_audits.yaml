@@ -1,0 +1,164 @@
+table:
+  name: audits
+  schema: public
+object_relationships:
+  - name: audit_category
+    using:
+      foreign_key_constraint_on: category_id
+array_relationships:
+  - name: audit_logs
+    using:
+      foreign_key_constraint_on:
+        column: audit_id
+        table:
+          name: audit_logs
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check:
+        is_deleted:
+          _eq: false
+      set:
+        updated_by: x-hasura-Username
+      columns:
+        - category_id
+        - init_content
+        - is_active
+        - name
+        - template
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-all-all
+          - is_deleted:
+              _eq: false
+      set:
+        updated_by: x-hasura-Username
+      columns:
+        - category_id
+        - init_content
+        - is_active
+        - name
+        - template
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - category_id
+        - created_at
+        - id
+        - init_content
+        - is_active
+        - is_deleted
+        - name
+        - template
+        - updated_at
+        - updated_by
+      filter:
+        is_deleted:
+          _eq: false
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - category_id
+        - created_at
+        - id
+        - init_content
+        - is_active
+        - is_deleted
+        - name
+        - template
+        - updated_at
+        - updated_by
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-all-all
+          - is_deleted:
+              _eq: false
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - init_content
+        - is_active
+        - is_deleted
+        - name
+        - template
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+      set:
+        updated_by: x-hasura-Username
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - init_content
+        - is_active
+        - is_deleted
+        - name
+        - template
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: audit-all-all
+          - is_deleted:
+              _eq: false
+      check: null
+      set:
+        updated_by: Username
+    comment: ""
+event_triggers:
+  - name: trigger_audit_update
+    definition:
+      enable_manual: false
+      insert:
+        columns: '*'
+      update:
+        columns:
+          - name
+          - init_content
+          - is_deleted
+    retry_conf:
+      interval_sec: 10
+      num_retries: 0
+      timeout_sec: 60
+    webhook: '{{HASURA_WEBHOOK_BASE_URL}}/api/audit/trigger/update'
+    headers:
+      - name: token
+        value: hasura_Event_trigger

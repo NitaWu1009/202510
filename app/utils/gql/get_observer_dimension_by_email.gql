@@ -1,0 +1,14 @@
+query getObserverDimensionByEmail($email: String!) {
+  next_observers(
+    where: {
+      email: { _eq: $email }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    dimension{
+      id
+      name
+    }
+  }
+}

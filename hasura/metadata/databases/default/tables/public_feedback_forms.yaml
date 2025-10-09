@@ -1,0 +1,92 @@
+table:
+  name: feedback_forms
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_flow_advice
+        - audit_session_id
+        - editor_id
+        - editor_type
+        - experience_help
+        - id
+        - other_advice
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - audit_flow_advice
+        - audit_session_id
+        - editor_id
+        - editor_type
+        - experience_help
+        - id
+        - other_advice
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - other_advice
+        - deleted_at
+        - editor_type
+        - created_at
+        - is_deleted
+        - updated_at
+        - experience_help
+        - audit_session_id
+        - audit_flow_advice
+        - editor_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - other_advice
+        - deleted_at
+        - editor_type
+        - created_at
+        - is_deleted
+        - updated_at
+        - experience_help
+        - audit_session_id
+        - audit_flow_advice
+        - editor_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - audit_flow_advice
+        - deleted_at
+        - experience_help
+        - is_deleted
+        - other_advice
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audit_flow_advice
+        - deleted_at
+        - experience_help
+        - is_deleted
+        - other_advice
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

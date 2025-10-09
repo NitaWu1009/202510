@@ -1,0 +1,10 @@
+mutation createMultipleExcludedPublicIpList($objects: [cyber_attack_defense_exercise_excluded_public_ip_list_insert_input!]!) {
+  insert_cyber_attack_defense_exercise_excluded_public_ip_list(objects: $objects) {
+    affected_rows
+    returning {
+      id
+      cyber_attack_defense_exercise_management_id
+      order_num
+    }
+  }
+}

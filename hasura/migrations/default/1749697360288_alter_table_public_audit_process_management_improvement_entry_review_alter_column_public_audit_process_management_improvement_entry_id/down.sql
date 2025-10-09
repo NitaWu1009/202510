@@ -1,0 +1,1 @@
+alter table "public"."audit_process_management_improvement_entry_review" rename column "audit_process_management_improvement_entry_id" to "public_audit_process_management_improvement_entry_id";

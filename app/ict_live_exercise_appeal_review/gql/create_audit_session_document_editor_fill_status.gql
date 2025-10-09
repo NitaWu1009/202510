@@ -1,0 +1,17 @@
+# 稽核團隊行前通知 > 稽核委員、觀察員、觀摩人員填寫完後，當選擇填寫完畢時前端呼叫此 gql紀錄填寫狀態
+# editor_id 和 editor_type 分別填入對應的 id 和 type
+# 稽核委員 填寫 next_committee_id、 editor_type 填寫 committee
+# 觀察員：editor_id 填寫 next_observers_id、 editor_type 填寫 observer
+# 觀摩人員: editor_id 填寫 next_observations_id、editor_type 填寫 observation
+mutation createAuditSessionDocumentEditorFillStatus(
+  $object: audit_session_document_editor_fill_status_insert_input!
+) {
+  insert_audit_session_document_editor_fill_status_one(
+    object: $object
+  ) {
+    id
+    audit_session_id
+    audit_session_document_id
+    fill_status
+  }
+}

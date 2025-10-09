@@ -1,0 +1,6 @@
+query getPermissionsByRoleCode($code: String!) {
+  role_perm(where: {role: {code: {_eq: $code}}}) {
+    perm_code
+    role_id
+  }
+}

@@ -1,0 +1,8 @@
+query getAuditSessionAgenciesByAuditSessionId($audit_session_id: uuid!) {
+  audit_session_agencies(where: {audit_session_id: {_eq: $audit_session_id}}) {
+    id # 場次聯絡人id
+    phone_number # 場次聯絡人電話
+    name # 場次聯絡人名稱
+    email # 場次聯絡人信箱
+  }
+}

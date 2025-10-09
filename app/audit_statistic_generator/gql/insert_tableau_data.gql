@@ -1,0 +1,5 @@
+mutation insertTableauReport($object: tableau_report_insert_input = {}) {
+  insert_tableau_report_one(object: $object) {
+    id
+  }
+}

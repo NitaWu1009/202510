@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>稽核委員入選通知</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background-color: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid #007bff;
+        }
+        .content {
+            padding: 20px;
+        }
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .footer {
+            font-size: 12px;
+            text-align: center;
+            margin-top: 30px;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>稽核委員入選通知</h2>
+        </div>
+        <div class="content">
+            <p>親愛的 $committee_name 您好：</p>
+            
+            <p>恭喜您已被選為資安署稽核委員！</p>
+            
+            <p>$message</p>
+            
+            <p>您的存取碼為：<strong>$access_code</strong></p>
+            
+            <p>此存取碼將在 $expired_date 過期，請儘速完成確認。</p>
+            
+            <a href="$verification_url" class="button" style="color: #fff">點擊這裡進行推薦</a>
+            
+            <p>如果您無法點擊上面的按鈕，請複製以下連結到瀏覽器中：</p>
+            
+            <p>$verification_url</p>
+            
+            
+            <p>我們期待您的參與和貢獻，共同提升資安環境。</p>
+            
+            <p>如有任何問題，請隨時與我們聯繫。</p>
+            
+            <p>謝謝！</p>
+        </div>
+        <div class="footer">
+            <p>此郵件為系統自動發送，請勿直接回覆。</p>
+            <p>&copy; 2025 資安署系統</p>
+        </div>
+    </div>
+</body>
+</html>

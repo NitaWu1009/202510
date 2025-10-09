@@ -1,0 +1,6 @@
+mutation createUser($user: user_insert_input!) {
+    insert_user_one(object: $user) {
+        id
+        username
+    }
+}

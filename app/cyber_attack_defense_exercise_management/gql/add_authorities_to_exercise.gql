@@ -1,0 +1,6 @@
+query addAuthoritiesToExercise {
+  authorities {
+    id
+    authority_name
+  }
+}

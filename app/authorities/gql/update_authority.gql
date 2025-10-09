@@ -1,0 +1,5 @@
+mutation updateAuthority($id: uuid!, $set_data: authorities_set_input = {}) {
+  update_authorities_by_pk(pk_columns: {id: $id}, _set: $set_data) {
+    id
+  }
+}

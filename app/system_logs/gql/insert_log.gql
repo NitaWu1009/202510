@@ -1,0 +1,5 @@
+mutation insertLog($user_id: uuid, $user_name: String!, $name: String!, $content: String!, $code: String!, $access_code_id: uuid, $user_role: String, $data: jsonb, $extra_text: String) {
+  insert_system_logs_one(object: {code: $code, content: $content, user_id: $user_id, user_name: $user_name, name: $name, access_code_id: $access_code_id, user_role: $user_role, data: $data, extra_text: $extra_text}) {
+    id
+  }
+}

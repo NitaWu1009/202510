@@ -1,0 +1,50 @@
+query getAuditReportGenerator(
+  $limit: Int!
+  $offset: Int!
+  $order_by: [audit_sessions_order_by!]
+) {
+  audit_sessions(
+    limit: $limit
+    offset: $offset
+    order_by: $order_by
+    where: {
+      phrase: {
+        code: { _eq: "audit_session_status" }
+        name: { _neq: "已辦畢" }
+      }
+      is_deleted: { _eq: false }
+      committees_review_opinion_fill_status: { _eq: true }
+    }
+  ) {
+    id
+    on_site_audit_date
+    is_industry_control
+    is_tech_inspection
+    is_report_view
+    authority {
+      authority_name
+      highter_name
+      central_name
+      security_level
+      property_name
+      sub_property_name
+    }
+    auditor {
+      name
+    }
+  }
+  audit_sessions_aggregate(
+    where: {
+      phrase: {
+        code: { _eq: "audit_session_status" }
+        name: { _neq: "已辦畢" }
+      }
+      is_deleted: { _eq: false }
+      committees_review_opinion_fill_status: { _eq: true }
+    }
+  ) {
+    aggregate {
+      count
+    }
+  }
+}

@@ -1,0 +1,11 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- DELETE FROM authorities
+-- WHERE id NOT IN (
+--     SELECT id FROM (
+--         SELECT DISTINCT ON (authority_name)
+--                id
+--         FROM authorities
+--         ORDER BY authority_name, created_at DESC
+--     ) AS keep
+-- );

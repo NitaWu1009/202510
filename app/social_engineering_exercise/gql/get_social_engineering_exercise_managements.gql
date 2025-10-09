@@ -1,0 +1,25 @@
+query getSocialEngineeringExerciseManagements($limit: Int!, $offset: Int!, $where: social_engineering_exercise_management_bool_exp!, $order_by: [social_engineering_exercise_management_order_by!]) {
+  social_engineering_exercise_management(where: $where, order_by: $order_by, offset: $offset, limit: $limit) {
+    id
+    social_engineering_year # 社交工程年度
+    authority_id # 機關id
+    authority_type # 機關類別 ex公務機關 或 特定非公務機關
+    authority_name # 機關名稱
+    send_mail_at # 寄信時間
+    last_filled_date # 最後填寫日期
+    expected_fill_count # 應填次數
+    actual_fill_count # 已填次數
+    is_fully_completed # 本年度已達填報標準
+    fill_start_date # 開始可填寫的日期
+    fill_end_date # 結束可填寫的日期
+    created_at # 建立時間
+    updated_at # 更新時間
+    deleted_at # 軟刪除時間
+    is_deleted # 是否軟刪除
+  }
+  social_engineering_exercise_management_aggregate(where: $where) {
+    aggregate {
+      count
+    }
+  }
+}

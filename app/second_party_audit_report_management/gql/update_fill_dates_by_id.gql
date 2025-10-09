@@ -1,0 +1,20 @@
+mutation updateFillDatesById(
+  $id: uuid!
+  $fill_start_date: date!
+  $fill_end_date: date!
+) {
+  update_second_party_audit_report_management(
+    where: { id: { _eq: $id } }
+    _set: {
+      fill_start_date: $fill_start_date
+      fill_end_date: $fill_end_date
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      fill_start_date
+      fill_end_date
+    }
+  }
+}

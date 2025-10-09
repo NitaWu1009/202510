@@ -1,0 +1,5 @@
+mutation createAuditReportGeneratorItems($objects: [audit_report_generator_insert_input!]!) {
+  insert_audit_report_generator(objects: $objects) {
+    affected_rows
+  }
+}

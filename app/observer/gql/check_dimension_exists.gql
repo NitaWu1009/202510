@@ -1,0 +1,6 @@
+query CheckDimensionExists($name: String!) {
+  phrases(where: {name: {_eq: $name}}) {
+    id
+    name
+  }
+}

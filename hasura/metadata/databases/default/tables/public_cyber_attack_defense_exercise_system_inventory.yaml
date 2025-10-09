@@ -1,0 +1,112 @@
+table:
+  name: cyber_attack_defense_exercise_system_inventory
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - affiliated_agency
+        - affiliated_unit
+        - cyber_attack_defense_exercise_management_id
+        - external_ip_address_system_device
+        - ict_system_classification
+        - is_deleted
+        - order_num
+        - system_or_device_name
+        - system_url
+        - system_vendor
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - affiliated_agency
+        - affiliated_unit
+        - cyber_attack_defense_exercise_management_id
+        - external_ip_address_system_device
+        - ict_system_classification
+        - is_deleted
+        - order_num
+        - system_or_device_name
+        - system_url
+        - system_vendor
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - created_at
+        - affiliated_unit
+        - affiliated_agency
+        - is_deleted
+        - updated_at
+        - system_vendor
+        - external_ip_address_system_device
+        - system_or_device_name
+        - system_url
+        - cyber_attack_defense_exercise_management_id
+        - ict_system_classification
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - created_at
+        - affiliated_unit
+        - affiliated_agency
+        - is_deleted
+        - updated_at
+        - system_vendor
+        - external_ip_address_system_device
+        - system_or_device_name
+        - system_url
+        - cyber_attack_defense_exercise_management_id
+        - ict_system_classification
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - affiliated_agency
+        - affiliated_unit
+        - cyber_attack_defense_exercise_management_id
+        - external_ip_address_system_device
+        - ict_system_classification
+        - is_deleted
+        - order_num
+        - system_or_device_name
+        - system_url
+        - system_vendor
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - affiliated_agency
+        - affiliated_unit
+        - cyber_attack_defense_exercise_management_id
+        - external_ip_address_system_device
+        - ict_system_classification
+        - is_deleted
+        - order_num
+        - system_or_device_name
+        - system_url
+        - system_vendor
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""

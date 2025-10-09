@@ -1,0 +1,14 @@
+query getAuditSessionIsAttendUserCount($audit_session_id: uuid!) {
+  audit_sessions(
+    where: { id: { _eq: $audit_session_id } }
+  ) {
+    id
+    audit_session_next_committees_aggregate(
+      where: { is_selected: { _eq: true } is_deleted:{ _eq: false } }
+    ) {
+      aggregate {
+        count
+      }
+    }
+  }
+}

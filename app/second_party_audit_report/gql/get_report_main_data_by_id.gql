@@ -1,0 +1,16 @@
+query getReportMainDataById($report_id: uuid!) {
+  second_party_audit_report_by_pk(id: $report_id) {
+    id
+    legal_articles
+    audit_method
+    total_nonpublic_org_count
+    annual_target_audit_count
+    expected_full_coverage_year
+    onsite_audit_session_count
+    paper_review_reason
+    paper_review_session_count
+    audit_selection_principle
+    updated_at
+    editor_id
+  }
+}

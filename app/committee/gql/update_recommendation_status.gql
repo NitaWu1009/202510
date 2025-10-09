@@ -1,0 +1,5 @@
+mutation updateRecommendationStatus ($updates: [next_committees_updates!]!) {
+  update_next_committees_many(updates: $updates) {
+    affected_rows
+  }
+}

@@ -1,0 +1,21 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- UPDATE authorities a
+-- SET
+--     highter_name = h.authority_name,
+--     higher_oid  = h.authority_oid,
+--     central_name = c.authority_name,
+--     central_oid  = c.authority_oid,
+--     parent_name  = p.authority_name,
+--     parent_oid   = p.authority_oid,
+--     report_name  = r.authority_name,
+--     report_oid   = r.authority_oid
+-- FROM authorities h,
+--      authorities c,
+--      authorities p,
+--      authorities r
+-- WHERE
+--       a.highter_authority_id = h.id
+--   OR  a.central_authority_id = c.id
+--   OR  a.parent_authority_id  = p.id
+--   OR  a.report_authority_id  = r.id;

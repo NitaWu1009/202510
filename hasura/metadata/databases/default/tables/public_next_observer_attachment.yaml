@@ -1,0 +1,99 @@
+table:
+  name: next_observer_attachment
+  schema: public
+configuration:
+  column_config: {}
+  custom_column_names: {}
+  custom_name: next_observer_attachment
+  custom_root_fields: {}
+object_relationships:
+  - name: next_observer
+    using:
+      foreign_key_constraint_on: next_observers_id
+select_permissions:
+  - role: observer_recommended
+    permission:
+      columns:
+        - audit_year
+        - created_at
+        - fname
+        - id
+        - next_observers_id
+        - type
+        - updated_at
+      filter:
+        next_observers_id:
+          _eq: X-Hasura-User-Id
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - created_at
+        - fname
+        - fpath
+        - id
+        - next_observers_id
+        - type
+        - audit_year
+        - updated_at
+      filter: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - created_at
+        - fname
+        - fpath
+        - id
+        - next_observers_id
+        - type
+        - audit_year
+        - updated_at
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: observer-management-all-all
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - fname
+        - fpath
+        - audit_year
+        - type
+      filter: {}
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - fname
+        - fpath
+        - audit_year
+        - type
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - observer-upsert-upsert
+                        - observer-delete-delete
+      check: null
+    comment: ""

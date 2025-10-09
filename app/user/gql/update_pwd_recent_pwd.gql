@@ -1,0 +1,6 @@
+mutation resetUserPassword($id: uuid!, $hashed_password: String!, $recent_password: jsonb!) {
+    update_user_by_pk(pk_columns: {id: $id}, _set: {hashed_password: $hashed_password, recent_password: $recent_password}) {
+        id
+        username
+    }
+}

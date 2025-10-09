@@ -1,0 +1,8 @@
+mutation updateTechnicalInspectionEntryById ($id: uuid!, $set: checklist_entry_set_input!) {
+  update_technical_inspection_entry_by_pk(pk_columns: {id: $id}, _set: $set) {
+    id
+    technical_inspection_suggest
+    updated_at
+    created_at
+  }
+}

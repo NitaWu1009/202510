@@ -1,0 +1,6 @@
+query getSessionAttachmentById($id: uuid!) {
+  audit_session_attachment_by_pk(id: $id) {
+    fpath
+    fname
+  }
+}

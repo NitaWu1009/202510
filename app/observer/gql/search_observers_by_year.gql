@@ -1,0 +1,17 @@
+query SearchObserversByYear($year: Int!) {
+  next_observers(where: {
+    year: {_eq: $year},
+    is_agree: {_eq: true},
+    is_selected: {_eq: true},
+    is_deleted: {_eq: false}
+  }) {
+    id
+    is_agree
+    is_selected
+    created_at
+    year
+    observer_id
+    email
+    name
+  }
+}

@@ -1,0 +1,118 @@
+table:
+  name: second_party_audit_improvement_summary
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - authority_id
+        - estimated_completion_date
+        - created_at
+        - improvement_items
+        - corrective_action
+        - is_deleted
+        - updated_at
+        - audit_dimension
+        - audit_code
+        - id
+        - second_party_audit_report_id
+        - order_num
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - authority_id
+        - estimated_completion_date
+        - created_at
+        - improvement_items
+        - corrective_action
+        - is_deleted
+        - updated_at
+        - audit_dimension
+        - audit_code
+        - id
+        - second_party_audit_report_id
+        - order_num
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - authority_id
+        - estimated_completion_date
+        - created_at
+        - improvement_items
+        - corrective_action
+        - is_deleted
+        - updated_at
+        - audit_dimension
+        - audit_code
+        - id
+        - second_party_audit_report_id
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_id
+        - estimated_completion_date
+        - created_at
+        - improvement_items
+        - corrective_action
+        - is_deleted
+        - updated_at
+        - audit_dimension
+        - audit_code
+        - id
+        - second_party_audit_report_id
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - authority_id
+        - estimated_completion_date
+        - created_at
+        - improvement_items
+        - corrective_action
+        - is_deleted
+        - updated_at
+        - audit_dimension
+        - audit_code
+        - id
+        - second_party_audit_report_id
+        - order_num
+      filter: {}
+      check:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_id
+        - estimated_completion_date
+        - created_at
+        - improvement_items
+        - corrective_action
+        - is_deleted
+        - updated_at
+        - audit_dimension
+        - audit_code
+        - id
+        - second_party_audit_report_id
+        - order_num
+      filter: {}
+      check:
+        is_deleted:
+          _eq: false
+    comment: ""

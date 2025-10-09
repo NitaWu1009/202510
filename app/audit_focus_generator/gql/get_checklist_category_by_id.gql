@@ -1,0 +1,13 @@
+query getChecklistCategoryById($id: uuid!) {
+  checklist(
+    where: {
+      id: { _eq: $id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    phrase{
+      name
+    }
+  }
+}

@@ -1,0 +1,11 @@
+mutation upsertUserAndUserRole($user_roles: [user_role_insert_input!] = {}, $user_ids: [uuid!], $users: [user_insert_input!] = {}) {
+  insert_user(objects: $users, on_conflict: {constraint: user_pkey, update_columns: [is_active, authority_id, nickname, hashed_password]}) {
+    affected_rows
+  }
+  delete_user_role(where: {user_id: {_in: $user_ids}}) {
+    affected_rows
+  }
+  insert_user_role(objects: $user_roles) {
+    affected_rows
+  }
+}

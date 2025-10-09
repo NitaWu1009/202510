@@ -1,0 +1,5 @@
+query getOnsiteAuditScore($category_id: uuid!, $type_id: uuid!) {
+  onsite_audit_score_sheet(where: {category_id: {_eq: $category_id}, is_deleted: {_eq: false}, type_id: {_eq: $type_id}}) {
+    id
+  }
+}

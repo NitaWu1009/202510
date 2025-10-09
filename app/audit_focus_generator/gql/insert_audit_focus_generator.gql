@@ -1,0 +1,5 @@
+mutation insertAuditFocusGenerator($generator_input: audit_focus_generator_insert_input!) {
+  insert_audit_focus_generator_one(object: $generator_input) {
+    id
+  }
+}

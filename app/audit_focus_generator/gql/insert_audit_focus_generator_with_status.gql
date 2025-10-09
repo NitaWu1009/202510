@@ -1,0 +1,21 @@
+mutation insertAuditFocusGeneratorWithStatus(
+    $generator_input: audit_focus_generator_insert_input!,
+    $initial_status: String!
+) {
+    insert_audit_focus_generator_one(
+        object: {
+            audit_session_id: $generator_input.audit_session_id,
+            audit_session_document_id: $generator_input.audit_session_document_id,
+            processing_status: $initial_status,
+            created_at: "now()",
+            updated_at: "now()"
+        }
+    ) {
+        id
+        audit_session_id
+        audit_session_document_id
+        processing_status
+        created_at
+        updated_at
+    }
+}

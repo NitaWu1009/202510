@@ -1,0 +1,3 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- DROP FUNCTION IF EXISTS is_overdue_exercise(cyber cyber_attack_defense_exercise_management);

@@ -1,0 +1,13 @@
+query getAuditSessionDocumentFileTypeById($id: uuid!) {
+  audit_session_documents(
+    where: {
+      id: { _eq: $id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    file_type
+    fill_status
+    editor_id
+  }
+}

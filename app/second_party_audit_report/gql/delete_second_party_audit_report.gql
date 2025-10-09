@@ -1,0 +1,9 @@
+mutation deleteSecondPartyAuditReport($id: uuid!) {
+  update_second_party_audit_report_by_pk(
+    pk_columns: { id: $id }
+    _set: { is_deleted: true }
+  ) {
+    id
+    is_deleted
+  }
+}

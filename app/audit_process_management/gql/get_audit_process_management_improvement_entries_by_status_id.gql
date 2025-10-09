@@ -1,0 +1,16 @@
+# 管考作業 > 新增 > 選擇機關
+query getAuditProcessManagementImprovementEntriesByStatusId(
+  $status_id: uuid!,
+) {
+  audit_process_management_improvement_entry(
+    where: {
+      audit_process_management_status_id: { _eq: $status_id },
+      is_deleted: {_eq: false},
+    }
+  ) {
+    id
+    document_entry_type
+    document_entry_id
+    self_evaluation # 自評 0: 尚未完成 1: 已完成 2: 持續追蹤
+  }
+}

@@ -1,0 +1,21 @@
+query getIctLiveExerciseAppealWithEditingPage($ict_live_exercise_appeal_id: uuid!) {
+  ict_live_exercise_appeal(where: {
+    id: {_eq: $ict_live_exercise_appeal_id}
+  }) {
+    id  # 主鍵
+    application_date # 申訴日期
+    applicant_agency # 申訴機關
+    applicant_name # 申訴聯絡人
+    applicant_phone # 申訴聯絡人電話
+    application_number # 申訴相關警訊編號(以一筆為限) NICS開頭 ex: NICS-INT-2024-000065
+    attack_reference_code # 申訴相關攻擊紀錄編號
+    attack_summary # 申訴相關攻擊紀錄摘要
+    appeal_reason # 申訴理由
+    proof_description # 佐證資料
+    ict_live_exercise_appeal_attachments(where: {is_deleted: {_eq: false}}) {
+      id
+      fname
+      fpath
+    }
+  }
+}

@@ -1,0 +1,59 @@
+query listAuditSessions(
+  $limit: Int!
+  $offset: Int!
+  $order_by: [audit_sessions_order_by!]
+  $where: audit_sessions_bool_exp
+) {
+  audit_sessions(
+    limit: $limit
+    offset: $offset
+    order_by: $order_by
+    where: $where
+  ) {
+    id
+    created_at
+    updated_at
+    authority_id
+    on_site_audit_date
+    ci_audit_date
+    tech_audit_start_date
+    tech_audit_end_date
+    is_industry_control
+    is_tech_inspection
+    ci_domain_id
+    audit_category_id
+    audit_method_id
+    audit_group_id
+    comments
+    budget
+    status
+    updated_by
+    authority {
+      id
+      authority_name
+      type_name
+      security_level
+    }
+    ci_domain {
+      id
+      name
+    }
+    audit_category {
+      id
+      name
+    }
+    audit_method {
+      id
+      name
+    }
+    audit_group {
+      id
+      name
+    }
+  }
+  audit_sessions_aggregate(where: $where) {
+    aggregate {
+      count
+    }
+  }
+}

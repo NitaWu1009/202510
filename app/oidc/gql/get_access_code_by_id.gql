@@ -1,0 +1,45 @@
+query getAccessCodeById($id: uuid!) {
+  inquiry_access_code_by_pk(id: $id) {
+    next_observer {
+      id
+      email
+      name
+    }
+    next_committee {
+      id
+      email
+      name
+    }
+    code
+    expired_at
+    id
+    observer_inquiry {
+      id
+      authority_id
+      pre_observer_id
+      pre_observer {
+        name
+      }
+      authority {
+        authority_name
+      }
+    }
+    committee_inquiry {
+      id
+      pre_committee_id
+      authority_id
+      next_committee {
+        name
+      }
+      authority {
+        authority_name
+      }
+    }
+    committee_id
+    next_committee_id
+    observer_id
+    next_observer_id
+    recommender_committee_inquiries_id
+    recommender_observer_inquiries_id
+  }
+}

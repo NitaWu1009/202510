@@ -1,0 +1,22 @@
+query GetNextCommitteeAttachment(
+  $next_committee_id: uuid!,
+  $type: String!,
+  $audit_year: Int!
+) {
+  next_committee_attachment(
+    where: {
+      next_committee_id: {_eq: $next_committee_id},
+      type: {_eq: $type},
+      audit_year: {_eq: $audit_year}
+    },
+    order_by: {created_at: desc}
+  ) {
+    id
+    next_committee_id
+    type
+    audit_year
+    fname
+    fpath
+    created_at
+  }
+}

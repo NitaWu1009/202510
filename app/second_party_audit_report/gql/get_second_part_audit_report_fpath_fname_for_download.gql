@@ -1,0 +1,12 @@
+query getOnsiteAuditFilesForDownload($report_id: uuid!) {
+  second_party_audit_report(
+    where: {
+      id: { _eq: $report_id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    fname
+    fpath
+  }
+}

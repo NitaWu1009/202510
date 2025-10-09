@@ -1,0 +1,2 @@
+ALTER TABLE recommender_next_observers
+ALTER COLUMN years_of_security_experience TYPE integer USING years_of_security_experience::integer;

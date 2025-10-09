@@ -1,0 +1,22 @@
+query getAuditSession($id: uuid!) {
+  audit_sessions(
+    where: {
+      id: {_eq: $id},
+      is_deleted: {_eq: false},
+    }
+  ) {
+    id
+    on_site_audit_date
+    authority {
+      id
+      email
+      authority_name
+      highter_name
+      central_name
+    }
+    auditor {
+      id
+      email
+    }
+  }
+}

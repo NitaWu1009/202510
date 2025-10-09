@@ -1,0 +1,13 @@
+query getTechnicalInspectionEntriesByAuditSessionId($audit_session_id: uuid!) {
+  technical_inspection_entry(
+    where: {
+      audit_session_id: { _eq: $audit_session_id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    audit_session_id
+    technical_inspection_item_id
+    technical_inspection_suggest
+  }
+}

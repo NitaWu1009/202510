@@ -1,0 +1,13 @@
+# 觀察員第一次得新增一筆觀察員填寫
+mutation createPreAuditByCommittee($object: checklist_entry_insert_input!) {
+  insert_checklist_entry_one(object: $object) {
+    id # 帶入原本的
+    editor_type # 填 observer
+    editor_id # 填 audit_session_next_obsever.id
+    audit_session_document_id # 帶入原本的
+    checklist_record
+    checklist_result
+    checklist_reason
+    checklist_item_id  # 帶入原本的
+  }
+}

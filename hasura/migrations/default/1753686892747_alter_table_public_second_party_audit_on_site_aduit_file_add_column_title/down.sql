@@ -1,0 +1,4 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- alter table "public"."second_party_audit_on_site_aduit_file" add column "title" varchar
+--  null;

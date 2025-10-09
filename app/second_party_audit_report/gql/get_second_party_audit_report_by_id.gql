@@ -1,0 +1,27 @@
+query getSecondPartyAuditReportById($id: uuid!, $authority_ids: [uuid!] = []) {
+  second_party_audit_report_by_pk(id: $id) {
+    id
+    authority_name
+    central_name
+    highter_name
+    type_name
+    year
+    is_second_party_audit
+    ci_domain_type
+    audit_report_management_date
+    audit_authority_id
+    audit_not_conducted_reason
+    fpath
+    fname
+  }
+
+  phrases(where: { code: { _eq: "ci_domain" } }) {
+    id
+    name
+  }
+  
+  authorities(where: { id: { _in: $authority_ids } }) {
+    id
+    authority_name
+  }
+}

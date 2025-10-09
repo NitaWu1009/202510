@@ -1,0 +1,94 @@
+table:
+  name: second_party_audit_contents
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_content
+        - audit_dimension
+        - created_at
+        - id
+        - is_deleted
+        - order_num
+        - second_party_audit_report_id
+        - updated_at
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - audit_content
+        - audit_dimension
+        - created_at
+        - id
+        - is_deleted
+        - order_num
+        - second_party_audit_report_id
+        - updated_at
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - created_at
+        - is_deleted
+        - updated_at
+        - audit_content
+        - id
+        - audit_dimension
+        - second_party_audit_report_id
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - created_at
+        - is_deleted
+        - updated_at
+        - audit_content
+        - id
+        - audit_dimension
+        - second_party_audit_report_id
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - created_at
+        - is_deleted
+        - updated_at
+        - audit_content
+        - id
+        - audit_dimension
+        - second_party_audit_report_id
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - created_at
+        - is_deleted
+        - updated_at
+        - audit_content
+        - id
+        - audit_dimension
+        - second_party_audit_report_id
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""

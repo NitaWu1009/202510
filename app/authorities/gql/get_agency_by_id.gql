@@ -1,0 +1,6 @@
+query getAgencyById($id: uuid!) {
+  phrases(where: {code: {_eq: "agency"}, id: {_eq: $id}, is_active: {_eq: true}}) {
+    id
+    name
+  }
+}

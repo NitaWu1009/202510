@@ -1,0 +1,9 @@
+mutation softDeleteCyberAttackDefenseExerciseManagement($id: uuid!) {
+  update_cyber_attack_defense_exercise_management_by_pk(
+    pk_columns: { id: $id },
+    _set: { is_deleted: true }
+  ) {
+    id
+    is_deleted
+  }
+}

@@ -1,0 +1,27 @@
+query getOnsiteAuditScoreSheet($where: onsite_audit_score_sheet_bool_exp) {
+  onsite_audit_score_sheet(
+    where: $where
+    order_by: {created_at: asc}
+  ) {
+    id
+    note
+    name
+    type_id
+    category_id
+    onsite_audit_score_items {
+      sheet_id
+      max_score
+      id
+      dimension_id
+      content
+    }
+    phrase {
+      name
+    }
+  }
+  total: onsite_audit_score_sheet_aggregate(where: $where) {
+    aggregate {
+      count
+    }
+  }
+}

@@ -1,0 +1,178 @@
+table:
+  name: observations
+  schema: public
+object_relationships:
+  - name: dimension
+    using:
+      manual_configuration:
+        column_mapping:
+          dimension_id: id
+        insertion_order: null
+        remote_table:
+          name: phrases
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - authority_id
+        - begin_year
+        - clothes_size_id
+        - comments
+        - committee_type_id
+        - diet_type_id
+        - dimension_id
+        - division
+        - email
+        - is_educated
+        - job_title
+        - mobile_number
+        - name
+        - observation_train_status_id
+        - phone_number
+        - plate
+        - special_feedback
+        - train_status_updated_at
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - authority_id
+        - begin_year
+        - clothes_size_id
+        - comments
+        - committee_type_id
+        - diet_type_id
+        - dimension_id
+        - division
+        - email
+        - is_educated
+        - job_title
+        - mobile_number
+        - name
+        - observation_train_status_id
+        - phone_number
+        - plate
+        - special_feedback
+        - train_status_updated_at
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - train_status_updated_at
+        - id
+        - email
+        - comments
+        - committee_type_id
+        - deleted_at
+        - division
+        - name
+        - created_at
+        - mobile_number
+        - is_deleted
+        - is_educated
+        - updated_at
+        - dimension_id
+        - authority_id
+        - special_feedback
+        - job_title
+        - clothes_size_id
+        - begin_year
+        - observation_train_status_id
+        - plate
+        - phone_number
+        - diet_type_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - train_status_updated_at
+        - id
+        - email
+        - comments
+        - committee_type_id
+        - deleted_at
+        - division
+        - name
+        - created_at
+        - mobile_number
+        - is_deleted
+        - is_educated
+        - updated_at
+        - dimension_id
+        - authority_id
+        - special_feedback
+        - job_title
+        - clothes_size_id
+        - begin_year
+        - observation_train_status_id
+        - plate
+        - phone_number
+        - diet_type_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - authority_id
+        - begin_year
+        - clothes_size_id
+        - comments
+        - committee_type_id
+        - deleted_at
+        - diet_type_id
+        - dimension_id
+        - division
+        - email
+        - is_deleted
+        - is_educated
+        - job_title
+        - mobile_number
+        - name
+        - observation_train_status_id
+        - phone_number
+        - plate
+        - special_feedback
+        - train_status_updated_at
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_id
+        - begin_year
+        - clothes_size_id
+        - comments
+        - committee_type_id
+        - deleted_at
+        - diet_type_id
+        - dimension_id
+        - division
+        - email
+        - is_deleted
+        - is_educated
+        - job_title
+        - mobile_number
+        - name
+        - observation_train_status_id
+        - phone_number
+        - plate
+        - special_feedback
+        - train_status_updated_at
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

@@ -1,0 +1,33 @@
+mutation upsertAuditAuthoritySurveyStatus($objects: [audit_authority_survey_status_insert_input!]!) {
+  insert_audit_authority_survey_status(
+    objects: $objects
+    on_conflict: {
+      constraint: audit_authority_survey_status_pkey
+      update_columns: [
+        authority_name
+        location
+        department
+        computer_numbers
+        core_system_name
+        admin_access_core_system_location
+        domain_server_location
+        admin_domain_server_access_location
+        is_deleted
+        deleted_at
+      ]
+    }) {
+    affected_rows
+    returning {
+      id
+      audit_session_document_id
+      authority_name
+      location
+      department
+      computer_numbers
+      core_system_name
+      admin_access_core_system_location
+      domain_server_location
+      admin_domain_server_access_location
+    }
+  }
+}

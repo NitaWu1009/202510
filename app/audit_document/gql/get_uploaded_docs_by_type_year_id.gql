@@ -1,0 +1,9 @@
+query getAuditDocumentByTypeYearId($id: uuid!, $type: String!, $year: Int!) {
+  audit_document_mgmt(where: { code: { _eq: $type }, year: { _eq: $year } }) {
+    audit_documents(where: { id: { _eq: $id }}, order_by: {updated_at: desc}) {
+      id
+      fname
+      fpath
+    }
+  }
+}

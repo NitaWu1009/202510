@@ -1,0 +1,121 @@
+table:
+  name: user
+  schema: public
+object_relationships:
+  - name: authority
+    using:
+      foreign_key_constraint_on: authority_id
+array_relationships:
+  - name: user_roles
+    using:
+      foreign_key_constraint_on:
+        column: user_id
+        table:
+          name: user_role
+          schema: public
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - authority_id
+        - created_at
+        - email
+        - id
+        - is_active
+        - is_admin
+        - last_login_at
+        - nickname
+        - phone_number
+        - type
+        - updated_at
+        - username
+      filter: {}
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_id
+        - created_at
+        - email
+        - id
+        - is_active
+        - is_admin
+        - last_login_at
+        - nickname
+        - phone_number
+        - type
+        - updated_at
+        - username
+      filter:
+        _or:
+          - id:
+              _eq: X-Hasura-User-Id
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: user-management-all-all
+      allow_aggregations: true
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - authority_id
+        - is_active
+        - nickname
+        - phone_number
+        - username
+      filter: {}
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_id
+        - email
+        - is_active
+        - nickname
+        - phone_number
+      filter:
+        _or:
+          - id:
+              _eq: X-Hasura-User-Id
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: user-management-all-all
+      check: null
+delete_permissions:
+  - role: super_user
+    permission:
+      filter: {}
+    comment: ""
+  - role: user
+    permission:
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: user-management-all-all
+          - is_admin:
+              _eq: false
+    comment: ""

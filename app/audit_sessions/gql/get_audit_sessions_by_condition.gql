@@ -1,0 +1,52 @@
+query getAuditSessionsByCondition($where: audit_sessions_bool_exp = {}) {
+  audit_sessions(where: $where) {
+    id
+    authority {
+      authority_name
+    }
+    ci_audit_date
+    ci_domain {
+      name
+    }
+    on_site_audit_date
+    tech_audit_end_date
+    tech_audit_start_date
+    audit_group {
+      name
+    }
+    is_industry_control
+    is_tech_inspection
+    audit_category {
+      name
+    }
+    audit_method {
+      name
+    }
+    audit_leader {
+      name
+    }
+    auditor {
+      name
+    }
+    meet_addr_road
+    meet_addr_dist
+    meet_addr_city
+    audit_status {
+      name
+    }
+    audit_session_next_observers {
+      next_observer {
+        name
+        is_deleted
+      }
+      is_deleted
+    }
+    audit_session_next_committees {
+      next_committee {
+        name
+        is_deleted
+      }
+      is_deleted
+    }
+  }
+}

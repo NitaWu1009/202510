@@ -1,0 +1,20 @@
+table:
+  name: user_perm
+  schema: public
+select_permissions:
+  - role: super
+    permission:
+      columns:
+        - perm_code
+        - user_id
+      filter: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - perm_code
+        - user_id
+      filter:
+        user_id:
+          _eq: X-Hasura-User-Id
+    comment: ""

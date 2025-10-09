@@ -1,0 +1,129 @@
+table:
+  name: audit_process_management_improvement_entry
+  schema: public
+object_relationships:
+  - name: audit_process_management_status
+    using:
+      foreign_key_constraint_on: audit_process_management_status_id
+  - name: audit_report_generator
+    using:
+      manual_configuration:
+        column_mapping:
+          document_entry_id: id
+        insertion_order: null
+        remote_table:
+          name: audit_report_generator
+          schema: public
+array_relationships:
+  - name: audit_process_management_improvement_entry_reviews
+    using:
+      foreign_key_constraint_on:
+        column: audit_process_management_improvement_entry_id
+        table:
+          name: audit_process_management_improvement_entry_review
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_execution_description
+        - audit_improve_reason
+        - audit_improve_schedule_date
+        - audit_process_management_status_id
+        - audit_proof_material
+        - audit_process_management_task_id
+        - document_entry_id
+        - document_entry_type
+        - id
+        - self_evaluation
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - audit_execution_description
+        - audit_improve_reason
+        - audit_improve_schedule_date
+        - audit_process_management_status_id
+        - audit_proof_material
+        - audit_process_management_task_id
+        - document_entry_id
+        - document_entry_type
+        - self_evaluation
+        - id
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - is_deleted
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - audit_proof_material
+        - audit_execution_description
+        - audit_improve_schedule_date
+        - audit_improve_reason
+        - audit_process_management_task_id
+        - document_entry_id
+        - document_entry_type
+        - audit_process_management_status_id
+        - self_evaluation
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audit_execution_description
+        - audit_improve_reason
+        - audit_improve_schedule_date
+        - audit_process_management_status_id
+        - audit_proof_material
+        - audit_process_management_task_id
+        - created_at
+        - deleted_at
+        - document_entry_id
+        - document_entry_type
+        - id
+        - is_deleted
+        - self_evaluation
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - audit_execution_description
+        - audit_improve_reason
+        - audit_improve_schedule_date
+        - audit_proof_material
+        - deleted_at
+        - is_deleted
+        - self_evaluation
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audit_execution_description
+        - audit_improve_reason
+        - audit_improve_schedule_date
+        - audit_proof_material
+        - deleted_at
+        - is_deleted
+        - self_evaluation
+      filter:
+        is_deleted:
+          _eq: false
+      check: {}
+    comment: ""

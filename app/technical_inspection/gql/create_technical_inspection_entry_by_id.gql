@@ -1,0 +1,5 @@
+mutation createTechnicalInspectionEntryById ($object: technical_inspection_entry_insert_input!) {
+  insert_technical_inspection_entry_one(object: $object) {
+    technical_inspection_suggest
+  }
+}

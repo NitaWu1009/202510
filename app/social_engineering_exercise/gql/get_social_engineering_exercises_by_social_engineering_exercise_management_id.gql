@@ -1,0 +1,39 @@
+query getSocialEngineeringExercisesBySocialEngineeringExerciseManagementId($social_engineering_exercise_management_id: uuid!) {
+  social_engineering_exercise(
+    where: {
+      social_engineering_exercise_management_id: { _eq: $social_engineering_exercise_management_id }
+      is_deleted: { _eq: false }
+    },
+    order_by: [{created_at: asc}]
+  ) {
+    id
+    social_engineering_exercise_management_id
+    exercise_overview
+    social_engineering_exercise_start_date
+    social_engineering_exercise_end_date
+    exercise_criteria
+    group_a_count
+    group_b_count
+    group_c_count
+    group_d_count
+    exercise_review
+    exercise_additional_suggestion
+    fill_status
+    exercise_attachment_description
+    social_engineering_exercise_attachments(where: {is_deleted: { _eq: false }}){
+      id
+      fname
+      fpath
+    }
+    user {
+      id
+      username
+      nickname
+      email
+      phone_number
+    }
+    updated_at
+    editor_id
+    editor_type
+  }
+}

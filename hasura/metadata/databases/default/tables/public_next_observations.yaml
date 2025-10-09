@@ -1,0 +1,243 @@
+table:
+  name: next_observations
+  schema: public
+object_relationships:
+  - name: dimension
+    using:
+      foreign_key_constraint_on: dimension_id
+  - name: observation
+    using:
+      foreign_key_constraint_on: observation_id
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - authority_id
+        - begin_year
+        - clothes_size_id
+        - comments
+        - committee_type_id
+        - diet_type_id
+        - dimension_id
+        - division
+        - email
+        - is_agree
+        - is_ai_recommend
+        - is_educated
+        - is_selected
+        - job_title
+        - mobile_number
+        - name
+        - observation_id
+        - observation_train_status_id
+        - phone_number
+        - plate
+        - special_feedback
+        - train_status_updated_at
+        - updated_by
+        - year
+    comment: ""
+  - role: user
+    permission:
+      check:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: observer-management-all-all
+          - is_deleted:
+              _eq: false
+      columns:
+        - authority_id
+        - begin_year
+        - clothes_size_id
+        - comments
+        - committee_type_id
+        - diet_type_id
+        - dimension_id
+        - division
+        - email
+        - is_agree
+        - is_ai_recommend
+        - is_educated
+        - is_selected
+        - job_title
+        - mobile_number
+        - name
+        - observation_id
+        - observation_train_status_id
+        - phone_number
+        - plate
+        - special_feedback
+        - train_status_updated_at
+        - updated_by
+        - year
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - email
+        - comments
+        - committee_type_id
+        - deleted_at
+        - division
+        - authority_id
+        - name
+        - year
+        - created_at
+        - mobile_number
+        - is_selected
+        - is_deleted
+        - is_educated
+        - is_agree
+        - is_ai_recommend
+        - updated_at
+        - updated_by
+        - dimension_id
+        - special_feedback
+        - job_title
+        - clothes_size_id
+        - observation_id
+        - begin_year
+        - observation_train_status_id
+        - train_status_updated_at
+        - plate
+        - phone_number
+        - diet_type_id
+      filter:
+        is_deleted:
+          _eq: false
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - email
+        - comments
+        - committee_type_id
+        - deleted_at
+        - division
+        - authority_id
+        - name
+        - year
+        - created_at
+        - mobile_number
+        - is_selected
+        - is_deleted
+        - is_educated
+        - is_agree
+        - is_ai_recommend
+        - updated_at
+        - updated_by
+        - dimension_id
+        - special_feedback
+        - job_title
+        - clothes_size_id
+        - observation_id
+        - begin_year
+        - observation_train_status_id
+        - train_status_updated_at
+        - plate
+        - phone_number
+        - diet_type_id
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - observer-management-all-all
+                        - audit-session-management-all-all
+          - is_deleted:
+              _eq: false
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - begin_year
+        - clothes_size_id
+        - comments
+        - committee_type_id
+        - diet_type_id
+        - dimension_id
+        - division
+        - email
+        - is_agree
+        - is_ai_recommend
+        - is_educated
+        - is_selected
+        - job_title
+        - mobile_number
+        - name
+        - observation_train_status_id
+        - phone_number
+        - plate
+        - special_feedback
+        - train_status_updated_at
+        - updated_by
+        - year
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - begin_year
+        - clothes_size_id
+        - comments
+        - committee_type_id
+        - deleted_at
+        - diet_type_id
+        - dimension_id
+        - division
+        - email
+        - is_agree
+        - is_ai_recommend
+        - is_deleted
+        - is_educated
+        - is_selected
+        - job_title
+        - mobile_number
+        - name
+        - phone_number
+        - plate
+        - special_feedback
+        - train_status_updated_at
+        - updated_by
+        - year
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: observer-management-all-all
+          - is_deleted:
+              _eq: false
+      check: null
+    comment: ""

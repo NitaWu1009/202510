@@ -1,0 +1,15 @@
+# 取得對應稽核場次 該所有使用者行前通知填寫的紀錄
+query getAllAuditSessionDocumentEditorFillStatus($audit_session_id: uuid!, $editor_type: String!) {
+  audit_session_document_editor_fill_status(
+    where: {
+      audit_session_id: { _eq: $audit_session_id }
+      editor_type: { _eq: $editor_type }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    editor_id
+    editor_type
+    fill_status
+  }
+}

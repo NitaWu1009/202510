@@ -1,0 +1,5 @@
+query getSessionByConditions($where: audit_sessions_bool_exp = {}) {
+  audit_sessions(where: $where) {
+    id
+  }
+}

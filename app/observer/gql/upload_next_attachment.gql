@@ -1,0 +1,12 @@
+mutation InsertNextObserverAttachment($object: next_observer_attachment_insert_input!) {
+  insert_next_observer_attachment_one(object: $object) {
+    id
+    next_observers_id
+    fname
+    fpath
+    type
+    audit_year
+    created_at
+    updated_at
+  }
+}

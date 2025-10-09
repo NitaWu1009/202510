@@ -1,0 +1,42 @@
+query getAuditProcessManagementTasks($limit: Int!, $offset: Int!, $where: audit_process_management_task_bool_exp!, $order_by: [audit_process_management_task_order_by!]) {
+  audit_process_management_task(where: $where, order_by: $order_by, offset: $offset, limit: $limit) {
+    id  # 管考作業id
+    year # 年度
+    audit_date # 管考日期
+    fill_date_from # 填寫日期起
+    fill_date_to # 填寫日期迄
+    on_site_audit_date # 稽核日期(場次時間)
+    authority_id # 機關 id
+    authority_name # 機關名稱
+    highter_name # 上一級機關名稱
+    higher_oid # 上一級機關 did
+    central_name # 中央機關名稱
+    central_oid # 中央機關 did
+    property_name # 受稽機關屬性
+    audit_method # 稽核方式
+    authority_oid # 機關名稱 oid
+    security_level # 資通安全責任等級
+    audit_category # 稽核類型
+    audit_session_id # 稽核場次 id
+    audit_process_management_status_id # 管考作業狀態 id
+    num_of_keep_trace # 持續追蹤
+    num_of_not_filled # 未填寫
+    num_of_filled # 完成
+    authority_note # 對機關註解
+    authority_type_name # 機關屬性(資安法) - 主選項 (公務機關/特定非公務機關) -> authority.type_name
+    audit_process_management_status {
+      audited_superior_agency_review_status # 受稽上級機關審核狀態: 0-未收到審核 1-填寫中 2-已審核 3-審核退回
+      audited_competent_authority_review_status # 受稽主管機關審核狀態: 0-未收到審核 1-填寫中 2-已審核 3-審核退回
+      audited_process_status # 稽核管考狀態: 0-填寫中 1-上級機關審核中 2-主管機關審核中 3-審核完成 4-上級幾管審核退回 5-主管機關審核退回
+      admin_submit_date # 管理員送出日期
+      audited_agency_submit_date # 受稽機關送出日期
+      audited_superior_agency_submit_date # 受稽上級機關送出日期
+      audited_competent_authority_submit_date # 受稽主管機關送出日期
+    } # 管考作業狀態
+  }
+  audit_process_management_task_aggregate(where: $where) {
+    aggregate {
+      count
+    }
+  }
+}

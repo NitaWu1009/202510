@@ -1,0 +1,22 @@
+mutation upsertOberverScore(
+  $objects: [observer_score_insert_input!]!
+) {
+  insert_observer_score(
+    objects: $objects
+    on_conflict: {
+      constraint: observer_score_pkey
+      update_columns: [
+        score
+      ]
+    }
+  ) {
+    affected_rows
+    returning {
+      id
+      audit_session_id
+      next_observer_id
+      next_committee_id
+      score
+    }
+  }
+}

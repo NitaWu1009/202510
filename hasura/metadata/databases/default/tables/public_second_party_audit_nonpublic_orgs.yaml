@@ -1,0 +1,116 @@
+table:
+  name: second_party_audit_nonpublic_orgs
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - id
+        - created_at
+        - is_deleted
+        - improvement_completed
+        - updated_at
+        - authority_id
+        - authority_name
+        - audit_end_date
+        - audit_start_date
+        - second_party_audit_report_id
+        - managed_identity
+        - info_security_duty_level
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - id
+        - created_at
+        - is_deleted
+        - improvement_completed
+        - updated_at
+        - authority_id
+        - authority_name
+        - audit_end_date
+        - audit_start_date
+        - second_party_audit_report_id
+        - managed_identity
+        - info_security_duty_level
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - created_at
+        - is_deleted
+        - improvement_completed
+        - updated_at
+        - authority_id
+        - authority_name
+        - audit_end_date
+        - audit_start_date
+        - second_party_audit_report_id
+        - managed_identity
+        - info_security_duty_level
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - created_at
+        - is_deleted
+        - improvement_completed
+        - updated_at
+        - authority_id
+        - authority_name
+        - audit_end_date
+        - audit_start_date
+        - second_party_audit_report_id
+        - managed_identity
+        - info_security_duty_level
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - audit_end_date
+        - audit_start_date
+        - authority_id
+        - authority_name
+        - id
+        - improvement_completed
+        - info_security_duty_level
+        - is_deleted
+        - managed_identity
+        - second_party_audit_report_id
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - audit_end_date
+        - audit_start_date
+        - authority_id
+        - authority_name
+        - id
+        - improvement_completed
+        - info_security_duty_level
+        - is_deleted
+        - managed_identity
+        - second_party_audit_report_id
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""

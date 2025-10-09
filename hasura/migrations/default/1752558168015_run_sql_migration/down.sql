@@ -1,0 +1,5 @@
+-- Could not auto-generate a down migration.
+-- Please write an appropriate down migration for the SQL below:
+-- ALTER TABLE public.cyber_attack_defense_exercise_agency_ipv4
+-- ADD CONSTRAINT cade_agency_ipv4_management_id_order_num_key
+-- UNIQUE (cyber_attack_defense_exercise_management_id, order_num);

@@ -1,0 +1,122 @@
+table:
+  name: phrases
+  schema: public
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - id
+        - code
+        - updated_at
+        - name
+        - updated_by
+        - created_at
+        - is_active
+        - order
+      filter: {}
+    comment: ""
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - id
+        - code
+        - updated_at
+        - name
+        - updated_by
+        - created_at
+        - is_active
+        - order
+      filter: {}
+    comment: ""
+  - role: committee_recommended
+    permission:
+      columns:
+        - id
+        - code
+        - updated_at
+        - name
+        - updated_by
+        - created_at
+        - is_active
+        - order
+      filter: {}
+    comment: ""
+  - role: committee_recommender
+    permission:
+      columns:
+        - id
+        - code
+        - updated_at
+        - name
+        - updated_by
+        - created_at
+        - is_active
+        - order
+      filter: {}
+    comment: ""
+  - role: guest_onsite_audit
+    permission:
+      columns:
+        - id
+        - code
+        - updated_at
+        - name
+        - updated_by
+        - created_at
+        - is_active
+        - order
+      filter: {}
+    comment: ""
+  - role: observer_onsite_audit
+    permission:
+      columns:
+        - id
+        - code
+        - updated_at
+        - name
+        - updated_by
+        - created_at
+        - is_active
+        - order
+      filter: {}
+    comment: ""
+  - role: observer_recommended
+    permission:
+      columns:
+        - id
+        - code
+        - updated_at
+        - name
+        - updated_by
+        - created_at
+        - is_active
+        - order
+      filter: {}
+    comment: ""
+  - role: observer_recommender
+    permission:
+      columns:
+        - id
+        - code
+        - updated_at
+        - name
+        - updated_by
+        - created_at
+        - is_active
+        - order
+      filter: {}
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - code
+        - updated_at
+        - name
+        - updated_by
+        - created_at
+        - is_active
+        - order
+      filter: {}
+    comment: ""

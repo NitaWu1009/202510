@@ -1,0 +1,97 @@
+table:
+  name: audit_session_notification_attachments
+  schema: public
+object_relationships:
+  - name: audit_session_document
+    using:
+      foreign_key_constraint_on: audit_session_document_id
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - audit_session_document_id
+        - fname
+        - fpath
+        - id
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - audit_session_document_id
+        - fname
+        - fpath
+        - id
+    comment: ""
+select_permissions:
+  - role: committee_onsite_audit
+    permission:
+      columns:
+        - audit_session_document_id
+        - fname
+        - id
+      filter:
+        _and:
+          - is_deleted:
+              _eq: false
+          - audit_session_document:
+              audit_session_id:
+                _eq: X-Hasura-Audit-Session-Id
+      allow_aggregations: true
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - is_deleted
+        - fname
+        - fpath
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - audit_session_document_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - is_deleted
+        - fname
+        - fpath
+        - created_at
+        - deleted_at
+        - updated_at
+        - id
+        - audit_session_document_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - deleted_at
+        - fname
+        - fpath
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - deleted_at
+        - fname
+        - fpath
+        - is_deleted
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""

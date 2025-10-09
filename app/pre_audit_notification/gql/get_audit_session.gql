@@ -1,0 +1,11 @@
+query getAuditSession($id: uuid!) {
+  audit_sessions_by_pk(id: $id) {
+    id
+    on_site_audit_date
+    notify_status
+    authority {
+      id
+      email
+    }
+  }
+}

@@ -1,0 +1,9 @@
+comment on column "public"."audit_process_management_improvement_entry"."document_entry_type" is E'稽核發現文件類型';
+comment on column "public"."audit_process_management_improvement_entry"."document_entry_id" is E'稽核發現文件id';
+comment on column "public"."audit_process_management_improvement_entry"."audit_session_id" is E'稽核場次id';
+comment on column "public"."audit_process_management_improvement_entry"."audit_process_management_task_id" is E'管考作業id';
+comment on column "public"."audit_process_management_improvement_entry"."audit_improve_reason" is E'發生原因';
+comment on column "public"."audit_process_management_improvement_entry"."audit_execution_description" is E'因應作為辦理情形';
+comment on column "public"."audit_process_management_improvement_entry"."audit_proof_material" is E'佐證資料';
+comment on column "public"."audit_process_management_improvement_entry"."audit_improve_schedule_date" is E'時程規劃日期';
+comment on column "public"."audit_process_management_improvement_entry"."self_evaluation" is E'自評';

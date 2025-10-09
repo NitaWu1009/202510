@@ -1,0 +1,1 @@
+alter table "public"."checklist" add constraint "checklist_category_check" check (CHECK (category_id::text = ANY (ARRAY['gov'::character varying::text, 'non_gov'::character varying::text, 'ind_control'::character varying::text])));

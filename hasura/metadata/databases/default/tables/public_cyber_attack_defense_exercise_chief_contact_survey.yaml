@@ -1,0 +1,108 @@
+table:
+  name: cyber_attack_defense_exercise_chief_contact_survey
+  schema: public
+array_relationships:
+  - name: cyber_attack_defense_exercise_chief_contact_persons
+    using:
+      foreign_key_constraint_on:
+        column: cyber_attack_defense_exercise_chief_contact_survey_id
+        table:
+          name: cyber_attack_defense_exercise_chief_contact_persons
+          schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - authority_name
+        - cyber_attack_defense_exercise_management_id
+        - editor
+        - editor_contact_phone
+        - is_deleted
+        - mail_server
+        - secondary_contact_name
+        - secondary_contact_phone
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - authority_name
+        - cyber_attack_defense_exercise_management_id
+        - editor
+        - editor_contact_phone
+        - is_deleted
+        - mail_server
+        - secondary_contact_name
+        - secondary_contact_phone
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - editor
+        - editor_contact_phone
+        - created_at
+        - is_deleted
+        - updated_at
+        - authority_name
+        - mail_server
+        - secondary_contact_name
+        - secondary_contact_phone
+        - cyber_attack_defense_exercise_management_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - editor
+        - editor_contact_phone
+        - created_at
+        - is_deleted
+        - updated_at
+        - authority_name
+        - mail_server
+        - secondary_contact_name
+        - secondary_contact_phone
+        - cyber_attack_defense_exercise_management_id
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - authority_name
+        - cyber_attack_defense_exercise_management_id
+        - editor
+        - editor_contact_phone
+        - is_deleted
+        - mail_server
+        - secondary_contact_name
+        - secondary_contact_phone
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - authority_name
+        - cyber_attack_defense_exercise_management_id
+        - editor
+        - editor_contact_phone
+        - is_deleted
+        - mail_server
+        - secondary_contact_name
+        - secondary_contact_phone
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""

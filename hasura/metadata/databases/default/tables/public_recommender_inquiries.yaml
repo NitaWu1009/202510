@@ -1,0 +1,125 @@
+table:
+  name: recommender_inquiries
+  schema: public
+object_relationships:
+  - name: authority
+    using:
+      foreign_key_constraint_on: authority_id
+  - name: pre_observer
+    using:
+      foreign_key_constraint_on: pre_observer_id
+array_relationships:
+  - name: inquiry_access_codes
+    using:
+      foreign_key_constraint_on:
+        column: recommender_observer_inquiries_id
+        table:
+          name: inquiry_access_code
+          schema: public
+select_permissions:
+  - role: committee_pre_survey
+    permission:
+      columns:
+        - year
+        - created_at
+        - pre_observer_id
+        - authority_id
+        - is_replied
+        - updated_at
+        - updated_by
+        - id
+      filter: {}
+    comment: ""
+  - role: observer_recommender
+    permission:
+      columns:
+        - year
+        - created_at
+        - pre_observer_id
+        - authority_id
+        - is_replied
+        - updated_at
+        - updated_by
+        - id
+      filter:
+        id:
+          _eq: X-Hasura-Inquiry-Id
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - year
+        - created_at
+        - pre_observer_id
+        - authority_id
+        - is_replied
+        - updated_at
+        - updated_by
+        - id
+      filter: {}
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - pre_observer_id
+        - authority_id
+        - is_replied
+        - year
+        - created_at
+        - updated_at
+        - updated_by
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: observer-management-all-all
+      allow_aggregations: true
+update_permissions:
+  - role: observer_recommender
+    permission:
+      columns:
+        - is_replied
+      filter:
+        id:
+          _eq: X-Hasura-Inquiry-Id
+      check: null
+      set:
+        updated_by: x-hasura-Username
+    comment: ""
+  - role: super_user
+    permission:
+      columns:
+        - is_replied
+      filter: {}
+      check: null
+      set:
+        updated_by: x-hasura-Username
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - is_replied
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _eq: observer-management-all-all
+      check: {}
+      set:
+        updated_by: x-hasura-Username

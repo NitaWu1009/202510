@@ -1,0 +1,2 @@
+CREATE TABLE "public"."mail_schedule_jobs" ("id" uuid NOT NULL DEFAULT gen_random_uuid(), "audit_session_id" uuid NOT NULL, "date" date NOT NULL, "status" varchar NOT NULL DEFAULT 'pending', "type" varchar NOT NULL, "payload" json NOT NULL DEFAULT json_build_object(), "created_at" timestamptz NOT NULL DEFAULT now(), "updated_at" timestamptz NOT NULL DEFAULT now(), PRIMARY KEY ("id") , UNIQUE ("id"));COMMENT ON TABLE "public"."mail_schedule_jobs" IS E'稽催信 jobs';
+CREATE EXTENSION IF NOT EXISTS pgcrypto;

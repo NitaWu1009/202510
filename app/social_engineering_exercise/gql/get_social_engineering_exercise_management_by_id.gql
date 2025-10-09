@@ -1,0 +1,16 @@
+query getSocialEngineeringExerciseManagementById($id: uuid!) {
+  social_engineering_exercise_management(
+    where: {
+      id: { _eq: $id }
+      is_deleted: { _eq: false}
+    }
+  ) {
+    id
+    social_engineering_year
+    authority_id
+    authority_name
+    expected_fill_count
+    fill_start_date
+    fill_end_date
+  }
+}

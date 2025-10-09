@@ -1,0 +1,11 @@
+query getChecklistTitles($topic_ids: [uuid!]!) {
+  checklist_topic(
+    where: {
+      id: { _in: $topic_ids },
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    title
+  }
+}

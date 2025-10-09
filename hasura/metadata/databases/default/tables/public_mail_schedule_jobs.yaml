@@ -1,0 +1,3 @@
+table:
+  name: mail_schedule_jobs
+  schema: public

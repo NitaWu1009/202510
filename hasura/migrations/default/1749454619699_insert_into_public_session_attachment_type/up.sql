@@ -1,0 +1,1 @@
+INSERT INTO "public"."session_attachment_type"("id", "name", "created_at", "updated_at") VALUES (E'4be95457-6e4a-4cc3-8401-f2ec3ab24f97', E'稽核報告', E'2025-06-09T07:36:59.610093+00:00', E'2025-06-09T07:36:59.610093+00:00');

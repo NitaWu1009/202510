@@ -1,0 +1,10 @@
+mutation deleteAuditSessionAgencyContactById($id: uuid!, $set: audit_session_agencies_set_input!) {
+  update_audit_session_agencies_by_pk(pk_columns: {id: $id}, _set: $set) {
+    id
+    name
+    email
+    phone_number
+    is_deleted
+    updated_at
+  }
+}

@@ -1,0 +1,21 @@
+mutation editChiefContactSurvey($object: cyber_attack_defense_exercise_chief_contact_survey_insert_input!) {
+  insert_cyber_attack_defense_exercise_chief_contact_survey(
+    objects: [$object],
+    on_conflict: {
+      constraint: cyber_attack_defense_exercise_chief_contact_survey_cyber_attack,
+      update_columns: [
+        authority_name,
+        editor,
+        editor_contact_phone,
+        secondary_contact_name,
+        secondary_contact_phone,
+        mail_server,
+        is_deleted
+      ]
+    }
+  ) {
+    returning {
+      id
+    }
+  }
+}

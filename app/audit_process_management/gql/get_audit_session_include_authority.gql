@@ -1,0 +1,51 @@
+# 管考作業 > 新增 > 選擇機關
+query getAuditSessionsIncludeAuthority(
+  $limit: Int!,
+  $offset: Int!,
+  $order_by: [audit_sessions_order_by!],
+  $property_name: String!
+) {
+  audit_sessions(
+    limit: $limit,
+    offset: $offset,
+    order_by: $order_by,
+    where: {
+      phrase: {
+        code: { _eq: "audit_session_status" },
+        name: { _neq: "已辦畢" }
+      },
+      is_deleted: { _eq: false },
+      authority: {
+        property_name: { _eq: $property_name }
+      }
+    }
+  ) {
+    id
+    on_site_audit_date
+    audit_status {
+      code
+      name
+    }
+    authority {
+      id
+      authority_name
+      highter_name
+      central_name
+      property_name
+    }
+  }
+  audit_sessions_aggregate(where: {
+    phrase: {
+      code: { _eq: "audit_session_status" },
+      name: { _neq: "已辦畢" }
+    },
+    is_deleted: { _eq: false },
+    authority: {
+      property_name: { _eq: $property_name }
+    }
+  }) {
+    aggregate {
+      count
+    }
+  }
+}

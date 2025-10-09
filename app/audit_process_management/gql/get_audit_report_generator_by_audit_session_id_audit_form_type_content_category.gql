@@ -1,0 +1,37 @@
+# 稽核管考 > 改善事項 和 法遵符合情形
+query getAuditReportGeneratorByAuditSessionIdAuditFormTypeContentCategory(
+  $audit_session_id: uuid!,
+  $audit_form_type: String!,
+  $content_category: Boolean,
+) {
+  audit_report_generator(
+    where: {
+      is_deleted: { _eq: false },
+      content_category: { _eq: $content_category},
+      audit_session_id: { _eq: $audit_session_id},
+      audit_form_type: { _eq: $audit_form_type},
+    }
+  ) {
+    id
+    content_category # 改善項目 - 分類 true-法遵符合情形 false-待改善事項
+    final_content # 改善項目 - corrections_content優先，沒有則取 content
+    phrase_name # 構面名稱
+    audit_form_type # 文件類型
+    audit_form_category # 稽核管考 > 改善事項 > 分類名稱
+    audit_process_management_improvement_entries(where: { is_deleted: {_eq: false }}, order_by: {created_at: desc}, limit: 1){
+      id
+      audit_improve_reason # 發生原因
+      audit_execution_description # 因應作為辦理情形
+      audit_proof_material # 佐證資料
+      audit_improve_schedule_date # 時程規劃日期
+      self_evaluation # 自評
+      audit_process_management_status_id # 管考狀態 id
+      audit_process_management_improvement_entry_reviews (where: { is_deleted: {_eq:false}}){
+        id
+        reviewer_type # 分為 higher_authority, central_authority
+        review_status # true: 同意 or false: 不同意
+        review_note # 審核備注
+      }
+    }
+  }
+}

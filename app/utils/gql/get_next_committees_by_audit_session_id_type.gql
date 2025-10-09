@@ -1,0 +1,30 @@
+# 取得參加稽核場次的所有委員 or 觀摩人員
+query getNextCommitteesByAuditSessionIdAndType($audit_session_id: uuid!, $type: String) {
+  audit_sessions(
+    where: {
+      id: { _eq: $audit_session_id }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    id
+    audit_session_next_committees (
+      where: {
+        type: {_eq: $type},
+        is_selected: {_eq: true},
+        is_deleted: {_eq: false}
+      }
+      order_by: { next_committee: { name: asc } }  # 依委員姓名由小到大排序
+    ) {
+      id # 寄信的 audit_session_next_committee_id
+      next_committee {
+        id # next_committee_id
+        name # 稽核委員姓名
+        email # 稽核委員寄信 mail
+        dimension {
+          id
+          name
+        }
+      }
+    }
+  }
+}

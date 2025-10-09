@@ -1,0 +1,10 @@
+comment on column "public"."audit_process_management_task_agencies"."audit_process_management_task_id" is E'管考作業id';
+comment on column "public"."audit_process_management_task_agencies"."authority_id" is E'稽核機關id';
+comment on column "public"."audit_process_management_task_agencies"."name" is E'機關聯絡人名稱';
+comment on column "public"."audit_process_management_task_agencies"."email" is E'機關聯絡人信箱';
+comment on column "public"."audit_process_management_task_agencies"."type" is E'機關類型 ex: authiorty-填寫機關、higher_authiorty-上級機關、central_authiorty-主管機關';
+comment on column "public"."audit_process_management_task_agencies"."concat_id" is E'已有的聯絡人id';
+comment on column "public"."audit_process_management_task_agencies"."created_at" is E'建立時間';
+comment on column "public"."audit_process_management_task_agencies"."updated_at" is E'更新時間';
+comment on column "public"."audit_process_management_task_agencies"."deleted_at" is E'軟刪除時間';
+comment on column "public"."audit_process_management_task_agencies"."is_deleted" is E'是否軟刪除';

@@ -1,0 +1,5 @@
+query getSecondPartyAuditFilePath($id: uuid!) {
+  second_party_audit_report(where: {id: {_eq: $id}}) {
+    fpath
+  }
+}

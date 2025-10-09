@@ -1,0 +1,6 @@
+mutation MyMutation($expire_at: timestamptz!, $text: String!) {
+  insert_captcha_codes_one(object: {expire_at: $expire_at, text: $text}) {
+    id
+    text
+  }
+}

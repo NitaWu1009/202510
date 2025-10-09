@@ -1,0 +1,16 @@
+# 取得 mail schedule jobs
+query getMailScheduleJobsByDateStatus($date: date!, $status: String!) {
+  mail_schedule_jobs(
+    where: {
+      date: { _lte: $date }
+      status: { _eq: $status }
+    }
+  ) {
+      id
+      date
+      status
+      type
+      payload
+      resource_id
+    }
+}

@@ -1,0 +1,5 @@
+query checkChecklistExists($type_id: uuid!, $category_id: uuid!) {
+  checklist(where: {is_deleted: {_eq: false}, type_id: {_eq: $type_id}, category_id: {_eq: $category_id}}) {
+    id
+  }
+}

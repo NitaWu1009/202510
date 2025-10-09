@@ -1,0 +1,15 @@
+mutation UpdateNextObserverAttachment($id: uuid!, $fname: String!, $fpath: String!) {
+  update_next_observer_attachment_by_pk(
+    pk_columns: { id: $id }
+    _set: { fname: $fname, fpath: $fpath, updated_at: "now()" }
+  ) {
+    id
+    next_observers_id
+    fname
+    fpath
+    type
+    audit_year
+    created_at
+    updated_at
+  }
+}

@@ -1,0 +1,82 @@
+table:
+  name: cyber_attack_defense_exercise_agency_ipv6
+  schema: public
+insert_permissions:
+  - role: super_user
+    permission:
+      check: {}
+      columns:
+        - cyber_attack_defense_exercise_management_id
+        - ip_end
+        - ip_start
+        - is_deleted
+        - order_num
+    comment: ""
+  - role: user
+    permission:
+      check: {}
+      columns:
+        - cyber_attack_defense_exercise_management_id
+        - ip_end
+        - ip_start
+        - is_deleted
+        - order_num
+    comment: ""
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - id
+        - created_at
+        - is_deleted
+        - updated_at
+        - ip_end
+        - cyber_attack_defense_exercise_management_id
+        - ip_start
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - id
+        - created_at
+        - is_deleted
+        - updated_at
+        - ip_end
+        - cyber_attack_defense_exercise_management_id
+        - ip_start
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - cyber_attack_defense_exercise_management_id
+        - ip_end
+        - ip_start
+        - is_deleted
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - cyber_attack_defense_exercise_management_id
+        - ip_end
+        - ip_start
+        - is_deleted
+        - order_num
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""

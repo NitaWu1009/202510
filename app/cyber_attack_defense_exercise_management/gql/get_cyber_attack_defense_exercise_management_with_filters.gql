@@ -1,0 +1,15 @@
+query getCyberAttackDefenseExerciseManagementWithFilters($where: cyber_attack_defense_exercise_management_bool_exp) {
+  cyber_attack_defense_exercise_management(where: $where, order_by: {created_at: desc}) {
+    id
+    year
+    authority_name
+    type_name
+    fill_status
+    fill_start_date
+    fill_end_date
+    mail_sent_at
+    last_submit_at
+    exercise_type
+    is_deleted
+  }
+}

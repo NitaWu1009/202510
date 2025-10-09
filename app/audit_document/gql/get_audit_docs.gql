@@ -1,0 +1,16 @@
+query getAuditDocuments($year: Int!, $type: String!) {
+  audit_document_mgmt(
+    where: {
+      year: { _eq: $year }
+      code: { _eq: $type }
+      is_deleted: { _eq: false }
+    }
+  ) {
+    audit_documents {
+      id
+      fpath
+      fname
+      is_deleted
+    }
+  }
+}

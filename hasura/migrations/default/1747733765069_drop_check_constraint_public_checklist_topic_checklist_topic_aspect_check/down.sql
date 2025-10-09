@@ -1,0 +1,1 @@
+alter table "public"."checklist_topic" add constraint "checklist_topic_aspect_check" check (CHECK (aspect::text = ANY (ARRAY['strategy'::character varying, 'management'::character varying, 'technology'::character varying]::text[])));

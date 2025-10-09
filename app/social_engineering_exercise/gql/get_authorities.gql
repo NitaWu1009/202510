@@ -1,0 +1,7 @@
+query getAuthorities{
+  authorities{
+    id
+    authority_name
+    type_name
+  }
+}

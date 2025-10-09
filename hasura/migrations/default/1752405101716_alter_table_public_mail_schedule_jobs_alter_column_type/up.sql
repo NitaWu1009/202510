@@ -1,0 +1,1 @@
+comment on column "public"."mail_schedule_jobs"."type" is E'稽催信類型，受稽機關稽催信：audit_session_notifications、資安現況簡報稽催信：cyber_security_status_report、行前通知委員稽催信：pre_audit_committee、行前通知觀察員稽催信：pre_audit_observer、行前通知觀摩人員稽催信：pre_audit_committee_visitor... 等';

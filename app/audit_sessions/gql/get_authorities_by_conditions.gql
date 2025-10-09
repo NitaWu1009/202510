@@ -1,0 +1,12 @@
+query getAuthoritiesByConditions($where: authorities_bool_exp = {}) {
+  authorities(where: $where) {
+    authority_name
+    id
+    security_level
+    property_name
+    audit_sessions(order_by: {on_site_audit_date: desc}) {
+      is_deleted
+      on_site_audit_date
+    }
+  }
+}

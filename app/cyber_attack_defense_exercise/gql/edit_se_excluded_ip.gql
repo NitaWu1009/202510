@@ -1,0 +1,20 @@
+mutation editSEExcludedIP($object: cyber_attack_defense_exercise_se_excluded_ips_insert_input!) {
+  insert_cyber_attack_defense_exercise_se_excluded_ips(
+    objects: [$object],
+    on_conflict: {
+      constraint: cyber_attack_defense_exercise_se_excluded_ips_cyber_attack_defe,
+      update_columns: [
+        authority_name,
+        editor,
+        editor_contact_phone,
+        secondary_contact_name,
+        secondary_contact_phone,
+        is_deleted
+      ]
+    }
+  ) {
+    returning {
+      id
+    }
+  }
+}

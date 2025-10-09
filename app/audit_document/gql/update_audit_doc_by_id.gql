@@ -1,0 +1,5 @@
+mutation updateAuditDocById($id: uuid!, $fpath: String!) {
+  update_audit_document_by_pk(pk_columns: {id: $id}, _set: {fpath: $fpath}) {
+    id
+  }
+}

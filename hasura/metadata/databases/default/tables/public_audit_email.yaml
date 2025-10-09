@@ -1,0 +1,93 @@
+table:
+  name: audit_email
+  schema: public
+object_relationships:
+  - name: doc_mgmt
+    using:
+      foreign_key_constraint_on: type_id
+select_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - content
+        - content_params
+        - created_at
+        - deleted_at
+        - id
+        - is_deleted
+        - topic
+        - topic_params
+        - type_id
+        - updated_at
+      filter:
+        is_deleted:
+          _eq: false
+      allow_aggregations: true
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - content
+        - content_params
+        - created_at
+        - deleted_at
+        - id
+        - is_deleted
+        - topic
+        - topic_params
+        - type_id
+        - updated_at
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - mail-management-all-all
+          - is_deleted:
+              _eq: false
+      allow_aggregations: true
+    comment: ""
+update_permissions:
+  - role: super_user
+    permission:
+      columns:
+        - content
+        - deleted_at
+        - is_deleted
+        - topic
+      filter:
+        is_deleted:
+          _eq: false
+      check: null
+    comment: ""
+  - role: user
+    permission:
+      columns:
+        - content
+        - deleted_at
+        - is_deleted
+        - topic
+      filter:
+        _and:
+          - _exists:
+              _table:
+                name: user_perm
+                schema: public
+              _where:
+                _and:
+                  - user_id:
+                      _eq: X-Hasura-User-Id
+                  - perm_code:
+                      _in:
+                        - mail-management-all-all
+          - is_deleted:
+              _eq: false
+      check: null
+    comment: ""

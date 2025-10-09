@@ -1,0 +1,12 @@
+
+query getSessionByCommitteeId($id: uuid!) {
+  committee(where: {id: {_eq: $id}, is_deleted: {_eq: false}}) {
+    next_committees {
+      audit_session_next_committees {
+        is_selected
+        year
+      }
+      is_deleted
+    }
+  }
+}
